@@ -1,0 +1,15 @@
+<div class="social">
+  {% menus position: 'social' %}
+
+    {% assign target = '' %}
+    {% if menu.external %}
+      {% assign target = 'target="_blank"' %}
+    {% endif %}
+
+    <a href="{{ menu.url }}" rel="noopener" class="icon" aria-label="{{ menu.title }}" {{ target }}>
+      <svg class="icon">
+        <use xlink:href="#icon-{{ menu.tooltip }}" />
+      </svg>
+    </a>
+  {% endmenus %}
+</div>

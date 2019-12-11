@@ -1,0 +1,49 @@
+{% credits %}
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css">
+{% endcontentfor %}
+{% contentfor opengraph %}
+  <title>Minha Conta - {{ store.name }}</title>
+  <meta name="description" content=""/>
+{% endcontentfor %}
+
+{% contentfor css_page_head %}
+  <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
+{% endcontentfor %}
+
+<div class="content">
+  <section class="account">
+    <p class="logout" >
+      <a href="{{ logout_url }}">Sair</a>
+    </p>
+    <div class="boxed">
+      <div id="account-widget-root" style="margin-top: 40px;"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function(event) {
+          var widget = new Vnda.AccountWidget({
+            spacing: 0.4,
+            fontFamily: 'Space Mono, monospace',
+            borderRadius: 0,
+            palette: {
+              primary1Color: '#E0AF1F',
+              textColor: '#121212',
+              alternateTextColor: '#fff',
+              canvasColor: '#fff',
+              borderColor: '#B5B5B5',
+              disabledColor: '#B5B5B5',
+              shadowColor: '#fff'
+            }
+          });
+
+          widget.render(document.getElementById('account-widget-root'));
+        });
+      </script>
+    </div>
+  </section>
+</div>
+
+{% contentfor javascripts %}
+  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
+{% endcontentfor %}
+
+

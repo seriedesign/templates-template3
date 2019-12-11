@@ -1,0 +1,84 @@
+<div class="infos-block">
+  <div class="main-infos">
+    <h1 class="product-name">
+      {{ product.name }}
+    </h1>
+
+    <div class="wrapper-price">
+      <h2 class="price" data-update-price>
+        {% if product.on_sale %}
+          <del>{{ product.price | money_format }}</del>
+          <ins>{{ product | apply_discount | money_format }}</ins>
+        {% else %}
+          {{ product.price | money_format }}
+        {% endif %}
+      </h2>
+
+      {% if product.installments.size > 1 %}
+        <p class="parcels" data-update-installments>
+          {% if product.on_sale %}
+            ou em {{ product.installments.size }}x de {{ product | apply_discount | installments | money_format }}
+          {% else %}
+            ou em {{ product.installments.size }}x de {{ product.price | installments | money_format }}
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="description">
+      {{ product.description }}
+    </div>
+
+    <div 
+      class="infos-compra"
+      data-product-id="{{ product.id }}"
+      data-box-produto>
+
+      <form 
+        action="{{ cart_item_url }}"
+        class="form-product"
+        enctype="multipart/form-add"
+        method="post"
+        data-form-product>
+
+        <div class="attributes" data-product-attributes>
+          {% include 'partials/product/variants/variants' %}
+        </div>
+
+        <div class="quantity">
+          <p class="quantity-title">Quantidade</p>
+          <input type="text" name="quantity" value="1">
+        </div>
+
+        <div class="msg-response resp-validate" data-msg-retorno>
+          <span class="msg"></span>
+        </div>
+
+        {% if product.available %}
+          <div class="actions">
+            <button
+              type="submit"
+              class="add-to-cart-button"
+              data-text-available="<span>Comprar</span>"
+              data-text-unavailable="<span>Produto indisponível</span>"
+              data-action="add-cart"
+              data-event="addToCart"
+              data-event-json='{% gtm item:product %}'>
+              <span>Comprar</span>
+            </button>
+          </div>
+
+          {% assign classNotify = ""  %}
+        {% else %}
+          <p class="produto-indisponivel">
+            Produto indisponível
+          </p>
+
+          {% assign classNotify = "active"  %}
+        {% endif %}
+      </form>
+
+      {% include 'partials/product/form_notify', classNotify: classNotify %}
+    </div>
+  </div>
+</div>

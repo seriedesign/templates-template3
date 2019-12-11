@@ -1,0 +1,86 @@
+{% assign class_sold_out = '' %}
+{% unless product.available %}
+  {% assign class_sold_out = 'sold-out' %}
+{% endunless %}
+
+{% assign image_urls = product.images | map: 'url' | uniq %}
+{% capture html_images_product %}
+  {% for image in image_urls limit: 2 %}
+    {% capture srcset_image %}
+      {{ image | resize: '800x' }} 800w,
+      {{ image | resize: '480x' }} 480w,
+      {{ image | resize: '350x' }} 350w,
+      {{ image | resize: '210x' }} 210w,
+      {{ image | resize: '420x' }} 420w,
+    {% endcapture %}
+
+    <picture>
+      <img
+        alt="{{ product.name }}" 
+        title="{{ product.name }}"
+        src="{{ image | resize: '600x' }}" 
+        srcset="{{ srcset_image }}"
+        sizes="
+              (min-width: 1921px) 800px
+              (max-width: 1920px) 480px,
+              (max-width: 1400px) 350px,
+              (max-width: 767px) 210px,
+              (max-width: 480px) 420px" />
+    </picture>
+  {% endfor %}
+{% endcapture %}
+
+<div class="product-block {{ class_sold_out }}">
+  <figure>
+    <a href="{{ product.url }}">
+
+      <div class="images">
+        {{ html_images_product }}
+
+        <div class="sizes">
+          {% assign prod_sizes = '' %}
+          {% for variant in product.variants %}
+            {% if variant.properties.property2.value %}
+              {% assign prod_sizes = prod_sizes | append: variant.properties.property2.value | strip | append: ' \n ' %}
+            {% endif %}
+          {% endfor %}
+          {% assign prod_sizes = prod_sizes | split: ' \n ' | uniq %}
+          {% for size in prod_sizes %}
+            <span class="size">{{ size }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <figcaption>
+        <p class="title">{{ product.name }}</p>
+
+        {% if product.available %}
+          <p class="price">
+            {% if product.on_sale %}
+              <del>{{ product.price | money_format }}</del>
+              <ins>{{ product | apply_discount | money_format }}</ins>
+            {% else %}
+              {{ product.price | money_format }}
+            {% endif %}
+          </p>
+
+          {% if product.installments.size > 1 %}
+            <p class="parcels">
+              {% if product.on_sale %}
+                ou {{ product.installments.size }}x de {{ product | apply_discount | installments | money_format }}
+              {% else %}
+                ou {{ product.installments.size }}x de {{ product.price | installments | money_format }}
+              {% endif %}
+            </p>
+          {% endif %}
+        {% else %}
+          <p class="price">
+            ESGOTADO
+          </p>
+        {% endif %}
+
+      </figcaption>
+
+    </a>
+  </figure>
+</div>

@@ -1,0 +1,17 @@
+{% assign attribute_value = variant.value %}
+
+<input
+  type="radio"
+  name="attribute-{{ attrs_3_name }}"
+  value="{{ attribute_value }}"
+  id="third-attribute-{{ forloop.index }}"
+  class="input">
+
+<label
+  for="third-attribute-{{ forloop.index }}"
+  class="label"
+  data-text="{{ attribute_value }}"
+  data-available="{{ variant.available }}"
+  data-attribute-value="{{ attribute_value }}">
+  <span class="text">{{ attribute_value }}</span>
+</label>

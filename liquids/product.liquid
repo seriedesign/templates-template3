@@ -1,0 +1,30 @@
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css">
+{% endcontentfor %}
+
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endcontentfor %}
+
+{% contentfor variants %}
+  <script defer src="{{ 'variants.js' | javascript_path }}"></script>
+{% endcontentfor %}
+
+{% assign current_product = product %}
+
+{% comment %}  {% endcomment %}
+
+<div class="product-section" data-section-product>
+  <div class="product-wrap">
+
+    <div class="product-infos">
+      {% include 'partials/product/infos/infos' %}
+    </div>
+
+    <div class="product-images" data-product-images>
+      {% include 'partials/product/images/images' %}
+    </div>
+
+  </div>
+</div>
+

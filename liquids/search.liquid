@@ -1,0 +1,35 @@
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css">
+{% endcontentfor %}
+
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endcontentfor %}
+
+{% assign per_page = 24 %}
+
+{% load_products q: params.q page: params.page per_page: per_page %}
+
+
+{% comment %}  {% endcomment %}
+
+<div class="section-list-products">
+  <div class="product-list-content">
+
+    <div class="section-filters">
+      <div class="wrapper-filters">
+        <h1 class="title">Pesquisa por: {{ params.q }}</h1>
+      </div>
+    </div>
+
+    <div class="products-wrapper">
+      <div class="list-products">
+        {{ html_products }}
+        {% if products.size < 1 %}
+          <p class="without-products">Não encontramos nenhum produto :/</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% include 'partials/tag/pagination' %}
+</div>

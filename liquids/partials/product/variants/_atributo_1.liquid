@@ -1,0 +1,31 @@
+{% assign attrs_1_group = '' %}
+{% assign class_attr1_hide = '' %}
+
+{% if attrs_1.size < 2 %}
+  {% assign class_attr1_hide = 'hide' %}
+{% endif %}
+
+{% capture html_attr_1 %}
+  {% for attr_1 in attrs_1 %}
+    {% assign variant = attr_1 | from_json %}
+    {% assign attrs_1_group = attrs_1_group | append: variant.value | append: ' // ' %}
+    {% include 'partials/product/variants/item_atributo_1' with variant %}
+  {% endfor %}
+{% endcapture %}
+
+{% assign html_attr_1 = html_attr_1 | strip %}
+
+{% if html_attr_1 and html_attr_1 != '' %}
+  <div class="prod-option option-input option-1 {{ class_attr1_hide }}" data-attribute-name='{{ attrs_1_name }}' data-prod-option data-attribute="1" data-selecao-style="input" data-qtd="{{ attrs_1.size }}" data-items="{{ attrs_1_group }}">
+      
+    <input type="hidden" name="attribute-{{ attrs_1_name }}" value="" data-attribute-name="{{ attrs_1_name }}">
+
+    <p class="option-title">
+      {{ attrs_1_name }}
+    </p>
+
+    <div class="inner" data-produto="first-attribute">
+      {{ html_attr_1 }}
+    </div>
+  </div>
+{% endif %}

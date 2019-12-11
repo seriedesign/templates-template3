@@ -1,0 +1,9 @@
+.wrapper-images {
+  .wrapper-slider {
+    .item-image {
+      &.inactive {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{% assign class_without_sku = '' %}
+{% assign data_skus = '' %}
+
+{% if image.skus == blank %}
+  {% assign class_without_sku = 'image-without-sku' %}
+{% else %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+{% endif %}
+
+<div class="item-image image-{{ forloop.index }} {{ class_without_sku }} inactive swiper-slide" id="image-{{ forloop.index }}" {{ data_skus }} data-image>
+  <picture data-image-product>
+    {% capture srcset_image %}
+      {{ image.url | resize: '400x' }} 400w,
+      {{ image.url | resize: '767x' }} 767w,
+    {% endcapture %}
+
+    <img
+      alt="{{ product.name }}"
+      src="{{ image.url | resize: '950x' }}" 
+      srcset="{{ srcset_image | strip_newlines }}"
+      sizes="
+        (max-width: 400px) 400px,
+        (max-width: 767px) 767px" />
+  </picture>
+</div>
+

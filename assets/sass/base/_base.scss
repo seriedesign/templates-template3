@@ -1,0 +1,80 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-primary;
+  main {
+    min-height: 70vh;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: currentColor;
+  transition: color 300ms ease;
+}
+
+a,
+button,
+input {
+  font-family: $font-primary;
+  // para remover as bordas arredondadas do safari mob
+  border-radius: 0;
+  -webkit-appearance: none;
+  &:focus {
+    // configurar
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  li {
+    list-style: none;
+  }
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.form-honeypot,
+.honeypot {
+  display: none;
+}
+
+.price {
+  del {
+    opacity: 0.6;
+  }
+  ins {
+    text-decoration: none;
+  }
+}
+
+
+/* Lazy load */
+
+.lazy {
+  transition: all ease 350ms;
+
+  &--loading {
+    opacity: 0;
+    visibility: hidden;
+    transition: all ease 350ms;
+  }
+
+  &--loaded {
+    opacity: 1;
+    visibility: visible;
+    transition: all ease 350ms;
+  }
+}

@@ -1,0 +1,91 @@
+{% comment %} 
+
+- Inicia com o primeiro sku, ele será alterado por js depois caso tenha mais de um disponível
+
+{% endcomment %}
+<input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
+
+
+{% comment %}  
+
+- Pega o nome dos atributos
+
+{% endcomment %}
+{% assign attrs_1_name = product.variants[0].properties.property1.name %}
+{% assign attrs_2_name = product.variants[0].properties.property2.name %}
+{% assign attrs_3_name = product.variants[0].properties.property3.name %}
+
+{% assign attrs_1 = '' %}
+{% assign attrs_2 = '' %}
+{% assign attrs_3 = '' %}
+
+{% comment %}  
+
+- Armazena as variantes em um json
+
+{% endcomment %}
+{% for variant in product.variants %}
+  {% if variant.properties.property1.value %}
+    {% assign attrs_1 = attrs_1 | append: '{"value":"' | append: variant.properties.property1.value | append: '", "available": ' | append: variant.available | append: '} \n ' %}
+  {% endif %}
+  {% if variant.properties.property2.value %}
+    {% assign attrs_2 = attrs_2 | append: '{"value":"' | append: variant.properties.property2.value | append: '", "available": ' | append: variant.available | append: '} \n ' %}
+  {% endif %}
+  {% if variant.properties.property3.value %}
+    {% assign attrs_3 = attrs_3 | append: '{"value":"' | append: variant.properties.property3.value | append: '", "available": ' | append: variant.available | append: '} \n ' %}
+  {% endif %}
+{% endfor %}
+
+{% comment %}  
+
+- Unifica as variantes repetidas
+
+{% endcomment %}
+{% assign attrs_1 = attrs_1 | split: ' \n ' | uniq %}
+{% assign attrs_2 = attrs_2 | split: ' \n ' | uniq %}
+{% assign attrs_3 = attrs_3 | split: ' \n ' | uniq %}
+
+{% for attr_1 in attrs_1 %}
+  {% assign attr = attr_1 | from_json %}
+  {% for at1_2 in attrs_1 %}
+    {% assign at1 = at1_2 | from_json %}
+    {% if attr.value == at1.value and attr.available != at1.available %}
+      {% assign remove_attr = '{"value":"' | append: at1.value | append: '", "available": false} \n ' %}
+      {% assign attrs_1_rmv = attrs_1 | join: ' \n ' | append: ' \n ' | remove: remove_attr %}
+      {% assign attrs_1 = attrs_1_rmv | split: ' \n ' %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+{% for attr_2 in attrs_2 %}
+  {% assign attr = attr_2 | from_json %}
+  {% for at2_2 in attrs_2 %}
+    {% assign at2 = at2_2 | from_json %}
+    {% if attr.value == at2.value and attr.available != at2.available %}
+      {% assign remove_attr = '{"value":"' | append: at2.value | append: '", "available": false} \n ' %}
+      {% assign attrs_2_rmv = attrs_2 | join: ' \n ' | append: ' \n ' | remove: remove_attr %}
+      {% assign attrs_2 = attrs_2_rmv | split: ' \n ' %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+{% for attr_3 in attrs_3 %}
+  {% assign attr = attr_3 | from_json %}
+  {% for at3_2 in attrs_3 %}
+    {% assign at3 = at3_2 | from_json %}
+    {% if attr.value == at3.value and attr.available != at3.available %}
+      {% assign remove_attr = '{"value":"' | append: at3.value | append: '", "available": false} \n ' %}
+      {% assign attrs_3_rmv = attrs_3 | join: ' \n ' | append: ' \n ' | remove: remove_attr %}
+      {% assign attrs_3 = attrs_3_rmv | split: ' \n ' %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+{% comment %}  
+
+- Monta o html das variantes
+
+{% endcomment %}
+{% include 'partials/product/variants/atributo_1' %}
+{% include 'partials/product/variants/atributo_2' %}
+{% include 'partials/product/variants/atributo_3' %}

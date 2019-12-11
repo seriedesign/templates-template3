@@ -1,0 +1,19 @@
+.product-infos {
+  .infos-block {
+    .main-infos {
+      .infos-compra {
+        .actions {
+          .add-to-cart-button {
+            &.adding {
+              pointer-events: none;
+            }
+            &.unavailable {
+              background-color: $mediumgray;
+              pointer-events: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

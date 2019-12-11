@@ -1,0 +1,38 @@
+@import '../base/mixins';
+@import '../base/variables';
+
+.content {
+  @extend .container;
+  margin: auto;
+  padding-top: 30px;
+  padding-bottom: 30px;
+
+  .logout {
+    text-align: right;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+  }
+
+  .vndaAccountWidgetRow {
+    display: flex;
+    justify-content: space-between;
+
+    .vndaAccountWidgetCol {
+      flex: 0 1 39% !important;
+
+      &.vndaAccountWidgetGutter{
+        flex: 0 1 59% !important;
+      }
+    }
+  }
+}
+
+@media(max-width:990px){
+  .content {
+    .vndaAccountWidgetRow {
+      display: table;
+      width: 100%;
+    }
+  }
+}

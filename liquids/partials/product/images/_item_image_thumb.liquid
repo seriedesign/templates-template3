@@ -1,0 +1,16 @@
+{% assign class_without_sku = '' %}
+{% assign data_skus = '' %}
+
+{% if image.skus == blank %}
+  {% assign class_without_sku = 'image-without-sku' %}
+{% else %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: '"' %}
+{% endif %}
+
+<div class="image-thumb {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image-thumb>
+  <picture data-slide-index="{{ forloop.index }}">
+    <img src="{{ image.url | resize: '100x' }}" alt="{{ product.name }}">
+  </picture>
+</div>
+
+
