@@ -1,0 +1,95 @@
+<!-- MENU DESKTOP -->
+{% capture html_menu_desk %}
+  {% menus position: "header_principal" %}
+    {% comment %} Checa se é externo {% endcomment %}
+    {% if menu.external %}
+      {% assign target = "target='_blank'" %}
+    {% else %}
+      {% assign target = "" %}
+    {% endif %}
+
+    {% comment %} Classe se possui filhos {% endcomment %}
+    {% if menu.children %}
+      {% assign has_children = true %}
+      {% assign has_children_class = 'has-children' %}
+    {% else %}
+      {% assign has_children = false %}
+      {% assign has_children_class = '' %}
+    {% endif %}
+
+    {% comment %} Classe se possui banner {% endcomment %}
+    {% if menu.tooltip contains "menu_banner_" %}
+      {% assign has_banner = true %}
+    {% else %}
+      {% assign has_banner = false %}
+    {% endif %}
+
+    {% comment %} Monta o menu principal {% endcomment %}
+    <li class="item {{has_children_class}}">
+      <a href="{{menu.url}}" {{target}}>
+        {{menu.title}}
+        {% if has_children %}
+          <svg viewBox="0 0 448 512">
+            <use href="#icon-angle-down" />
+          </svg>
+        {% endif %}
+      </a>
+
+      {% if has_children %}
+        {% comment %} Monta o submenu {% endcomment %}
+        {% for child in menu.children %}
+          
+          {% comment %} Checa se é externo {% endcomment %}
+          {% if child.external %}
+            {% assign target_child = "target='_blank'" %}
+          {% else %}
+            {% assign target_child = "" %}
+          {% endif %}
+
+          {% comment %} Checa se possui filhos {% endcomment %}
+          {% if child.children %}
+            {% assign has_grandchildren_class = 'has-children' %}
+            {% assign has_grandchildren = true %}
+          {% else %}
+            {% assign has_grandchildren_class = '' %}
+            {% assign has_grandchildren = false %}
+          {% endif %}
+        
+
+          {% if forloop.first %}
+            <div class="submenu-container">
+              <ul class="{{has_grandchildren_class}}">
+          {% endif %}
+                <li class="{{has_grandchildren_class}}">
+                  <a href="{{child.url}}" {{target_child}}>{{child.title}}</a>
+
+                  {% if has_grandchildren %}
+                    <ul>
+                    {% for grandchildren in child.children %}
+                      {% comment %} Checa se é externo {% endcomment %}
+                      {% if grandchildren.external %}
+                        {% assign target_grandchild = "target='_blank'" %}  
+                      {% else %}
+                        {% assign target_grandchild = "" %}  
+                      {% endif %}
+
+                      <li><a href="{{grandchildren.url}}" {{target_grandchild}}>{{grandchildren.title}}</a></li>                      
+                    {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+          {% if forloop.last %}
+              </ul>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </li>
+  {% endmenus %}
+{% endcapture %}
+
+<nav class="menu-desktop hide-tablet">
+  <ul class="menu">
+    {{ html_menu_desk }}
+  </ul>
+</nav>

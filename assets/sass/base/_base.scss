@@ -78,3 +78,51 @@ img {
     transition: all ease 350ms;
   }
 }
+
+
+/* Layout defaults */
+
+/* Espaçamento da page */
+
+.page-bleed {
+  @include media('xxs') {
+    padding: 0 15px;
+  }
+
+  @include media('xs') {
+    padding: 0 30px;
+  }
+
+  @include media('sm-md') {
+    padding: 0 80px;
+  }
+
+  @include media('md') {
+    padding: 0 45px;
+  }
+
+  @include media('xlg') {
+    padding: 0 80px;
+  }
+}
+
+/* Responsive hiding */
+
+.hide-phone {
+  @include media('xxs') {
+    display: none;
+  }
+}
+
+.hide-tablet {
+  @media screen and (max-width: 991px) {
+    display: none;
+  }
+}
+
+.hide-desktop {
+  @include media('md') {
+    display: none;
+  }
+}
+
