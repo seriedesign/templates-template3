@@ -6,12 +6,16 @@
   <div class="section-heading">
     <h2>{{loaded_tag.title}}</h2>
   </div>
-  <div class="grid-container page-bleed">
+  <div class="grid page-bleed">
     {% for product in products %}
-      <script>console.log({{product | json}})</script>
       <div class="grid-item">
-        <a href="{{product.url}}">
-          <img src="{{product.image_url}}" alt="{{product.name}}">
+        <a href="{{product.url}}" aria-label="{{product.title}}">
+          <div class="wrapper">
+              <img src="{{product.image_url}}" alt="{{product.name}}">
+            <div class="overlay">
+              <h4>{{product.name}}</h4>
+            </div>
+          </div>
         </a>
       </div>
     {% endfor %}

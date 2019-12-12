@@ -795,9 +795,14 @@ var template_store = {
 
 
       /* Masonry grid */
-      $('.grid-container').masonry({
-        columnWidth: '.grid-sizer',
-        itemSelector: '.grid-item'
+     
+      $(document).ready(function() {
+        $('.grid').masonry({
+          // options
+          itemSelector: '.grid-item',
+          // columnWidth: '.grid-item',
+          percentPosition: true
+        });
       })
 
     }
