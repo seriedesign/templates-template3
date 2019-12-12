@@ -1,0 +1,28 @@
+section.product-grid {
+
+  // common header
+  .section-heading {
+    text-align: center;
+    padding: 50px 0;
+
+    h2 {
+      display: inline-block;
+      position: relative;
+      &:after {
+        content: "";
+        display: inline-block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        transform: scaleX(0.3) translateY(25px);
+        height: 2px;
+        background: $accent-color;
+      }
+    }
+
+    .grid-sizer {
+      width: 33%;
+    }
+  }
+}

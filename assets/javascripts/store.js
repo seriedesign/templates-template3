@@ -774,7 +774,31 @@ var template_store = {
     }
   },
   home: {
+
     init: function () {
+      /* Sliders */
+      
+      var fullbannerSwiper = new Swiper("#fullbanner-swiper", {
+        slidesPerView: 1,
+        speed: 0,
+        followFinger: false,
+        allowTouchMove: false,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+          renderBullet: function (index, className) {
+            return '<span class="' + className + '">' + (index + 1) + '</span>';
+          }
+        }
+      })
+
+
+      /* Masonry grid */
+      $('.grid-container').masonry({
+        columnWidth: '.grid-sizer',
+        itemSelector: '.grid-item'
+      })
 
     }
   },

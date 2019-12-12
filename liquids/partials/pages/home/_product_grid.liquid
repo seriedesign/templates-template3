@@ -1,0 +1,19 @@
+{% load_tag name: "destaques-home" %}
+
+{% load_products tag: "destaques-home" %}
+
+<section class="product-grid">
+  <div class="section-heading">
+    <h2>{{loaded_tag.title}}</h2>
+  </div>
+  <div class="grid-container page-bleed">
+    {% for product in products %}
+      <script>console.log({{product | json}})</script>
+      <div class="grid-item">
+        <a href="{{product.url}}">
+          <img src="{{product.image_url}}" alt="{{product.name}}">
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,5 +1,187 @@
 .fullbanner {
   width: 100%;
-  height: 80vh;
-  background: lightblue;
+  background: $black;
+
+  .banner-item {
+    width: 100% !important;
+    height: 100%;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    
+    display: flex;
+    flex-wrap: nowrap;
+    
+    .text-wrapper {
+      z-index: 1;
+      flex: 1;
+      width: 27%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .text-content {
+        right: 0;
+        top: 0;
+        width: 100%;
+        transform: translateX(50%);
+
+        h2 {
+          font-size: 2rem;
+          margin-bottom: 20px;
+          font-weight: 500;
+          color: $white;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-30%);
+        }
+
+        p {
+          display: inline-block;
+          cursor: pointer;
+          background: $accent-color;
+          color: $white;
+          padding: 15px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(30%);
+          
+          a {
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            transition: background-color 350ms ease, color 350ms ease;
+            
+            &:hover {
+              background-color: $white;
+              color: $black;
+              transition: background-color 350ms ease, color 350ms ease;
+            }
+          }
+        }
+      }
+    }
+    
+    .img-wrapper {
+      width: 73%;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(10%);
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &.swiper-slide-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+
+      .text-content {
+
+        h2 {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0%);
+
+          transition: opacity 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955), transform 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+        }
+
+        p {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0%);
+          pointer-events: all;
+
+          transition: opacity 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955), transform 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+          transition-delay: 500ms;
+
+        }
+      }
+
+      .img-wrapper {
+        opacity: 1;
+        transform: translateX(0%);
+
+        transition: opacity 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955), transform 1000ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      flex-direction: column;
+
+      .text-wrapper {
+        height: 50%;
+        width: 100%;
+      }
+
+      .img-wrapper {
+        height: 50%;
+        width: 100%;
+      }
+    }
+  }
+
+  .swiper-pagination {
+  
+    @include media('sm-md') {
+      transform: translateX(80px);
+    }
+    
+    @include media('md') {
+      transform: translateX(40px);
+    }
+    
+    @include media('xlg') {
+      transform: translateX(80px);
+    }
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+
+    span {
+      cursor: pointer;
+      display: inline-block;
+      width: 60px;
+      display: flex;
+      justify-content: flex-start;
+      position: relative;
+      margin-bottom: 15px;
+      font-weight: 500;
+      line-height: 1.4rem;
+      font-size: 1.2rem;
+      color: $white;
+
+      &.swiper-pagination-bullet-active:after, &:hover:after {
+        background: $accent-color;
+        width: 60px;
+        transition: all 350ms ease;
+      }
+            
+      &:after {
+        transform: translateY(3px);
+        content: "";
+        display: inline-block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: $white;
+        width: 30px;
+        transition: all 350ms ease;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
 }

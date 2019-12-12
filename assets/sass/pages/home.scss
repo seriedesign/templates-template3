@@ -1,1 +1,8 @@
-@import "home/fullbanner";
+@import "../base/variables";
+@import "../base/mixins";
+@import "../base/base";
+
+@import "home/product_grid";
+@import "home/product_slider";
+@import "home/category_tabs";
+@import "home/quotation";

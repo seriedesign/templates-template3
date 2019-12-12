@@ -1,12 +1,12 @@
 header {
+  z-index: 10;
+
   .top {
     height: 40px;
   }
 
   .middle {
     height: 100px;
-    padding-top: 20px;
-    padding-bottom: 20px;
     @include media('xlg') {
       height: 120px;
     }
@@ -58,6 +58,7 @@ header {
               }
 
               .submenu-container {
+                background: $white;
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(100%);
@@ -98,10 +99,11 @@ header {
             }
 
             .submenu-container {
+              z-index: 5;
               position: absolute;
               bottom: 0;
               transform: translateY(115%);
-              padding: 25px 20px 20px 20px;
+              padding: 25px 20px 25px 20px;
 
               visibility: hidden;
               opacity: 0;
@@ -113,6 +115,7 @@ header {
                 display: flex;
                 flex-direction: column;
                 letter-spacing: 1px;
+                font-weight: 300;
 
                 &.has-children {
                   flex-direction: row;
@@ -127,10 +130,25 @@ header {
                       margin-bottom: 20px;
                       line-height: 2.8rem;
                       position: relative;
+                      font-weight: 400;
+
+                      &:after {
+                        display: inline-block;
+                        position: absolute;
+                        content: "";
+                        bottom: 0;
+                        left: 0;
+                        width: 25px;
+                        height: 2px;
+                        background: $accent-color;
+
+                      }
                     }
 
                     & > ul {
                       li {
+                        font-weight: 300;
+
                         &:not(:last-child) {
                           margin-bottom: 20px;
                         }
@@ -162,6 +180,8 @@ header {
                 }
 
                 &:not(.has-children) {
+                  width: 200px;
+
                   & > li {
                     &:not(:last-child) {
                       margin-bottom: 20px;

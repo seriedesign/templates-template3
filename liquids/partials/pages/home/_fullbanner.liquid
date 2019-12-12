@@ -1,3 +1,35 @@
-<section class="fullbanner">
-  
+
+{% capture html_fullbanner %}
+  {% banners tag: "fullbanner" %}
+    {% if forloop.first %}
+      {% assign active_default = 'active' %}
+    {% else %}
+      {% assign active_default = '' %}
+    {% endif %}
+
+    <div class="banner-item swiper-slide" id="fullbanner-{{forloop.index}}">
+      <div
+        class="text-wrapper"
+        {% comment %} style="background: {% if banner.color and banner.color != '' %} {{banner.color}} {% else %} #333 {% endif %}" {% endcomment %}
+        >
+        <div class="text-content">
+          {{banner.description}}
+        </div>
+      </div>
+      <div class="img-wrapper">
+        <a href="{{banner.url}}" aria-label="{{banner.title}}">
+          <img src="{{banner.file_url}}" alt="{{banner.title}}">
+        </a>
+      </div>
+    </div>
+
+  {% endbanners %}
+{% endcapture %}
+
+<section class="fullbanner swiper-container" id="fullbanner-swiper">
+  <div class="swiper-wrapper">
+    {{html_fullbanner}}
+  </div>
+  <div class="swiper-pagination">
+  </div>
 </section>
