@@ -776,6 +776,9 @@ var template_store = {
   home: {
 
     init: function () {
+      $(document).ready(function() {
+
+
       /* Sliders */
       
       var fullbannerSwiper = new Swiper("#fullbanner-swiper", {
@@ -793,18 +796,31 @@ var template_store = {
         }
       })
 
+      var sliderSectionHome = new Swiper('#swiper-section', {
+        slidesPerView: 'auto',
+        infinite: true,
+        spaceBetween: 30,
+        pagination: {
+          el: '.swiper-pagination-section',
+          type: 'bullets',
+          clickable: true,
+          renderBullet: function (index, className) {
+            return '<span class="' + className + '"></span>';
+          }
+        }
+      })
+
 
       /* Masonry grid */
      
-      $(document).ready(function() {
-        $('.grid').masonry({
+        var $grid = $('.grid').masonry({
           // options
           itemSelector: '.grid-item',
           // columnWidth: '.grid-item',
           percentPosition: true
         });
+        
       })
-
     }
   },
   product: {

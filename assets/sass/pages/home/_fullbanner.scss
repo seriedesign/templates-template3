@@ -42,13 +42,13 @@
           cursor: pointer;
           background: $accent-color;
           color: $white;
-          padding: 15px;
           opacity: 0;
           visibility: hidden;
           pointer-events: none;
           transform: translateY(30%);
           
           a {
+            padding: 15px;
             display: inline-block;
             width: 100%;
             height: 100%;
