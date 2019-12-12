@@ -1,0 +1,18 @@
+<!-- BUSCA -->
+<div class="search-container">
+  <form method="get" action="{{ search_url }}">
+    <a href="#" class="close-search-btn" id="close-search">
+      <svg viewBox="0 0 20 20">
+        <use href="#icon-close"/>      
+      </svg>
+    </a>
+    <div class="query">
+      <input type="search" name="q" placeholder="Buscar" value="{{ params.q }}" aria-label="texto busca"/>
+      <button type="submit" aria-label="buscar">
+        <svg viewBox="0 0 20 20">
+          <use href="#icon-search"/>
+        </svg>
+      </button>
+    </div>
+  </form>
+</div>

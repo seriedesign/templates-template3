@@ -712,6 +712,28 @@ var template_store = {
       }
     }
   },
+  /*
+    Abre busca
+  */
+  toggleSearch: function() {
+    $openSearch = $('#open-search');
+    $closeSearch = $('#close-search');
+    $searchContainer = $('.search-container');
+
+
+    $openSearch.click(function(e) {
+      e.preventDefault();
+
+      $searchContainer.addClass('active');
+    })
+
+    $closeSearch.click(function(e) {
+      e.preventDefault();
+
+      $searchContainer.removeClass('active');
+    })
+
+  },
   headerCart: {
     loadCart: function (_cart) {
       var _this = this;
@@ -917,7 +939,7 @@ var template_store = {
     }
   },
   init: function () {
-
+    var _this = this;
     // ENVIO DE FORMULÁRIOS
     $('[data-webform]').on('submit', function (event) {
       event.preventDefault();
@@ -935,6 +957,7 @@ var template_store = {
       store.submitForm($(this));
     });
 
+    this.toggleSearch();
   }
 }
 $(function (){

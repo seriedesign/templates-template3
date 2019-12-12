@@ -1,0 +1,87 @@
+.search-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 100;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8);
+  visibility: hidden;
+  opacity: 0;
+  padding: 10% 25%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: opacity 400ms ease-in, visibility 400ms ease-out;
+  
+  &.active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 400ms ease-out;
+  }
+
+  form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    .close-search-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+
+      &:hover {
+        svg {
+          color: $accent-color;
+          transition: color 250ms ease-out;
+        }
+      }
+
+
+      svg {
+        width: 2rem;
+        height: 2rem;
+        transition: color 250ms ease-in;
+      }
+    }
+
+    .query {
+      width: 75%;
+      display: flex;
+    }
+
+    input {
+      background: transparent;
+      text-align: center;
+      box-shadow: none;
+      border: none;
+      padding: 10px;
+      font-size: 1.4rem;
+      border-bottom: 1px solid $accent-color;
+      outline: none;
+      flex: 1;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+
+      &:hover {
+        svg {
+          color: $accent-color;
+          transition: color 250ms ease-out;
+        }
+      }
+      svg {
+        width: 2rem;
+        height: 2rem;
+        transition: color 250ms ease-in;
+      }
+    }
+  }
+}
