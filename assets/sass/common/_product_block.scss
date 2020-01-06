@@ -1,100 +1,39 @@
 .product-block {
-  &.sold-out {
-    opacity: 0.75;
-  }
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 
-  &:hover {
-    figure {
-      .images {
-        picture {
-          &:nth-child(2) {
-            opacity: 1;
-          }
-        }
-        .sizes {
-          opacity: 1;
-          visibility: visible;
-        }
-      }
-    }
-  }
+  .product-top {
+    flex: 1;
+    overflow: hidden;
 
-  figure {
-    .images {
-      padding-bottom: 150%;
+    .img-container {
       position: relative;
-      picture {
-        &:nth-child(2) {
-          opacity: 0;
-        }
-        background: $white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100%;
-        transition: opacity 100ms ease;
-        img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-        }
-      }
-      .sizes {
-        position: absolute;
-        z-index: 3;
-        bottom: 0;
-        right: 0;
-        left: 0;
-        width: 100%;
-        padding: 15px 20px;
-        text-align: center;
-        transition: all 100ms ease;
-        opacity: 0;
-        visibility: hidden;
-        @include media ('xs') {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 5px;
-        }
-        .size {
-          width: 30px;
-          height: 30px;
-          line-height: 27px;
-          text-align: center;
-          display: inline-block;
-          font-size: 13px;
-          @include media ('xs') {
-            width: 20px;
-            height: 20px;
-            line-height: 18px;
-            font-size: 10px;
-            margin: 0 2px;
-          }
-        }
       }
     }
-    figcaption {
-      .title {
-        font-weight: 600;
-        @include media ('xs') {
-          font-size: 12px;
-        }
-      }
-      .price {
-        @include media ('xs') {
-          font-size: 12px;
-        }
-      }
-      .parcels {
-        font-size: 13px;
-        @include media ('xs') {
-          font-size: 10px;
-        }
-      }
-      padding-top: 15px;
+  }
+
+  .product-bottom {
+    padding-top: 25px;
+    padding-bottom: 25px;
+
+    .name {
+      font-weight: 400;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+    }
+    
+    .price {
+      font-weight: 600;
+      font-size: 1.2rem;
     }
   }
 }

@@ -798,7 +798,8 @@ var template_store = {
 
       var sliderSectionHome = new Swiper('#swiper-section', {
         slidesPerView: 'auto',
-        infinite: true,
+        slidesPerGroup: 2,
+        loop: false,
         spaceBetween: 30,
         pagination: {
           el: '.swiper-pagination-section',
@@ -818,6 +819,10 @@ var template_store = {
           itemSelector: '.grid-item',
           // columnWidth: '.grid-item',
           percentPosition: true
+        });
+
+        $grid.imagesLoaded().progress( function() {
+          $grid.masonry('layout');
         });
         
       })

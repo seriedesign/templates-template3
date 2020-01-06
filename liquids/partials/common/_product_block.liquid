@@ -14,7 +14,7 @@
       {{ image | resize: '420x' }} 420w,
     {% endcapture %}
 
-    <picture>
+    <picture class="img-container">
       <img
         alt="{{ product.name }}" 
         title="{{ product.name }}"
@@ -30,57 +30,15 @@
   {% endfor %}
 {% endcapture %}
 
-<div class="product-block {{ class_sold_out }}">
-  <figure>
-    <a href="{{ product.url }}">
-
-      <div class="images">
-        {{ html_images_product }}
-
-        <div class="sizes">
-          {% assign prod_sizes = '' %}
-          {% for variant in product.variants %}
-            {% if variant.properties.property2.value %}
-              {% assign prod_sizes = prod_sizes | append: variant.properties.property2.value | strip | append: ' \n ' %}
-            {% endif %}
-          {% endfor %}
-          {% assign prod_sizes = prod_sizes | split: ' \n ' | uniq %}
-          {% for size in prod_sizes %}
-            <span class="size">{{ size }}</span>
-          {% endfor %}
-        </div>
-      </div>
-
-      <figcaption>
-        <p class="title">{{ product.name }}</p>
-
-        {% if product.available %}
-          <p class="price">
-            {% if product.on_sale %}
-              <del>{{ product.price | money_format }}</del>
-              <ins>{{ product | apply_discount | money_format }}</ins>
-            {% else %}
-              {{ product.price | money_format }}
-            {% endif %}
-          </p>
-
-          {% if product.installments.size > 1 %}
-            <p class="parcels">
-              {% if product.on_sale %}
-                ou {{ product.installments.size }}x de {{ product | apply_discount | installments | money_format }}
-              {% else %}
-                ou {{ product.installments.size }}x de {{ product.price | installments | money_format }}
-              {% endif %}
-            </p>
-          {% endif %}
-        {% else %}
-          <p class="price">
-            ESGOTADO
-          </p>
-        {% endif %}
-
-      </figcaption>
-
+<div class="product-block {{class_sold_out}}">
+  <figure class="product-top">
+    <a href="{{product.url}}">
+      {{html_images_product}}
     </a>
   </figure>
+
+  <figcaption class="product-bottom">
+    <a href="{{product.url}}"><h4 class="name">{{product.name}}</h4></a>
+    <p class="price">{{product.price | money_format }}</p>
+  </figcaption>
 </div>
