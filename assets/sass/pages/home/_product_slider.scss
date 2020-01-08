@@ -1,7 +1,7 @@
 section.product-slider {
   display: flex;
   flex-wrap: nowrap;
-  margin-bottom: 100px;
+  margin-bottom: 50px;
 
   .img-wrapper {
     width: 40%;
@@ -23,7 +23,7 @@ section.product-slider {
     padding-bottom: 25px;
 
     .swiper-slide {
-      width: 40%;
+      //width: 40%;
       opacity: 1;
       transition: opacity 250ms ease-out;
 
@@ -46,7 +46,7 @@ section.product-slider {
       }
       
       @include media('md') {
-        margin-left: 45px;
+        margin-left: 60px;
       }
       
       @include media('xlg') {
@@ -54,11 +54,20 @@ section.product-slider {
       }
 
       .heading {
-        padding-top: 20px;
-        padding-bottom: 20px;
+        padding-top: 40px;
+        padding-bottom: 60px;
 
         h2 {
           color: $white;
+        }
+      }
+
+      .product-block{
+        .product-bottom{
+          padding-bottom: 20px;
+          .name, .price{
+            color: $white;
+          }
         }
       }
 

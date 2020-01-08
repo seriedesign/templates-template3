@@ -1,5 +1,37 @@
-<section class="category-tabs">
-  <div class="section-heading">
-    <h2>{{loaded_tag.title}}</h2>
-  </div>
-</section>
+{% menus position:'produtos-home' %}
+  {% assign primeiro = false %}
+  {% if forloop.first %}
+    {% assign primeiro = true %}
+  {% endif %}
+  {% capture html_links %}
+    {{ html_links }}
+    <a href="#{{ menu.tag_id }}" {% if primeiro %} class="active" {% endif %}>{{ menu.title }}</a>
+  {% endcapture %}
+  {% capture html_produtos %}
+    {{ html_produtos }}
+    {% load_products tag:menu.tag_id %}
+    {% for product in products %}
+      <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
+        {% include "partials/common/product_block" %}
+      </div>
+    {% endfor %}
+  {% endcapture %}
+{% endmenus %}
+
+{% assign html_produtos = html_produtos | strip %}
+
+{% banners tag: 'category-tabs' %}
+  <section class="category-tabs page-bleed">
+    <div class="section-heading">
+      <h2>{{ banner.title }}</h2>
+    </div>
+    {% if html_produtos != '' %}
+      <div class="links">
+        {{ html_links }}
+      </div>
+      <div class="flex content">
+        {{ html_produtos }}
+      </div>
+    {% endif %}
+  </section>
+{% endbanners %}

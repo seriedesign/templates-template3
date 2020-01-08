@@ -1,3 +1,59 @@
 section.category-tabs {
-  
+  padding-bottom: 50px;
+  .section-heading {
+    text-align: center;
+    padding: 0 0 50px 0;
+    h2 {
+      display: inline-block;
+      position: relative;
+      &:after {
+        content: "";
+        display: inline-block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        transform: scaleX(0.3) translateY(25px);
+        height: 2px;
+        background: $accent-color;
+      }
+    }
+  }
+  .links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    a{
+      padding: 10px 20px;
+      background: $white;
+      margin: 0 5px;
+      color: $black;
+      font-size: 1rem;
+      transition: .3s;
+      &.active, &:hover{
+        background: $accent-color;
+        color: $white;
+      }
+    }
+  }
+  .content{
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin: -30px;
+    .item{
+      width: calc(25% - 60px);
+      margin: 30px;
+      display: none;
+      position: relative;
+      top: 30px;
+      transition: .3s;
+      &.active{
+        display: block;
+        top: 0;
+      }
+    }
+  }
 }

@@ -1,0 +1,29 @@
+{% capture html_posts %}
+  {% banners tag:"post" limit:3 %}
+    <div class="post">
+      <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
+        <img src="{{ banner.file_url }}" alt="{{ banner.title }}">
+        <h3 class="title">{{ banner.title }}</h3>
+        <h6 class="subtitle">{{ banner.subtitle }}</h6>
+        {{ banner.description }}
+      </a>
+    </div>
+  {% endbanners %}
+{% endcapture %}
+
+{% assign html_posts = html_posts | strip %}
+
+{% if html_posts != '' %}
+  <div class="posts">
+    <div class="page-bleed">
+      {% banners tag:'title-posts' %}
+        <div class="section-heading">
+          <h2>{{ banner.title }}</h2>
+        </div>
+      {% endbanners %}
+      <div class="content">
+        {{ html_posts }}
+      </div>
+    </div>
+  </div>
+{% endif %}

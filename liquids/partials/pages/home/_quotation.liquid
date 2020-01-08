@@ -1,0 +1,9 @@
+{% banners tag:'quote' %}
+  <div class="quote">
+    <div class="page-bleed">
+      {{ banner.description }}
+      <img src="{{ banner.file_url }}" alt="{{ banner.title }}">
+      <span>{{ banner.subtitle }}</span>
+    </div>
+  </div>
+{% endbanners %}

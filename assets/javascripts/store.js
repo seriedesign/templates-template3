@@ -778,6 +778,15 @@ var template_store = {
     init: function () {
       $(document).ready(function() {
 
+        $('.category-tabs .links a').on('click', function(e){
+          e.preventDefault();
+          $('.category-tabs .links a').removeClass('active');
+          $(this).addClass('active');
+          var tag = $(this).attr('href');
+          $('.category-tabs .item').removeClass('active');
+          $('[data-link="'+ tag + '"]').addClass('active');
+        })
+
 
       /* Sliders */
       
@@ -797,10 +806,9 @@ var template_store = {
       })
 
       var sliderSectionHome = new Swiper('#swiper-section', {
-        slidesPerView: 'auto',
-        slidesPerGroup: 2,
+        slidesPerView: 2.7,
         loop: false,
-        spaceBetween: 30,
+        spaceBetween: 60,
         pagination: {
           el: '.swiper-pagination-section',
           type: 'bullets',

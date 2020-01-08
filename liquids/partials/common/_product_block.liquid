@@ -13,8 +13,6 @@
       {{ image | resize: '210x' }} 210w,
       {{ image | resize: '420x' }} 420w,
     {% endcapture %}
-
-    <picture class="img-container">
       <img
         alt="{{ product.name }}" 
         title="{{ product.name }}"
@@ -26,14 +24,18 @@
               (max-width: 1400px) 350px,
               (max-width: 767px) 210px,
               (max-width: 480px) 420px" />
-    </picture>
   {% endfor %}
 {% endcapture %}
 
 <div class="product-block {{class_sold_out}}">
   <figure class="product-top">
     <a href="{{product.url}}">
-      {{html_images_product}}
+      <picture class="img-container">
+        {{html_images_product}}
+      </picture>
+      <div class="buy">
+        Comprar
+      </div>
     </a>
   </figure>
 
