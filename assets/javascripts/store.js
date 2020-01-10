@@ -559,6 +559,36 @@ var store = {
 }
 
 var template_store = {
+  setMenuMobile: function () {
+    $("#menu-mobile").mmenu(
+    {
+      // slidingSubmenus: false,
+      extensions: [
+        "pagedim-black"
+      ],
+      navbar: {
+        add: true
+      }
+    },
+    {
+      // configuration
+      offCanvas: {
+        pageSelector: "#wrapper"
+      }
+    });
+
+    mmenu = $("#menu-mobile").data('mmenu');
+
+    $('[data-action="open-menu-mobile"]').on('click', function(event) {
+      event.preventDefault();
+
+      if ($("#menu-mobile").hasClass('mm-opened')) {
+        mmenu.close();
+      } else {
+        mmenu.open();
+      }
+    });
+  },
   /* 
     Manda um ajax para o form de avise-me e também para um form da plataforma para o cliente receber um email
   */
@@ -795,6 +825,7 @@ var template_store = {
         speed: 0,
         followFinger: false,
         allowTouchMove: false,
+        autoHeight: true,
         pagination: {
           el: '.swiper-pagination',
           type: 'bullets',
@@ -816,6 +847,20 @@ var template_store = {
           renderBullet: function (index, className) {
             return '<span class="' + className + '"></span>';
           }
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 1.7,
+            spaceBetween: 30,
+          },
+          768: {
+            slidesPerView: 1.7,
+            spaceBetween: 30,
+          },
+          1024: {
+            slidesPerView: 2.7,
+            spaceBetween: 60,
+          },
         }
       })
 
@@ -997,6 +1042,8 @@ var template_store = {
     }
   },
   init: function () {
+    this.setMenuMobile();
+
     var _this = this;
     // ENVIO DE FORMULÁRIOS
     $('[data-webform]').on('submit', function (event) {

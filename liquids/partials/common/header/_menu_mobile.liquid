@@ -1,0 +1,35 @@
+<nav id="menu-mobile">
+  <ul class="menu mobile" >
+    {% menus position:"principal" %}
+      <li>
+        <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
+        <ul>
+          {% for menu in menu.children %}
+            <li>
+              <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
+              {% if menu.children %}                                
+                <ul>
+                  {% for menu in menu.children %}
+                    <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endmenus %}
+    {% if logged_in %}
+      <li>
+        <a href="{{ account_url }}" class="item link-account" alt="Minha conta">Minha conta</a>
+      </li>
+      <li>
+        <a href="{{ logout_url }}" class="item link-account" alt="Sair">Sair</a>
+      </li>
+    {% else %}
+      <li>
+        <a href="{{ account_url }}" class="item link-login" alt="Entrar">Entrar</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>

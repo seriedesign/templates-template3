@@ -24,6 +24,7 @@ section.category-tabs {
     align-items: center;
     justify-content: center;
     margin-bottom: 50px;
+    flex-wrap: wrap;
     a{
       padding: 10px 20px;
       background: $white;
@@ -50,6 +51,9 @@ section.category-tabs {
       position: relative;
       top: 30px;
       transition: .3s;
+      @include media('xs'){
+        width: calc(100% - 60px);  
+      }
       &.active{
         display: block;
         top: 0;

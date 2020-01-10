@@ -6,7 +6,7 @@
       {% assign target = 'target="_blank"' %}
     {% endif %}
 
-    <a href="{{ menu.url }}" rel="noopener" class="icon" aria-label="{{ menu.title }}" {{ target }}>
+    <a href="{{ menu.url }}" rel="noopener" aria-label="{{ menu.title }}" {{ target }}>
       <svg class="icon">
         <use xlink:href="#icon-{{ menu.tooltip }}" />
       </svg>

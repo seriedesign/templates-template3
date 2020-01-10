@@ -1,20 +1,5 @@
-<!-- HEADER -->
 <header>
-
-  <!-- BANNER TOPO -->
-
-  {% comment %}
-  <div class="top page-bleed">
-
-  </div>
-  {% endcomment %}
-
-
-  <!-- BARRA PRINCIPAL -->
-
   <div class="middle page-bleed">
-
-    <!-- LOGO -->
     {% banners tag: "header_logo" %}
       {% assign logo_url = banner.file_url %}
       {% assign logo_color = banner.color %}
@@ -28,16 +13,13 @@
       </div>
     </div>
 
-    <!-- MENUS -->
     <div class="center">
       {% include 'partials/common/header/menu_desktop' %}
       {% include 'partials/common/header/menu_mobile' %}
     </div>
 
-    <!-- ÍCONES -->
     <div class="right">
       {% include 'partials/common/header/shortcuts' %}
     </div>
   </div>
-
 </header>

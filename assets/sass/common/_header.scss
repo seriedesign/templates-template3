@@ -34,6 +34,9 @@ header {
     
     .center {
       justify-content: center;
+      @include media('xs'){
+        display: none;
+      }
 
       .menu-desktop {
         .menu {
@@ -229,6 +232,21 @@ header {
             margin: 0 20px;
             display: flex;
             align-items: center;
+            @include media('xs'){
+              margin: 0 5px;
+            }
+
+            &.account{
+              @include media('xs'){
+                display: none;
+              }
+            }
+            &.abre-menu{
+              display: none;
+              @include media('xs'){
+                display: flex;
+              }
+            }
 
             & > a {
               
