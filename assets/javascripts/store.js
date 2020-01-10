@@ -933,31 +933,82 @@ var template_store = {
     setGallery: function () {
       var _this = this;
       var gallery = new Swiper(_this.$sliderProduct, {
-
         slidesPerView: 1,
         spaceBetween: 30,
+        watchOverflow: true
+      })
+
+      var galleryThumbs = new Swiper(_this.$thumbsProduct, {
+        slidesPerView: 4,
+        spaceBetween: 10,
         watchOverflow: true,
-        //loop: true,
-
+        direction: 'vertical',
         navigation: {
-          nextEl: _this.$sliderProduct.parent().find('.button-next'),
-          prevEl: _this.$sliderProduct.parent().find('.button-prev'),
-        },
-
-        pagination: {
-          el: _this.$sliderProduct.find('.swiper-pagination'),
-          type: 'bullets',
-          clickable: true
+          nextEl: _this.$thumbsProduct.find('.swiper-button-next'),
+          prevEl: _this.$thumbsProduct.find('.swiper-button-prev'),
         },
       })
 
       this.sliderProduct.push(gallery);
+      this.sliderProduct.push(galleryThumbs);
+
+      $('[data-slide-index]').on('click', function () {
+        //console.log('oie');
+        //console.log($(this).data('index'));
+        gallery.slideTo($(this).data('slide-index') - 1);
+      });
     },
+
     init: function () {
       var _this = this;
 
       _this.showFirstImages();
       _this.setGallery();
+
+      var galleryRelated = new Swiper('.produtos-relacionados .swiper-container', {
+        slidesPerView: 4,
+        spaceBetween: 20,
+        watchOverflow: true,
+        navigation: {
+          nextEl: $('.produtos-relacionados').find('.swiper-button-next'),
+          prevEl: $('.produtos-relacionados').find('.swiper-button-prev'),
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 1
+          },
+          768: {
+            slidesPerView: 3
+          },
+          1024: {
+            slidesPerView: 5
+          },
+        }
+      })
+
+
+      $('.tabs .titulo').on('click', function(){
+        var id = $(this).data('content');
+
+        $('.tabs .titulo').removeClass('active');
+        $(this).addClass('active');
+
+        $('.contents .content').removeClass('active');
+        $(id).addClass('active')
+      })
+
+      $('.infos-compra .minus').on('click', function(e){
+        e.preventDefault();
+        if ($('.infos-compra [name="quantity"]').val() > 1){          
+          $('.infos-compra [name="quantity"]').val(parseInt($('.infos-compra [name="quantity"]').val(), 10) - 1)
+        }
+      });
+
+      $('.infos-compra .plus').on('click', function(e){
+        e.preventDefault();
+        $('.infos-compra [name="quantity"]').val(parseInt($('.infos-compra [name="quantity"]').val(), 10) + 1)
+      });
+
 
       $(document).on('submit', store.config.selectorFormProduct, function (event) {
         event.preventDefault();

@@ -1,5 +1,5 @@
 {% contentfor css_above %}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css">
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline> 
 {% endcontentfor %}
 
 {% contentfor css_page %}
@@ -12,19 +12,49 @@
 
 {% assign current_product = product %}
 
-{% comment %}  {% endcomment %}
-
-<div class="product-section" data-section-product>
+<div class="product-section page-bleed" data-section-product>
   <div class="product-wrap">
-
-    <div class="product-infos">
-      {% include 'partials/product/infos/infos' %}
-    </div>
 
     <div class="product-images" data-product-images>
       {% include 'partials/product/images/images' %}
     </div>
 
+    <div class="product-infos">
+      {% include 'partials/product/infos/infos' %}
+    </div>
+
   </div>
+
+  {% if tabs and tabs != "" %}
+    <div class="tabs">
+      {{tabs}} 
+    </div>
+  {% endif %}
+  {% if content and content != "" %}
+    <div class="contents">
+      {{content}} 
+    </div>
+  {% endif %}
 </div>
+{% for tag in product.tags %}
+  {% if tag.type == "relacionado" %}
+    <div class="produtos-relacionados">
+      <div class="page-bleed">
+        <div class="title">
+          {{ tag.title }}
+        </div>
+        <div class="content swiper-container">
+          <div class="swiper-wrapper">
+            {% load_products tag:tag.name %}
+            {% for product in products %}
+              <div class="swiper-slide">
+                {% include 'partials/common/product_block' %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}  
+{% endfor %}
 

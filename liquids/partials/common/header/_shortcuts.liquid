@@ -15,10 +15,11 @@
       </a>
     </li>
     <li class="item">
-      <a href="{{ cart_url }}">
+      <a href="{{ cart_url }}" class="cart">
         <svg viewBox="0 0 20 20">
           <use href="#icon-cart" />
         </svg>
+        <span class="count">{{ cart.items_count }}</span>
       </a>
     </li>
     <li class="item abre-menu">

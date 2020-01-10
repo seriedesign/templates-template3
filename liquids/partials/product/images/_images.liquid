@@ -1,10 +1,10 @@
 {% assign product_images = product.images | group_images_by_url %}
 
-{% comment %} {% capture html_thumb %}
+{% capture html_thumb %}
   {% for image in product_images %}
     {% include 'partials/product/images/item_image_thumb' with image %}
   {% endfor %}
-{% endcapture %} {% endcomment %}
+{% endcapture %}
 
 {% capture html_product_images %}
   {% for image in product_images %}
@@ -19,27 +19,13 @@
 {% endcapture %}{% endcomment %}
 
 <div class="wrapper-images">
-
-  {% comment %} 
+  
   <div class="wrapper-thumbs">
     <div class="swiper-container" data-slider-thumbs>
       <div class="swiper-wrapper">
         {{ html_thumb }}
       </div>
-    </div>
-  </div>
-  {% endcomment %}
-
-  <div class="wrapper-slider">
-
-    <div class="swiper-container" data-main-slider>
-      
-      <div class="swiper-wrapper">
-        {{ html_product_images }}
-        {% comment %}{{ html_product_videos }}{% endcomment %}
-      </div>
-
-      <button type="button" aria-label="Ir para a próxima imagem" class="button-prev">
+      {% comment %} <button type="button" aria-label="Ir para a próxima imagem" class="button-prev">
         <svg class="icon">
           <use xlink:href="#icon-prev" />
         </svg>
@@ -48,10 +34,17 @@
         <svg class="icon">
           <use xlink:href="#icon-next" />
         </svg>
-      </button>
-
+      </button> {% endcomment %}
     </div>
+  </div> 
 
+  <div class="wrapper-slider">
+    <div class="swiper-container" data-main-slider>      
+      <div class="swiper-wrapper">
+        {{ html_product_images }}
+        {% comment %}{{ html_product_videos }}{% endcomment %}
+      </div>
+    </div>
   </div>
 </div>
 

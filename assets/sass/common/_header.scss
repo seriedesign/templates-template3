@@ -229,7 +229,7 @@ header {
           height: 100%;
 
           .item {
-            margin: 0 20px;
+            margin-left: 40px;
             display: flex;
             align-items: center;
             @include media('xs'){
@@ -245,6 +245,24 @@ header {
               display: none;
               @include media('xs'){
                 display: flex;
+              }
+            }
+
+            .cart{
+              position: relative;
+              .count{
+                position: absolute;
+                background: $black;
+                color: $white;
+                width: 15px;
+                height: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 10px;
+                left: 60%;
+                top: -5px;
               }
             }
 

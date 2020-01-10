@@ -13,7 +13,7 @@
 
 $background-color-content: $white;
 $background-color: $white;
-$border-box-content: 2px solid $black;
+$border-box-content: 1px solid $darkgray;
 $border-radius: 0px;
 $main-color: $black;
 $secondary-color: $black;
@@ -100,7 +100,7 @@ $third-font-family: $primary-font-family;
     @include transition;
 
     &:hover {
-      background-color: $main-color-dark;
+      background-color: $white;
       @include transition;
     }
 
@@ -306,8 +306,13 @@ $third-font-family: $primary-font-family;
     width: 100%;
     text-align: center;
     // @extend .btn-primary;
-    height: 60px;
-    line-height: 54px;
+    background: $main-color;
+    background-image: none;
+    border: $border-box-content;
+    box-shadow: none;
+    &:hover {
+      background-color: $white;
+    }
   }
 
   #zip_form {

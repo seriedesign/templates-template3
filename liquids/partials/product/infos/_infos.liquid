@@ -1,3 +1,34 @@
+{% if product.description contains "<hr/>" %}
+  {% assign descParts = product.description | split:"<hr/>" %}
+  {% for part in descParts %}
+    {% if forloop.first %}
+      {% assign descricao = part | strip_html %}
+    {% else %}
+        {% if forloop.index == 2 %}
+          {% assign class = "active" %}
+        {% else %}
+          {% assign class = "" %}
+        {% endif %}
+        {% if part contains "</h1>" %}
+          {% assign p = part | split:"</h1>" %}
+          {% capture tabs %}
+            {{ tabs }}
+            <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
+              {{p[0] | strip_html}}
+            </span>
+          {% endcapture %}
+          {% capture content %}
+            {{ content }}
+            <div class="content {{class}}" id="id-{{forloop.index}}">
+              {{p[1]}}
+            </div>
+          {% endcapture %}
+        {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+
 <div class="infos-block">
   <div class="main-infos">
     <h1 class="product-name">
@@ -26,7 +57,7 @@
     </div>
 
     <div class="description">
-      {{ product.description }}
+      {{ descricao }}
     </div>
 
     <div 
@@ -45,17 +76,18 @@
           {% include 'partials/product/variants/variants' %}
         </div>
 
-        <div class="quantity">
-          <p class="quantity-title">Quantidade</p>
-          <input type="text" name="quantity" value="1">
-        </div>
-
         <div class="msg-response resp-validate" data-msg-retorno>
           <span class="msg"></span>
         </div>
 
         {% if product.available %}
           <div class="actions">
+            <div class="quantity">
+              {% comment %} <p class="quantity-title">Quantidade</p> {% endcomment %}
+              <span class="minus">-</span>
+              <input type="text" name="quantity" value="1">
+              <span class="plus">+</span>
+            </div>
             <button
               type="submit"
               class="add-to-cart-button"
@@ -76,6 +108,40 @@
 
           {% assign classNotify = "active"  %}
         {% endif %}
+
+        <div class="description">
+          <p>Ref: {{ product.reference }}</p>
+          <p>Tags: 
+            {% for tag in product.tags %}
+              {{ tag.title }}
+              {% unless forloop.last %}
+                , 
+              {% endunless %}
+            {% endfor %}
+        </div>
+        <div class="share">
+          <div class="facebook">
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="Compartilhar no Facebook">
+              <svg class="icon">
+                <use xlink:href="#icon-facebook" />
+              </svg>
+            </a>
+          </div>
+          <div class="twitter">
+            <a href="https://twitter.com/share?url={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="Compartilhar no Twitter">
+              <svg class="icon">
+                <use xlink:href="#icon-twitter" />
+              </svg>
+            </a>
+          </div>
+          <div class="whatsapp">
+            <a href="https://wa.me/?text={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="Compartilhar no WhatsApp">
+              <svg class="icon">
+                <use xlink:href="#icon-whatsapp" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </form>
 
       {% include 'partials/product/form_notify', classNotify: classNotify %}
