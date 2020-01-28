@@ -1,27 +1,16 @@
 {
-  "name": "vnda_gulp",
+  "name": "estrutura_padrao",
   "version": "2.0.0",
-  "description": "Módulos utilizados no gulpfile - Vnda",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "gulp": "gulp"
+    "build": "git submodule add git@gitlab.com:vnda/setup/build.git",
+    "update": "git submodule update",
+    "wiki": "store=$(basename \"$PWD\") && git submodule add git@gitlab.com:vnda/setup/${store}.wiki.git",
+    "start": "npm i && cd build && npm i",
+    "dev": "cd build && npm run dev"
   },
-  "author": "Vnda",
-  "license": "ISC",
-  "dependencies": {},
-  "resolutions": {
-    "natives": "^1.1.3"
-  },
+  "author": "Vnda - Tecnologia em Ecommerce",
+  "license": "MIT",
   "devDependencies": {
-    "gulp": "^3.9.1",
-    "gulp-autoprefixer": "^4.0.0",
-    "gulp-clean-css": "^3.9.0",
-    "gulp-imagemin": "^4.0.0",
-    "gulp-inline-source": "^3.1.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-sass": "^4.0.1",
-    "gulp-terser": "^1.1.7",
-    "gulp-usemin": "^0.3.14",
     "swiper": "5.0.2"
   }
 }
