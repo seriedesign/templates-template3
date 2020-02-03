@@ -1,3 +1,107 @@
-body {
-  box-sizing: border-box;
+@import "../base/variables";
+@import "../base/mixins";
+
+.section-heading {
+  text-align: center;
+  padding: 50px 0;
+
+  h2 {
+    display: inline-block;
+    position: relative;
+    &:after {
+      content: "";
+      display: inline-block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      transform: scaleX(0.3) translateY(25px);
+      height: 2px;
+      background: $accent-color;
+    }
+  }
+}
+.login-body{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  padding-bottom: 50px;
+  justify-content: space-between;
+  @include media('xs'){
+    flex-direction: column;
+  }
+  .box-login, .box-register{
+    width: 48%;
+    @include media('xs'){
+      width: 100%;
+    }
+    .title-form{
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: $black;
+      font-size: 16px;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+    .field{
+      label{
+        font-size: 16px;
+        display: block;
+        //font-weight: 300;
+        margin-bottom: 5px;
+      }
+      input{
+        height: 37px;
+        border: 1px solid $black;
+        text-align: left;
+        text-indent: 5px;
+        font-style: normal;
+        font-size: 16px;
+        width: calc(100% - 2px);
+        margin-bottom: 15px;
+        &:focus{
+          outline: none;
+        }
+      }
+      .fa{
+        margin-right: 10px;
+      }
+    }
+    .form{
+      width: 100%;
+      margin: 0 auto;
+      &.wrapper-form-recover{
+        display: none;
+      }
+    }
+    .btn-submit{
+      color: $white;
+      padding: 15px 25px;
+      display: inline-block;
+      background: $black;
+      border: 1px solid $black;
+      border-radius: 0;
+      cursor: pointer;
+      width: 100%;
+      font-weight: normal;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    .forget-password{
+      color: $black;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .btn-fb{
+      color: $black;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  }
 }

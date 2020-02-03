@@ -1,8 +1,9 @@
-@import '../base/mixins';
+
 @import '../base/variables';
+@import '../base/mixins';
 
 .content {
-  @extend .container;
+  //@extend .container;
   margin: auto;
   padding-top: 30px;
   padding-bottom: 30px;

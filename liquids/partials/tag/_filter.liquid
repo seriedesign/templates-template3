@@ -1,0 +1,133 @@
+{% comment %}Filtro de cores - property1{% endcomment %}
+
+{% assign cores = aggregations.properties.property1 | sort:'value' %}
+
+{% if aggregations.properties.property1.size > 0 %}
+  {% for cor in cores %}
+    {% if cor.value != '' %}
+      {% capture html_filtro_cor %}
+        {{ html_filtro_cor }}
+        {% assign class_selected = '' %}
+        {% assign attr_selected = '' %}
+        {% if params.cor contains cor.value %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+        <li data-cor='{{ cor.value }}' class="{{ class_selected }}">        
+          <input type="checkbox" name="cor[]" value="{{ cor.value }}" id="cor_{{ forloop.index0 }}" onChange="this.form.submit()" {{ attr_selected }}> 
+          <label for="cor_{{ forloop.index0 }}" ata-filter-cor="{{ cor.value }}" class="{{ class_selected }}">
+            <span class="color" style="background-color: {{ cor.value }}"></span> 
+          </label>
+        </li>
+      {% endcapture %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% comment %}Filtro de tamanhos - property2{% endcomment %}
+
+{% assign tamanhos = aggregations.properties.property2 | sort:'value' %}
+
+{% if aggregations.properties.property2.size > 0 %}
+  {% for tamanho in tamanhos %}
+    {% if tamanho.value != '' %}
+      {% capture html_filtro_tamanho %}
+        {{ html_filtro_tamanho }}
+        {% assign class_selected = '' %}
+        {% assign attr_selected = '' %}
+        {% if params.tamanho contains tamanho.value %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+        <li data-tamanho='{{ tamanho.value }}' class="{{ class_selected }}" data-filter-tamanho>        
+          <input type="checkbox" name="tamanho[]" value="{{ tamanho.value }}" id="tamanho_{{ forloop.index0 }}" onChange="this.form.submit()" {{ attr_selected }}> 
+          <label for="tamanho_{{ forloop.index0 }}" ata-filter-tamanho="{{ tamanho.value }}" class="{{ class_selected }}">
+  
+            {{ tamanho.value }}
+          </label>
+        </li>
+      {% endcapture %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% comment %}Filtro de preços - banner{% endcomment %}
+
+{% assign pricePow = params.price %}
+{% banners tag:'filter-price' %}
+  {% capture html_filtro_preco %}
+    {{ html_filtro_preco }}
+    {% if pricePow == banner.subtitle %}
+      {% assign class_selected = 'selected' %}
+      {% assign attr_selected = 'checked' %}
+    {% else %}
+      {% assign class_selected = '' %}
+      {% assign attr_selected = '' %}
+    {% endif %}
+    <li class="{{ class_selected }}">
+      <input
+        type="radio"
+        name="price"
+        value="{{ banner.subtitle }}"
+        id="price_{{ forloop.index0 }}"
+        onChange="this.form.submit()"
+        {{ attr_selected }} >
+      <label for="price_{{ forloop.index0 }}">{{ banner.title }}</label>
+    </li>
+  {% endcapture %}
+{% endbanners %}
+
+<section id="filtros">
+  <form action="" class="container">
+    <div class="filtro cor">
+      <strong>Cor</strong>
+      <ul>     
+        {{ html_filtro_cor }}
+      </ul>
+    </div>
+    <div class="filtro tamanho">
+      <strong>Tamanho</strong>
+      <ul data-list-filters-tamanho>          
+        {{ html_filtro_tamanho }}
+      </ul>
+    </div>
+    <div class="filtro ordenacao">
+      <strong>Ordenar</strong>
+      <ul>          
+        {% for option in sort_options %}
+          {% assign class_selected = '' %}
+          {% assign attr_selected = '' %}
+          {% if option.value != '' %}
+            {% if params.sort contains option.value %}
+              {% assign class_selected = 'selected' %}
+              {% assign attr_selected = 'checked' %}
+            {% endif %}
+          {% endif %}
+          {% if params.sort == nil or params.sort == '' %}
+            {% if option.value == '' %}
+              {% assign class_selected = 'selected' %}
+              {% assign attr_selected = 'checked' %}
+            {% endif %}
+          {% endif %}
+          <li class="{{ class_selected }}" data-test='{{ params }}'>
+            <input
+              type="radio"
+              name="sort"
+              value="{{ option.value }}"
+              id="sort_{{ forloop.index0 }}"
+              onChange="this.form.submit()"
+              {{ attr_selected }} >
+            <label for="sort_{{ forloop.index0 }}">{{ option.label }}</label>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="filtro preco">
+      <strong>Preço</strong>
+      <ul>
+        {{ html_filtro_preco }}        
+      </ul>
+    </div>
+    <a href="{{ home_url }}{{ tag.name }}" class="limpar-filtros">Limpar filtros</a>
+  </form> 
+</section>

@@ -140,6 +140,37 @@
 /* ==========================================================================
   Componentes da loja
 ========================================================================== */
+.flag {
+  position: absolute;
+  z-index: 4;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 5px;
+}
+.flag.centro {
+  right: 50%;
+  transform: scale(1) translateX(50%);
+}
+.flag.direita {
+  right: 5px;
+}
+.flag.esquerda {
+  left: 5px;
+}
+.flag.topo {
+  top: 5px;
+}
+.flag.base {
+  bottom: 5px;
+}
+.flag img {
+  display: block;
+}
+
 .product-block {
   height: 100%;
   display: flex;

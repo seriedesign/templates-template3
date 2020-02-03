@@ -1,0 +1,30 @@
+.flag {
+  position: absolute;
+  z-index: 4;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 5px;
+  &.centro {
+    right: 50%;
+    transform: scale(1) translateX(50%);
+  }
+  &.direita {
+    right: 5px;
+  }
+  &.esquerda {
+    left: 5px;
+  }
+  &.topo {
+    top: 5px;
+  }
+  &.base {
+    bottom: 5px;
+  }
+  img {
+    display: block;
+  }
+}

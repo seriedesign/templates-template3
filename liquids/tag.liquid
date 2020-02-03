@@ -1,5 +1,5 @@
 {% contentfor css_above %}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css">
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css" inline>
 {% endcontentfor %}
 
 {% contentfor css_page %}
@@ -8,7 +8,12 @@
 
 {% assign per_page = 24 %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name page: params.page per_page: per_page sort: params.ordenacao %}
+{% if params.price contains '-' %}
+  {% assign max = params.price | split:'-'| last %}
+  {% assign min = params.price | split:'-'| first %}
+{% endif %}
+
+{% load_products tag: tag.name parent_tag: parent_tag.name page: params.page per_page: per_page per_page sort: params.sort property1_values:params.cor property2_values:params.tamanho min_price:min max_price:max %}
 
 {% capture html_products %}
   {% for product in products %}
@@ -16,10 +21,37 @@
   {% endfor %}
 {% endcapture %}
 
-{% comment %}  {% endcomment %}
-
 <div class="section-list-products">
-  <div class="product-list-content">
+  <div class="topo-tag" {% if tag.image_url != nil %} style="background-image: url({{ tag.image_url }}); background-size: cover; background-position: center;" {% endif %}>
+    <div class="container">
+      <h2>{{ tag.title }}</h2>
+      <div class="breadcrumbs">
+        <li>
+          <a href="{{ home_url }}">Home</a>
+          >
+        </li>
+        {% if parent_tag %}
+          <li>
+            <a href="/{{ parent_tag.name }}">{{ parent_tag.title }}</a>
+            >
+          </li>
+        {% endif %}
+        <li><span class="current">{{ tag.title }}</span></li>
+      </div>
+    </div>
+  </div>
+  <div class="filter">
+    <div class="container">
+      <p class="product-count">
+        {{ pagination.count }} produtos encontrados
+      </p>
+      <div class="open-filter">
+        + Filtrar
+      </div>
+    </div>
+  </div>
+  {% include 'partials/tag/filter' %}
+  <div class="container product-list-content">
     <div class="products-wrapper">
       <div class="list-products">
         {{ html_products }}

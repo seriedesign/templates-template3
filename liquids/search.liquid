@@ -1,5 +1,5 @@
 {% contentfor css_above %}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css">
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css" inline>
 {% endcontentfor %}
 
 {% contentfor css_page %}
@@ -8,20 +8,35 @@
 
 {% assign per_page = 24 %}
 
-{% load_products q: params.q page: params.page per_page: per_page %}
+{% load_products q:params.q page: params.page per_page: per_page per_page %}
 
-
-{% comment %}  {% endcomment %}
+{% capture html_products %}
+  {% for product in products %}
+    {% include 'partials/common/product_block' %}
+  {% endfor %}
+{% endcapture %}
 
 <div class="section-list-products">
-  <div class="product-list-content">
-
-    <div class="section-filters">
-      <div class="wrapper-filters">
-        <h1 class="title">Pesquisa por: {{ params.q }}</h1>
+  <div class="topo-tag">
+    <div class="container">
+      <h2>Busca por: {{ params.q }}</h2>
+      <div class="breadcrumbs">
+        <li>
+          <a href="{{ home_url }}">Home</a>
+          >
+        </li>
+        <li><span class="current">Busca por: {{ params.q }}</span></li>
       </div>
     </div>
-
+  </div>
+  <div class="filter">
+    <div class="container">
+      <p class="product-count">
+        {{ pagination.count }} produtos encontrados
+      </p>
+    </div>
+  </div>
+  <div class="container product-list-content">
     <div class="products-wrapper">
       <div class="list-products">
         {{ html_products }}

@@ -32,15 +32,27 @@
     <a href="{{product.url}}">
       <picture class="img-container">
         {{html_images_product}}
+        {% include 'partials/common/flag' %} 
       </picture>
       <div class="buy">
-        Comprar
+        {% if product.available %}
+          Comprar
+        {% else %}
+          Produto indisponível
+        {% endif %}
       </div>
     </a>
   </figure>
 
   <figcaption class="product-bottom">
     <a href="{{product.url}}"><h4 class="name">{{product.name}}</h4></a>
-    <p class="price">{{product.price | money_format }}</p>
+    <p class="price">
+      {% if product.on_sale %}
+        <del>{{ product.price | money_format }}</del>
+        <ins>{{ product | apply_discount | money_format }}</ins>
+      {% else %}
+        {{ product.price | money_format }}
+      {% endif %}
+    </p>
   </figcaption>
 </div>

@@ -1032,7 +1032,13 @@ var template_store = {
   },
   tag: {
     init: function () {
-
+      $('.open-filter').on('click', function(){
+        if ($('#filtros').innerHeight() > 0){
+          $('#filtros').css('height', 0)
+        } else {
+          $('#filtros').css('height', $('#filtros').find('.container').innerHeight() + 50)
+        }
+      })
     }
   },
   login: {

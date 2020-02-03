@@ -1,6 +1,6 @@
 {% credits %}
 {% contentfor css_above %}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css">
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css" inline>
 {% endcontentfor %}
 {% contentfor opengraph %}
   <title>Minha Conta - {{ store.name }}</title>
@@ -11,7 +11,7 @@
   <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
 {% endcontentfor %}
 
-<div class="content">
+<div class="container content">
   <section class="account">
     <p class="logout" >
       <a href="{{ logout_url }}">Sair</a>
@@ -22,16 +22,16 @@
         document.addEventListener("DOMContentLoaded", function(event) {
           var widget = new Vnda.AccountWidget({
             spacing: 0.4,
-            fontFamily: 'Space Mono, monospace',
+            fontFamily: 'Montserrat, monospace',
             borderRadius: 0,
             palette: {
-              primary1Color: '#E0AF1F',
-              textColor: '#121212',
+              primary1Color: '#000000',
+              textColor: '#000000',
               alternateTextColor: '#fff',
               canvasColor: '#fff',
-              borderColor: '#B5B5B5',
-              disabledColor: '#B5B5B5',
-              shadowColor: '#fff'
+              borderColor: '#000000',
+              disabledColor: '#000000',
+              shadowColor: '#000000'
             }
           });
 
