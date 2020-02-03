@@ -1,0 +1,21 @@
+{% banners tag:'fullbanner-page' %}
+  <div class="topo-page" style="background-image: url({{ banner.file_url }}); background-size: cover; background-position: center;">
+    <div class="container">
+      <h2>{{ page.title }}</h2>
+      <div class="breadcrumbs">
+        <li>
+          <a href="{{ home_url }}">Home</a>
+          /
+        </li>
+        <li><span class="current">{{ page.title }}</span></li>
+      </div>
+    </div>
+  </div>
+{% endbanners %}
+
+{% assign position = page.slug | prepend: 'page-' %}
+{% banners tag:position %}
+  <div class="container content">
+    {{ banner.description }}
+  </div>
+{% endbanners %}
