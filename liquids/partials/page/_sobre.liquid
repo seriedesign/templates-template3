@@ -24,13 +24,13 @@
         {{ banner.description }}
       </div>
       <div class="right">
-        <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+        <img src="{{ banner.file_url | resize:'1000x' }}" alt="{{ page.title }}">
       </div>
     </div>
   {% endbanners %}
   {% banners tag:'sobre2' %}
     <div class="sobre-2">
-      <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+      <img src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
     </div>
   {% endbanners %}
 </div>

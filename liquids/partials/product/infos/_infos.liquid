@@ -26,6 +26,8 @@
         {% endif %}
     {% endif %}
   {% endfor %}
+{% else %}
+  {% assign descricao = product.descricao %}
 {% endif %}
 
 
@@ -111,13 +113,6 @@
 
         <div class="description">
           <p>Ref: {{ product.reference }}</p>
-          <p>Tags: 
-            {% for tag in product.tags %}
-              {{ tag.title }}
-              {% unless forloop.last %}
-                , 
-              {% endunless %}
-            {% endfor %}
         </div>
         <div class="share">
           <div class="facebook">

@@ -21,14 +21,14 @@ var instagram = {
         callback(_resp);
       })
       .fail(function(_error) {
-        console.error(_error.responseText);
+        //console.error(_error.responseText);
       });
     },
     getPosts: function (callback) {
       var _this = this;
   
       if (localStorage.instagramCache && _this.validateCache()) {
-        console.log("existe cache e ele é válido");
+        //console.log("existe cache e ele é válido");
         
         var data = _this.fetchFromCache();
   
@@ -37,7 +37,7 @@ var instagram = {
         _this.renderPosts();
   
       } else {
-        console.log("nao existe cache");
+        //console.log("nao existe cache");
   
         _this.getPostsFromApi(function (_resp) {
           _this.posts = _resp.data;
@@ -56,14 +56,14 @@ var instagram = {
       var htmlPosts = '';
       var $boxPosts = _this.boxPosts;
   
-      console.info('init renderPosts', _this.posts);
-      console.info(typeof _this.posts, _this.posts.length);
+      //console.info('init renderPosts', _this.posts);
+      //console.info(typeof _this.posts, _this.posts.length);
   
       if (typeof _this.posts != 'undefined') {
-        console.info('entrou aqui');
+        //console.info('entrou aqui');
         for (var i = 0; i < _this.posts.length; i++) {
   
-          console.info(_this.posts[i]);
+          //console.info(_this.posts[i]);
   
           var altImg;
   
@@ -121,13 +121,13 @@ var instagram = {
       var cache = JSON.parse(localStorage.instagramCache);
       var today = this.todayDate();
   
-      console.log(cache.expires)
-      console.log(today)
+      //console.log(cache.expires)
+      //console.log(today)
       var a = new Date(today),
           b = new Date(cache.expires),
           difference = this.dateDiffInDays(a, b);
   
-      console.log(difference);
+      //console.log(difference);
   
       if (difference > 0) {
         return true;
@@ -138,10 +138,10 @@ var instagram = {
     init: function () {
       var _this = this;
   
-      console.info('init instagram');
+      //console.info('init instagram');
   
       if (_this.boxPosts.length > 0) {
-        console.info('carrega o instagram');
+        //console.info('carrega o instagram');
   
         _this.boxPosts.each(function(index, el) {
           _this.getPosts(function () {
@@ -173,8 +173,8 @@ var instagram = {
       }
     }
   }
-  console.log('oieeeeeee')
+  //console.log('oieeeeeee')
   $(window).on('load', function(){
-    console.log('ready');
+    //console.log('ready');
     instagram.init();
   });

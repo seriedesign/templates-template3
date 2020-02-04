@@ -95,7 +95,7 @@ var variants = {
   },
   setDisponibility: function () {
     var _this = this;
-    console.info('setDisponibility');
+    //console.info('setDisponibility');
     // console.info(_this.config);
 
     if (_this.config.qtdAttributes > 1) {
@@ -208,9 +208,9 @@ var variants = {
     var $attr2 = this.config.$attr2;
     var $attr3 = this.config.$attr3;
 
-    console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-    console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-    console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
     // atributo com dropdown
     if ($attr1.find('[data-attribute-value][data-available=true]').first().length > 0) {
@@ -257,8 +257,8 @@ var variants = {
 
     objVariant = vnda.variants.find(objFindVariant);
 
-    console.info('objFindVariant', objFindVariant);
-    console.info('objVariant', objVariant);
+    //console.info('objFindVariant', objFindVariant);
+    //console.info('objVariant', objVariant);
 
     return objVariant;
 
@@ -345,8 +345,8 @@ var variants = {
     obj[_attributeName] = String(_value);
     var results = vnda.variants.find(obj);
 
-    console.info('checkCombinations', _attributeName, _value);
-    console.info('results combinations', results);
+    //console.info('checkCombinations', _attributeName, _value);
+    //console.info('results combinations', results);
 
     // Verifica a disponibilidade dos tamanhos quando uma cor é selecionada
     if (_this.config.attr1Name == _attributeName) {
@@ -362,7 +362,7 @@ var variants = {
         var tamanho = tamanhos[i];
         var $tamanho = $('[data-attribute-value="' + tamanho + '"]');
 
-        console.info('corTamanhoResults', corTamanhoResults);
+        //console.info('corTamanhoResults', corTamanhoResults);
 
         if (corTamanhoResults.length > 0) {
           var variantResult = corTamanhoResults[0];
@@ -419,8 +419,8 @@ var variants = {
     var $imagesWithoutSkus = $mainImages.find('.image-without-sku');
     var $thumbsWithoutSkus = $thumbsImages.find('.image-without-sku');
 
-    console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
-    console.info('[data-skus-image*="' + _sku + '"]');
+    //console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
+    //console.info('[data-skus-image*="' + _sku + '"]');
 
     if (qtdImagesSku > 0) {
       // Esconde as imagens que não contém o sku
@@ -451,7 +451,7 @@ var variants = {
         .addClass('active');
 
       // $(document.body).trigger("sticky_kit:recalc");
-      console.log(slideProduct)
+      //console.log(slideProduct)
       slideProduct.update();
       slideProduct.slideTo(0);
     } else {
@@ -544,9 +544,9 @@ function attr1Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
   if ($attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first().length > 0) {
     //console.log('THIS', $attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first())
@@ -563,9 +563,9 @@ function attr2Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
   if ($attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first().length > 0) {
     //console.log('THIS', $attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first())

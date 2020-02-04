@@ -95,9 +95,9 @@ var store = {
       }
 
       //  verifica se a quantidade é válida
-      console.log(_$form.find('input[name="quantity"]').val());
+      //console.log(_$form.find('input[name="quantity"]').val());
       if (_$form.find('input[name="quantity"]').val() <= 0) {
-        console.log("qtd invalida");
+        //console.log("qtd invalida");
         validated = false;
         errorsTxt.push('Quantidade indisponível');
       }
@@ -141,7 +141,7 @@ var store = {
       var errorText = JSON.parse(_result.responseText);
 
       if (typeof(_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        console.info(errorText);
+        //console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -179,7 +179,7 @@ var store = {
       }
 
       if (typeof (_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        console.info(errorText);
+        //console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -198,8 +198,8 @@ var store = {
     var form = _$form.serialize();
     var $boxResponse = _$parent.find('[data-form-product] .msg-response:not(.resp-validate)');
 
-    console.info('addItem');
-    console.info('addItem', _$form.serializeArray());
+    //console.info('addItem');
+    //console.info('addItem', _$form.serializeArray());
 
     if (!$btnComprar.hasClass('adding')) {
       $.ajax({
@@ -212,8 +212,8 @@ var store = {
         }
       })
       .done(function(resp) {
-        console.log("success");
-        console.info(resp);
+        //console.log("success");
+        //console.info(resp);
 
         if (typeof template_store.addItemResult == 'function') {
           template_store.addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
@@ -222,10 +222,10 @@ var store = {
         }
       })
       .fail(function(resp) {
-        console.log("error");
-        console.error(resp);
-        console.error(resp.responseText);
-        console.error(resp.responseText.error);
+        //console.log("error");
+        //console.error(resp);
+        //console.error(resp.responseText);
+        //console.error(resp.responseText.error);
 
         if (typeof template_store.addItemResult == 'function') {
           template_store.addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
@@ -234,7 +234,7 @@ var store = {
         }
       })
       .always(function() {
-        console.log("complete");
+        //console.log("complete");
         $btnComprar.removeClass('adding');
       });
     }
@@ -255,9 +255,9 @@ var store = {
       }
     }
 
-    console.info('addItemAssinatura');
-    console.info('addItemAssinatura', data);
-    console.info('addItemAssinatura', JSON.stringify(data));
+    //console.info('addItemAssinatura');
+    //console.info('addItemAssinatura', data);
+    //console.info('addItemAssinatura', JSON.stringify(data));
 
     if (!$btnComprar.hasClass('adding')) {
       $.ajax({
@@ -272,8 +272,8 @@ var store = {
         }
       })
         .done(function (resp) {
-          console.log("success");
-          console.info(resp);
+          //console.log("success");
+          //console.info(resp);
 
           if (typeof template_store.addItemResult == 'function') {
             template_store.addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
@@ -282,10 +282,10 @@ var store = {
           }
         })
         .fail(function (xhr, status, error) {
-          console.log("error");
-          console.error(xhr);
-          console.error(status);
-          console.error(error);
+          //console.log("error");
+          //console.error(xhr);
+          //console.error(status);
+          //console.error(error);
 
           var resp = {
             error: 'Houve um problema ao adicionar. Tente mais tarde ou entre em contato.',
@@ -298,7 +298,7 @@ var store = {
           }
         })
         .always(function () {
-          console.log("complete");
+          //console.log("complete");
           $btnComprar.removeClass('adding');
         });
     }
@@ -320,7 +320,7 @@ var store = {
         }
       })
       .done(function(_cart) {
-        console.log("success");
+        //console.log("success");
 
         if ($body.width() > 768) {
           if (store.config.addToCartOpenCartpopup) {
@@ -339,7 +339,7 @@ var store = {
         }
       })
       .fail(function(error) {
-        console.log("erro ao remover", error.responseText);
+        //console.log("erro ao remover", error.responseText);
       })
       .always(function() {
         _$item.removeClass('removing');
@@ -430,7 +430,7 @@ var store = {
         // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
       })
       .always(function() {
-        console.log("complete");
+        //console.log("complete");
         _$form.removeClass('sending');
       });
     }
@@ -501,7 +501,7 @@ var store = {
           }
         })
         .done(function(resp) {
-          console.log("success", resp);
+          //console.log("success", resp);
 
           if (resp.error) {
             store.setMsgResponse(resp.error, 'error', _$form);
@@ -512,10 +512,10 @@ var store = {
           }
         })
         .fail(function(resp) {
-          console.error("error", error.responseText);
+          //console.error("error", error.responseText);
         })
         .always(function() {
-          console.log("complete");
+          //console.log("complete");
           _$form.removeClass('sending');
         });
       }
@@ -532,7 +532,7 @@ var store = {
           }
         })
         .done(function(resp) {
-          console.log("success", resp);
+          //console.log("success", resp);
 
           if (resp.error) {
             store.setMsgResponse(resp.error, 'error', _$form);
@@ -547,10 +547,10 @@ var store = {
           }*/
         })
         .fail(function(resp) {
-          console.error("error", error.responseText);
+          //console.error("error", error.responseText);
         })
         .always(function() {
-          console.log("complete");
+          //console.log("complete");
           _$form.removeClass('sending');
         });
       }
@@ -606,8 +606,8 @@ var template_store = {
         }
       })
         .done(function (resp) {
-          console.log("success");
-          console.info(resp);
+          //console.log("success");
+          //console.info(resp);
 
           var msgSuccess = 'Você receberá um e-mail quando o produto estiver disponível';
 
@@ -662,13 +662,13 @@ var template_store = {
           }
         })
         .fail(function (resp) {
-          console.log("error");
-          console.error(resp);
-          console.error(resp.responseText);
-          console.error(resp.responseText.error);
+         //console.log("error");
+          //console.error(resp);
+          //console.error(resp.responseText);
+          //console.error(resp.responseText.error);
 
           var errorText = JSON.parse(resp.responseText);
-          console.info(errorText);
+          //console.info(errorText);
 
 
           _$form.find('.msg-response').removeClass('happy');
@@ -728,7 +728,7 @@ var template_store = {
           scrollTop: _$boxResponse.offset().top
         }, '250');
 
-        console.info(errorText);
+        //console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -769,7 +769,7 @@ var template_store = {
       var _this = this;
       var $boxCart = $('[data-cart-body]');
 
-      console.log(_cart.items_count)
+      //console.log(_cart.items_count)
 
       store.updateCartCount(_cart.items_count);
 
@@ -870,7 +870,7 @@ var template_store = {
         var $grid = $('.grid').masonry({
           // options
           itemSelector: '.grid-item',
-          // columnWidth: '.grid-item',
+          //columnWidth: '.grid-item',
           percentPosition: true
         });
 
@@ -916,7 +916,7 @@ var template_store = {
         */
         for (var i = 0; i < variants.length; i++) {
           if (variants[i].main) {
-            console.info(variants[i]);
+            //console.info(variants[i]);
 
             // Procura a imagem que contém o sku e a exibe
             _this.$sliderProduct.find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
@@ -935,7 +935,11 @@ var template_store = {
       var gallery = new Swiper(_this.$sliderProduct, {
         slidesPerView: 1,
         spaceBetween: 30,
-        watchOverflow: true
+        watchOverflow: true,
+        navigation: {
+          nextEl: $('.wrapper-slider').find('.button-next'),
+          prevEl: $('.wrapper-slider').find('.button-prev'),
+        },
       })
 
       var galleryThumbs = new Swiper(_this.$thumbsProduct, {
@@ -1024,7 +1028,7 @@ var template_store = {
         if (respValidated.validated) {
           store.addItem($form, $parent);
         } else {
-          console.info('não foi');
+          //console.info('não foi');
           store.setRespValidateProduct(respValidated, $form, $boxResponse);
         }
       });
@@ -1111,7 +1115,7 @@ var template_store = {
 
       if (honeyPot.length > 0) {
         if (honeyPot.val() != '') {
-          console.info('ROBOT DETECTED');
+          //console.info('ROBOT DETECTED');
           return false;
         }
       }

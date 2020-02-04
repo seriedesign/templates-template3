@@ -7,7 +7,7 @@
     {% banners tag: 'page-banner-atendimento' %}
       {% if banner.file_url and banner.file_url != '' %}
         <div class="image">
-          <img src="{{ banner.file_url }}">
+          <img src="{{ banner.file_url | resize:'100x' }}">
         </div>
       {% endif %}
   
@@ -39,7 +39,7 @@
     <div class="content">      
         <div class="box-contato">
             <form action="/webform" method="POST" class="form" data-webform="contato">
-              <input type="hidden" name="key" value="julianabicudo-contato">
+              <input type="hidden" name="key" value="{{ store.subdomain }}-contato">
               <input type="text" name="honeypot" value="" class="honeypot" style="display: none">
               <input type="hidden" name="reply_to" value="">      
               <div class="msg-retorno" data-msg-retorno="">

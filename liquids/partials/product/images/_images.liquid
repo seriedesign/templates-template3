@@ -20,7 +20,7 @@
 
 <div class="wrapper-images">
   
-  <div class="wrapper-thumbs">
+  <div class="wrapper-thumbs" {% if product_images.size < 2 %} style="display: none" {% endif %}>
     <div class="swiper-container" data-slider-thumbs>
       <div class="swiper-wrapper">
         {{ html_thumb }}
@@ -45,6 +45,16 @@
         {% comment %}{{ html_product_videos }}{% endcomment %}
       </div>
     </div>
+    <button type="button" aria-label="Ir para a próxima imagem" class="button-prev">
+      <svg class="icon">
+        <use xlink:href="#icon-prev" />
+      </svg>
+    </button>
+    <button type="button" aria-label="Ir para a imagem anterior" class="button-next">
+      <svg class="icon">
+        <use xlink:href="#icon-next" />
+      </svg>
+    </button>
   </div>
 </div>
 
