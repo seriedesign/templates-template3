@@ -1,0 +1,36 @@
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/sobre.css" inline>
+{% endcontentfor %}
+
+{% banners tag:'fullbanner-page' %}
+  <div class="topo-page" style="background-image: url({{ banner.file_url }}); background-size: cover; background-position: center;">
+    <div class="container">
+      <h2>{{ page.title }}</h2>
+      <div class="breadcrumbs">
+        <li>
+          <a href="{{ home_url }}">Home</a>
+          /
+        </li>
+        <li><span class="current">{{ page.title }}</span></li>
+      </div>
+    </div>
+  </div>
+{% endbanners %}
+
+<div class="page-bleed content-sobre">
+  {% banners tag:'sobre1' %}
+    <div class="sobre-1">
+      <div class="left">
+        {{ banner.description }}
+      </div>
+      <div class="right">
+        <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+      </div>
+    </div>
+  {% endbanners %}
+  {% banners tag:'sobre2' %}
+    <div class="sobre-2">
+      <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+    </div>
+  {% endbanners %}
+</div>
