@@ -15,9 +15,9 @@
   justify-content: flex-start;
 }
 .tabs .titulo {
-  font-size: 20px;
+  font-size: 1.1rem;
   color: #B5B5B5;
-  padding: 20px 50px;
+  padding: 15px 30px;
   display: block;
   cursor: pointer;
 }

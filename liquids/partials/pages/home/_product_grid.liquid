@@ -1,23 +1,21 @@
-{% load_tag name: "destaques-home" %}
-
-{% load_products tag: "destaques-home" %}
-
 <section class="product-grid">
-  <div class="section-heading">
-    <h2>{{loaded_tag.title}}</h2>
-  </div>
+  {% banners tag:'banners-apoio-title' %}
+    <div class="section-heading">
+      <h2>{{banner.subtitle}}</h2>
+    </div>
+  {% endbanners %}
   <div class="grid page-bleed">
-    {% for product in products %}
+    {% banners tag:'banners-apoio' %}
       <div class="grid-item">
-        <a href="{{product.url}}" aria-label="{{product.title}}">
+        <a href="{{banner.url}}" aria-label="{{banner.title}}">
           <div class="wrapper">
-              <img src="{{product.image_url | resize: '500x'}}" alt="{{product.name}}">
+              <img src="{{banner.file_url | resize: '500x'}}" alt="{{banner.title}}">
             <div class="overlay">
-              <h4>{{product.name}}</h4>
+              <h4>{{banner.subtitle}}</h4>
             </div>
           </div>
         </a>
       </div>
-    {% endfor %}
+    {% endbanners %}
   </div>
 </section>

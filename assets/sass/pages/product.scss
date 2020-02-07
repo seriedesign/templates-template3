@@ -9,9 +9,9 @@
   align-content: center;
   justify-content: flex-start;
   .titulo{
-    font-size: 20px;
+    font-size: 1.1rem;
     color: $mediumgray;
-    padding: 20px 50px;
+    padding: 15px 30px;
     display: block;
     cursor: pointer;
     &.active{

@@ -131,6 +131,10 @@ body {
 .product-wrap .product-infos .infos-block .prod-option input:checked + .label {
   border: 2px solid #121212;
 }
+.product-wrap .product-infos .infos-block .prod-option input:checked + .label .color {
+  width: 24px !important;
+  height: 24px !important;
+}
 .product-wrap .product-infos .infos-block .prod-option .label {
   width: 30px;
   height: 30px;
@@ -161,12 +165,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 10px;
+  cursor: pointer;
 }
 .product-wrap .product-infos .infos-block .actions .quantity input {
   background: transparent;
   border: 0;
   text-align: center;
-  width: 50px;
+  width: 30px;
 }
 .product-wrap .product-infos .infos-block .actions .add-to-cart-button {
   border: 1px solid #121212;
