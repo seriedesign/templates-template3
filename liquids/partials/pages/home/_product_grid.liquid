@@ -1,11 +1,27 @@
+{% comment %}
+  Internacionalização.
+{% endcomment %}
+
+{% assign banner_apoio_title = "banners_apoio" %}
+{% assign banner_apoio = "banners-apoio" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_apoio_title = banner_apoio_title | append: "_" | append: language %}
+  {% assign banner_apoio = banner_apoio | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização.
+{% endcomment %}
+
 <section class="product-grid">
-  {% banners tag:'banners-apoio-title' %}
+  {% banners tag: banner_apoio_title %}
     <div class="section-heading">
       <h2>{{banner.subtitle}}</h2>
     </div>
   {% endbanners %}
   <div class="grid page-bleed">
-    {% banners tag:'banners-apoio' %}
+    {% banners tag: banner_apoio %}
       <div class="grid-item">
         <a href="{{banner.url}}" aria-label="{{banner.title}}">
           <div class="wrapper">

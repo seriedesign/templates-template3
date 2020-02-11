@@ -1,4 +1,25 @@
-{% banners tag:'newsletter' limit: 1 %}
+{% comment %}
+  Internacionalização.
+{% endcomment %}
+
+{% assign banner_newsletter = "newsletter" %}
+{% assign form_newsletter_submit = "Cadastrar" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_newsletter = banner_newsletter | append: "_" | append: language %}
+
+  {% if language == "en" %}
+    {% assign form_newsletter_submit = "Sign up" %}
+  {% else %}
+    {% assign form_newsletter_submit = "Suscribir" %}
+  {% endif %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização.
+{% endcomment %}
+
+{% banners tag: banner_newsletter limit: 1 %}
     <div class="newsletter" style="background: {{ banner.color }}">
         <div class="page-bleed">
             <div class="left">
@@ -11,7 +32,7 @@
                     <input name="honeypot" class="form-honeypot" type="text">
 
                     <input type="email" name="email" placeholder="{{ banner.subtitle }}" required>
-                    <button type="submit" class="btn-submit">Cadastrar</button>        
+                    <button type="submit" class="btn-submit">{{ form_newsletter_submit }}</button>
                 </form>
             </div>
         </div>

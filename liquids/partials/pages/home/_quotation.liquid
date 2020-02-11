@@ -1,4 +1,18 @@
-{% banners tag:'quote' %}
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign banner_quote = "quote" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_quote = banner_quote | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da internacionalização.
+{% endcomment %}
+
+{% banners tag: banner_quote %}
   <div class="quote">
     <div class="page-bleed">
       {{ banner.description }}

@@ -1,6 +1,19 @@
+{% comment %}
+  Internacionalização.
+{% endcomment %}
+
+{% assign banner_fullbanner = "fullbanner" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_fullbanner = banner_fullbanner | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização.
+{% endcomment %}
 
 {% capture html_fullbanner %}
-  {% banners tag: "fullbanner" %}
+  {% banners tag: banner_fullbanner %}
     {% if forloop.first %}
       {% assign active_default = 'active' %}
     {% else %}

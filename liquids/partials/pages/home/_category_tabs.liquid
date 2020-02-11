@@ -1,4 +1,20 @@
-{% menus position:'produtos-home' %}
+{% comment %}
+  Internacionalização.
+{% endcomment %}
+
+{% assign menu_home_products = "produtos-home" %}
+{% assign banner_category_tabs = "category-tabs" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_post = banner_post | append: "_" | append: language %}
+  {% assign banner_category_tabs = banner_category_tabs | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização.
+{% endcomment %}
+
+{% menus position: menu_home_products %}
   {% assign primeiro = false %}
   {% if forloop.first %}
     {% assign primeiro = true %}
@@ -20,7 +36,7 @@
 
 {% assign html_produtos = html_produtos | strip %}
 
-{% banners tag: 'category-tabs' %}
+{% banners tag: banner_category_tabs %}
   <section class="category-tabs page-bleed">
     <div class="section-heading">
       <h2>{{ banner.subtitle }}</h2>
