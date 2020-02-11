@@ -1,75 +1,140 @@
+{% assign page_title = "Entrar" %}
+{% assign page_heading = "Conecte-se aqui" %}
+
+{% assign form_title_login = "JÁ SOU CLIENTE" %}
+{% assign form_title_register = "AINDA NÃO TENHO CADASTRO" %}
+
+{% assign form_login_recover_password = "Esqueci minha senha" %}
+{% assign form_login_submit = "Entrar" %}
+{% assign form_login_facebook = "Entrar com Facebook" %}
+
+{% assign form_recover_back = "Voltar para o login" %}
+{% assign form_recover_submit = "Recuperar senha" %}
+
+{% assign form_register_submit = "Criar conta" %}
+
+{% assign form_label_email = "Email" %}
+{% assign form_label_password = "Senha" %}
+{% assign form_label_first_name = "Nome" %}
+{% assign form_label_last_name = "Sobrenome" %}
+{% assign form_label_password_confirmation = "Confirme a senha" %}
+
+{% if language == "en" %}
+  {% assign page_title = "Sign In" %}
+  {% assign page_heading = "Log in or create your account" %}
+
+  {% assign form_title_login = "LOG IN" %}
+  {% assign form_title_register = "CREATE YOUR ACCOUNT" %}
+
+  {% assign form_login_recover_password = "Forgot your password?" %}
+  {% assign form_login_submit = "Login" %}
+  {% assign form_login_facebook = "Login with Facebook" %}
+
+  {% assign form_recover_back = "Back to login" %}
+  {% assign form_recover_submit = "Reset password" %}
+
+  {% assign form_register_submit = "Register" %}
+
+  {% assign form_label_email = "E-mail" %}
+  {% assign form_label_password = "Password" %}
+  {% assign form_label_first_name = "First Name" %}
+  {% assign form_label_last_name = "Last Name" %}
+  {% assign form_label_password_confirmation = "Password Confirmation" %}
+{% elsif language == "es" %}
+  {% assign page_title = "Iniciar sesión" %}
+  {% assign page_heading = "Inicie sesión o cree su cuenta" %}
+
+  {% assign form_title_login = "INICIAR SESIÓN" %}
+  {% assign form_title_register = "CREA TU CUENTA" %}
+
+  {% assign form_login_recover_password = "¿Olvidaste tu contraseña?" %}
+  {% assign form_login_submit = "Iniciar sesión" %}
+  {% assign form_login_facebook = "Iniciar sesión con Facebook" %}
+
+  {% assign form_recover_back = "Regresar al inicio de sesión" %}
+  {% assign form_recover_submit = "Recuperar contraseña" %}
+
+  {% assign form_register_submit = "Registrarse" %}
+
+  {% assign form_label_email = "Email" %}
+  {% assign form_label_password = "Contraseña" %}
+  {% assign form_label_first_name = "Nombre" %}
+  {% assign form_label_last_name = "Apellido" %}
+  {% assign form_label_password_confirmation = "Confirmación de contraseña" %}
+{% endif %}
+
 {% contentfor css_above %}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/login_above.css" inline>
 {% endcontentfor %}
 
 {% contentfor opengraph %}
-  <title>Entrar - {{ store.name }}</title>
+  <title>{{ page_title }} - {{ store.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
 {% endcontentfor %}
 
 <div class="section-heading">
     <h2>
-      Conecte-se aqui
+      {{ page_heading }}
     </h2>
 </div>
 
 <div class="login-body" data-content-login>
       <div class="box-login">
         <h4 class="title-form">
-          JÁ SOU CLIENTE
+          {{ form_title_login }}
         </h4>
-        
+
         <form class="wrapper-form-login form-login form" action="{{ login_url }}" method="post" id="form_login" data-form-login>
           <input type="hidden" name="_method" value="put">
           <input type="hidden" name="redirect_to" value="account">
 
           <div class="field">
-            <label for="login-email">Email</label>
+            <label for="login-email">{{ form_label_email }}</label>
             <input type="email" name="email" id="login-email">
           </div>
-    
+
           <div class="field">
-            <label for="login-email">Senha</label>
+            <label for="login-email">{{ form_label_password }}</label>
             <input type="password" name="password" id="login-senha">
           </div>
-   
+
           <div class="field field-forget-password">
             <a href="#" data-forget-password class="forget-password">
-              Esqueci minha senha
+              {{ form_login_recover_password }}
             </a>
           </div>
 
           <div class="field field-submit text-center">
             <button class="btn-2 login btn-action btn-submit" type="submit">
-              Entrar
+              {{ form_login_submit }}
             </button>
           </div>
-          
+
           <div class="msg-retorno" data-msg-retorno>
             <div data-msg></div>
           </div>
 
           <div class="field field-submit login-with-facebook">
             <a href="{% urlfor 'facebook_connect' %}" class="btn-fb">
-              <span class="text-btn">Entrar com Facebook</span>
+              <span class="text-btn">{{ form_login_facebook }}</span>
             </a>
           </div>
         </form>
 
         <form class="wrapper-form-recover form-recover form" action="{{ recover_password_url }}" method="post" id="form-recover" data-form-recover>
           <div class="field">
-            <label for="recover-email">Email</label>
+            <label for="recover-email">{{ form_label_email }}</label>
             <input type="email" name="email" id="recover-email">
           </div>
           <div class="field field-forget-password forgot-password-back text-center">
             <a href="#" data-forget-password-back class="forget-password">
-              Voltar para o login
+              {{ form_recover_back }}
             </a>
           </div>
 
           <div class="field field-submit">
             <button class="btn-2 login btn-action btn-submit" type="submit">
-              Recuperar senha
+              {{ form_recover_submit }}
             </button>
           </div>
 
@@ -80,7 +145,7 @@
       </div>
       <div class="box-register">
         <h4 class="title-form">
-          AINDA NÃO TENHO CADASTRO
+          {{ form_title_register }}
         </h4>
 
         <form class="form-register form" action="{{ login_url }}" method="post" id="form-register" data-form-register>
@@ -89,33 +154,33 @@
           <input type="hidden" name="terms" value="true">
 
           <div class="field">
-            <label for="register-first-name">Nome</label>
+            <label for="register-first-name">{{ form_label_first_name }}</label>
             <input type="text" id="register-first-name" name="first_name">
           </div>
           <div class="field">
-            <label for="register-last-name">Sobrenome</label>
+            <label for="register-last-name">{{ form_label_last_name }}</label>
             <input type="text" id="register-last-name" name="last_name">
           </div>
           <div class="field">
-            <label for="register-email">Email</label>
+            <label for="register-email">{{ form_label_email }}</label>
             <input type="email" id="register-email" name="email">
           </div>
           <div class="field field-password">
-            <label for="register-password">Senha</label>
+            <label for="register-password">{{ form_label_password }}</label>
             <input type="password" id="register-password" name="password">
           </div>
           <div class="field field-confirm-password">
-            <label for="register-confirm-password">Confirme a senha</label>
+            <label for="register-confirm-password">{{ form_label_password_confirmation }}</label>
             <input type="password" id="register-confirm-password" name="password_confirmation">
           </div>
-          
+
           <div class="msg-retorno" data-msg-retorno>
             <div data-msg></div>
           </div>
 
           <div class="field field-submit">
             <button class="btn-2 login btn-action btn-submit" type="submit">
-              Entrar
+              {{ form_register_submit }}
             </button>
           </div>
         </form>
