@@ -21,6 +21,32 @@ texts['pt-BR'] = {
   }
 };
 
+texts['en'] = {
+  quantity: 'quantity',
+  price: 'price',
+  cart_empty: 'Your cart is empty',
+  go_product: 'Go to the product page',
+  btn_edit_cart: 'Edit order',
+  btn_checkout: 'Checkout',
+  btn_success: 'Added!',
+  errorsTxt: {
+    withoutSku: 'Select an attribute.'
+  }
+};
+
+texts['es'] = {
+  quantity: 'cantidad',
+  price: 'precio',
+  cart_empty: 'Su carrito esta vacio',
+  go_product: 'Ir a la página del producto',
+  btn_edit_cart: 'Editar orden',
+  btn_checkout: 'Pagar',
+  btn_success: 'Agregado',
+  errorsTxt: {
+    withoutSku: 'Selecciona un atributo'
+  }
+};
+
 function getText (key, subKey) {
   if (typeof subKey == 'undefined') {
     return texts[language][key];
@@ -589,7 +615,7 @@ var template_store = {
       }
     });
   },
-  /* 
+  /*
     Manda um ajax para o form de avise-me e também para um form da plataforma para o cliente receber um email
   */
   submitFormNotify: function (_$form) {
@@ -684,7 +710,7 @@ var template_store = {
         });
     }
   },
-  /* 
+  /*
     Função que executa o comportamento de quando o produto é adicionado no carrinho
   */
   addItemResult: function (_$form, _typeResult, _result, _$boxResponse) {
@@ -819,7 +845,7 @@ var template_store = {
 
 
       /* Sliders */
-      
+
       var fullbannerSwiper = new Swiper("#fullbanner-swiper", {
         slidesPerView: 1,
         speed: 0,
@@ -866,7 +892,7 @@ var template_store = {
 
 
       /* Masonry grid */
-     
+
         var $grid = $('.grid').masonry({
           // options
           itemSelector: '.grid-item',
@@ -877,7 +903,7 @@ var template_store = {
         $grid.imagesLoaded().progress( function() {
           $grid.masonry('layout');
         });
-        
+
       })
     }
   },
@@ -887,7 +913,7 @@ var template_store = {
     $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
     $thumbsProduct: $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]'),
     sliderProduct: [],
-    /* 
+    /*
       Exibe as primeiras imagens do produto
       ** Importante para quando houver imagem por sku **
     */
@@ -898,8 +924,8 @@ var template_store = {
       var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
 
       if ($imagesWithoutSkus.length > 0) {
-        
-        /* 
+
+        /*
           Todas as imagens sem skus são exibidas sempre
         */
 
@@ -911,7 +937,7 @@ var template_store = {
           .removeClass('inactive')
           .addClass('active');
       } else {
-        /* 
+        /*
           Percorre todas as variantes
         */
         for (var i = 0; i < variants.length; i++) {
@@ -1003,7 +1029,7 @@ var template_store = {
 
       $('.infos-compra .minus').on('click', function(e){
         e.preventDefault();
-        if ($('.infos-compra [name="quantity"]').val() > 1){          
+        if ($('.infos-compra [name="quantity"]').val() > 1){
           $('.infos-compra [name="quantity"]').val(parseInt($('.infos-compra [name="quantity"]').val(), 10) - 1)
         }
       });
@@ -1156,7 +1182,7 @@ quicklink.listen()
 /* Lazy Load */
 
 window.lazyLoadOptions = {
-  elements_selector: '.lazy', 
+  elements_selector: '.lazy',
   callback_load: function (el) {
     $(el).removeClass('lazy--loading');
     $(el).addClass('lazy--loaded');
@@ -1168,7 +1194,7 @@ window.addEventListener('LazyLoad::Initialized', function (e) {
 }, false);
 
 var b = document.getElementsByTagName('body')[0];
-var s = document.createElement('script'); 
+var s = document.createElement('script');
 var v = !('IntersectionObserver' in window) ? '8_17_0' : '10_19_0';
 s.async = true;
 s.src = '/javascripts/lazyload-' + v + '.min.js';
