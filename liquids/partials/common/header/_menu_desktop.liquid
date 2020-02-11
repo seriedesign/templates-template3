@@ -1,6 +1,20 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign i18n_main_menu = "principal" %}
+
+{% unless language == "pt-BR" %}
+  {% assign i18n_main_menu = i18n_main_menu | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
 <!-- MENU DESKTOP -->
 {% capture html_menu_desk %}
-  {% menus position: "principal" %}
+  {% menus position: i18n_main_menu %}
     {% comment %} Checa se é externo {% endcomment %}
     {% if menu.external %}
       {% assign target = "target='_blank'" %}
@@ -38,7 +52,7 @@
       {% if has_children %}
         {% comment %} Monta o submenu {% endcomment %}
         {% for child in menu.children %}
-          
+
           {% comment %} Checa se é externo {% endcomment %}
           {% if child.external %}
             {% assign target_child = "target='_blank'" %}
@@ -54,7 +68,7 @@
             {% assign has_grandchildren_class = '' %}
             {% assign has_grandchildren = false %}
           {% endif %}
-        
+
 
           {% if forloop.first %}
             <div class="submenu-container">
@@ -68,12 +82,12 @@
                     {% for grandchildren in child.children %}
                       {% comment %} Checa se é externo {% endcomment %}
                       {% if grandchildren.external %}
-                        {% assign target_grandchild = "target='_blank'" %}  
+                        {% assign target_grandchild = "target='_blank'" %}
                       {% else %}
-                        {% assign target_grandchild = "" %}  
+                        {% assign target_grandchild = "" %}
                       {% endif %}
 
-                      <li><a href="{{grandchildren.url}}" {{target_grandchild}}>{{grandchildren.title}}</a></li>                      
+                      <li><a href="{{grandchildren.url}}" {{target_grandchild}}>{{grandchildren.title}}</a></li>
                     {% endfor %}
                     </ul>
                   {% endif %}

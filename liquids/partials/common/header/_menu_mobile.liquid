@@ -1,13 +1,41 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign i18n_main_menu = "principal" %}
+{% assign text_link_account = "Minha Conta" %}
+{% assign text_link_login = "Entrar" %}
+{% assign text_link_logout = "Sair" %}
+
+{% unless language == "pt-BR" %}
+  {% assign i18n_main_menu = i18n_main_menu | append: "_" | append: language %}
+
+  {% if language == "en" %}
+    {% assign text_link_account = "My Account" %}
+    {% assign text_link_login = "Login" %}
+    {% assign text_link_logout = "Logout" %}
+  {% else %}
+  {% assign text_link_account = "Cuenta" %}
+  {% assign text_link_login = "Iniciar sesión" %}
+  {% assign text_link_logout = "Cerrar sesión" %}
+  {% endif %}
+{% endunless %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
+
 <nav id="menu-mobile">
   <ul class="menu mobile" >
-    {% menus position:"principal" %}
+    {% menus position: i18n_main_menu %}
       <li>
         <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
         <ul>
           {% for menu in menu.children %}
             <li>
               <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
-              {% if menu.children %}                                
+              {% if menu.children %}
                 <ul>
                   {% for menu in menu.children %}
                     <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
@@ -21,14 +49,14 @@
     {% endmenus %}
     {% if logged_in %}
       <li>
-        <a href="{{ account_url }}" class="item link-account" alt="Minha conta">Minha conta</a>
+        <a href="{{ account_url }}" class="item link-account" alt="{{ text_link_account }}">{{ text_link_account }}</a>
       </li>
       <li>
-        <a href="{{ logout_url }}" class="item link-account" alt="Sair">Sair</a>
+        <a href="{{ logout_url }}" class="item link-account" alt="{{ text_link_logout }}">{{ text_link_logout }}</a>
       </li>
     {% else %}
       <li>
-        <a href="{{ account_url }}" class="item link-login" alt="Entrar">Entrar</a>
+        <a href="{{ account_url }}" class="item link-login" alt="{{ text_link_login }}">{{ text_link_login }}</a>
       </li>
     {% endif %}
   </ul>

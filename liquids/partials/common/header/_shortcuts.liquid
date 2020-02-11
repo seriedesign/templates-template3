@@ -1,21 +1,46 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign text_search = "Buscar" %}
+{% assign text_account = "Conta" %}
+{% assign text_cart = "Carrinho de Compras" %}
+{% assign text_menu = "Menu" %}
+
+{% if language == "en" %}
+  {% assign text_search = "Search" %}
+  {% assign text_account = "Account" %}
+  {% assign text_cart = "Cart" %}
+  {% assign text_menu = "Menu" %}
+{% elsif language == "es" %}
+  {% assign text_search = "Buscar" %}
+  {% assign text_account = "Cuenta" %}
+  {% assign text_cart = "Carrito de compras" %}
+  {% assign text_menu = "Menú" %}
+{% endif %}
+
+{% comment %}
+  Fim da internacionalização
+{% endcomment %}
+
 <nav class="shortcuts">
   <ul class="menu">
     <li class="item">
-      <a href="#" id="open-search" aria-label="menu lateral">
+      <a href="#" id="open-search" aria-label="{{ text_search }}">
         <svg viewBox="0 0 20 20">
           <use xlink:href="#icon-search" />
         </svg>
       </a>
     </li>
     <li class="item account">
-      <a href="{{ account_url }}" id="toggle-side-menu" aria-label="menu lateral">
+      <a href="{{ account_url }}" id="toggle-side-menu" aria-label="{{ text_account }}">
         <svg>
           <use href="#icon-account" />
         </svg>
       </a>
     </li>
     <li class="item">
-      <a href="{{ cart_url }}" class="cart">
+      <a href="{{ cart_url }}" class="cart" aria-label="{{ text_cart }}">
         <svg viewBox="0 0 20 20">
           <use href="#icon-cart" />
         </svg>
@@ -23,7 +48,7 @@
       </a>
     </li>
     <li class="item abre-menu">
-      <a href="#" id="toggle-side-menu" aria-label="menu lateral" data-action="open-menu-mobile">
+      <a href="#" id="toggle-side-menu" aria-label="{{ text_menu }}" data-action="open-menu-mobile">
         <svg viewBox="0 0 20 20">
           <use href="#icon-side-menu" />
         </svg>
