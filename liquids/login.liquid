@@ -1,3 +1,7 @@
+{% comment %}
+  Internacionalização: textos estáticos
+{% endcomment %}
+
 {% assign page_title = "Entrar" %}
 {% assign page_heading = "Conecte-se aqui" %}
 
@@ -62,6 +66,10 @@
   {% assign form_label_last_name = "Apellido" %}
   {% assign form_label_password_confirmation = "Confirmación de contraseña" %}
 {% endif %}
+
+{% comment %}
+  Fim da internacionalização.
+{% endcomment %}
 
 {% contentfor css_above %}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/login_above.css" inline>

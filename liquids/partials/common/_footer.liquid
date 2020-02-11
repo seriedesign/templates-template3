@@ -1,21 +1,39 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign banner_logo_branco = "logo-branco" %}
+{% assign banner_infos_footer = "infos-footer" %}
+{% assign menu_footer = "footer" %}
+
+{% unless language == "pt-BR" %}
+  {% assign banner_logo_branco = banner_logo_branco | append: "_" | append: language %}
+  {% assign banner_infos_footer = banner_infos_footer | append: "_" | append: language %}
+  {% assign menu_footer = menu_footer | append: "_" | append: language %}
+{% endunless %}
+
+{% comment %}
+  Fim da internacionalização.
+{% endcomment %}
+
 <footer>
     <div class="page-bleed">
         <div class="column">
-            {% banners tag:'logo-branco' %}
+            {% banners tag: banner_logo_branco %}
                 <div class="logo">
                     <a href="{{ home_url }}">
                         <img src="{{ banner.file_url }}" alt="{{ store.title }}">
                     </a>
                 </div>
             {% endbanners %}
-            {% banners tag:'infos-footer' %}
+            {% banners tag: banner_infos_footer %}
                 <div class="info">
                     {{ banner.description }}
                 </div>
             {% endbanners %}
             {% include 'partials/components/social' %}
         </div>
-        {% menus position:'footer' %}
+        {% menus position: menu_footer %}
             <div class="column">
                 <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
                     <h4>{{ menu.title }}</h4>

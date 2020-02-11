@@ -1,3 +1,45 @@
+{% comment %}
+  Internacionalização: Textos estáticos
+{% endcomment %}
+{% assign i18n_text_buy = "Comprar" %}
+{% assign i18n_text_unavailable = "Produto indisponível" %}
+
+{% comment %}
+  Internacionalização: Nome do produto
+{% endcomment %}
+{% assign product_name = product.name %}
+
+{% if product.name contains "|" %}
+  {% assign i18n_product_names = product.name | split: "|" %}
+
+  {% if language == "en" %}
+    {% assign product_name = i18n_product_names[1] %}
+  {% elsif language == "es" %}
+    {% assign product_name = i18n_product_names[2] %}
+  {% else %}
+    {% assign product_name = i18n_product_names[0] %}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+  Internacionalização: preço do produto
+{% endcomment %}
+
+{% assign product_price = product.price %}
+{% unless language == "pt-BR" %}
+
+  {% for variant in product.variants %}
+    {% if variant.main %}
+      {% assign product_price = variant.properties.property3.value %}
+    {% endif %}
+  {% endfor %}
+
+{% endunless %}
+
+{% comment %}
+  Fim da internacionalização.
+{% endcomment %}
+
 {% assign class_sold_out = '' %}
 {% unless product.available %}
   {% assign class_sold_out = 'sold-out' %}
@@ -14,9 +56,9 @@
       {{ image | resize: '420x' }} 420w,
     {% endcapture %}
       <img
-        alt="{{ product.name }}" 
+        alt="{{ product.name }}"
         title="{{ product.name }}"
-        src="{{ image | resize: '600x' }}" 
+        src="{{ image | resize: '600x' }}"
         srcset="{{ srcset_image }}"
         sizes="
               (min-width: 1921px) 800px
@@ -32,26 +74,30 @@
     <a href="{{product.url}}">
       <picture class="img-container">
         {{html_images_product}}
-        {% include 'partials/common/flag' %} 
+        {% include 'partials/common/flag' %}
       </picture>
       <div class="buy">
         {% if product.available %}
-          Comprar
+          {{ i18n_text_buy }}
         {% else %}
-          Produto indisponível
+          {{ i18n_text_unavailable }}
         {% endif %}
       </div>
     </a>
   </figure>
 
   <figcaption class="product-bottom">
-    <a href="{{product.url}}"><h4 class="name">{{product.name}}</h4></a>
+    <a href="{{product.url}}"><h4 class="name">{{ product_name }}</h4></a>
     <p class="price">
-      {% if product.on_sale %}
-        <del>{{ product.price | money_format }}</del>
-        <ins>{{ product | apply_discount | money_format }}</ins>
+      {% if language == "pt-BR" %}
+        {% if product.on_sale %}
+          <del>{{ product.price | money_format }}</del>
+          <ins>{{ product | apply_discount | money_format }}</ins>
+        {% else %}
+          {{ product.price | money_format }}
+        {% endif %}
       {% else %}
-        {{ product.price | money_format }}
+        {{ product_price | money_format }}
       {% endif %}
     </p>
   </figcaption>
