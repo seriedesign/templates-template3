@@ -60,6 +60,12 @@
   {% endif %}
 {% endif %}
 
+{% capture opengraph %}
+  {{ opengraph }}
+  
+  <title>{{ tag_title }} - {{ store.name }}</title>
+{% endcapture %}
+
 {% if parent_tag %}
   {% assign parent_tag_title = parent_tag.title %}
   
