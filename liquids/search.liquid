@@ -16,23 +16,48 @@
   {% endfor %}
 {% endcapture %}
 
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign text_home = "Home" %}
+{% assign text_products_found = "produtos encontrados" %}
+{% assign text_no_products_found = "Não encontramos nenhum produto :/" %}
+{% assign text_search = "Busca por:" %}
+
+{% if language == "en" %}
+  {% assign text_home = "Home" %}
+  {% assign text_products_found = "products found" %}
+  {% assign text_no_products_found = "No products found :/" %}
+  {% assign text_search = "Search Results for:" %}
+{% elsif language == "es" %}
+  {% assign text_home = "Inicio" %}
+  {% assign text_products_found = "productos encontrados" %}
+  {% assign text_no_products_found = "No encontramos ningún producto. :/" %}
+  {% assign text_search = "Resultados de búsqueda para:" %}
+{% endif %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
 <div class="section-list-products">
   <div class="topo-tag">
     <div class="container">
-      <h2>Busca por: {{ params.q }}</h2>
+      <h2>{{ text_search }} {{ params.q }}</h2>
       <div class="breadcrumbs">
         <li>
-          <a href="{{ home_url }}">Home</a>
+          <a href="{{ home_url }}">{{ text_home }}</a>
           >
         </li>
-        <li><span class="current">Busca por: {{ params.q }}</span></li>
+        <li><span class="current">{{ text_search }} {{ params.q }}</span></li>
       </div>
     </div>
   </div>
   <div class="filter">
     <div class="container">
       <p class="product-count">
-        {{ pagination.count }} produtos encontrados
+        {{ pagination.count }} {{ text_products_found }}
       </p>
     </div>
   </div>
@@ -41,7 +66,7 @@
       <div class="list-products">
         {{ html_products }}
         {% if products.size < 1 %}
-          <p class="without-products">Não encontramos nenhum produto :/</p>
+          <p class="without-products">{{ text_no_products_found }}</p>
         {% endif %}
       </div>
     </div>

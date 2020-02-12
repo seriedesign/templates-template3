@@ -1,5 +1,26 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
 {% assign attribute_value = variant.value %}
+
+{% if variant.value contains "[idioma]" %}
+  {% assign i18n_variant_values = variant.value | split: "[idioma]" %}
+  
+  {% assign attribute_value = i18n_variant_values[0] %}
+  
+  {% if language == "en" %}
+    {% assign attribute_value = i18n_variant_values[1] %}
+  {% elsif language == "es" %}
+    {% assign attribute_value = i18n_variant_values[2] %}
+  {% endif %}
+{% endif %}
+
 {% assign value_compare = attribute_value | strip %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
 
 <input
   type="radio"
