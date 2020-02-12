@@ -2,9 +2,62 @@
   <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/atendimento.css" inline>
 {% endcontentfor %}
 
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign lang_code = false %}
+
+{% if page.slug == "support" %}
+  {% assign lang_code = "_en" %}
+{% elsif page.slug == "ayuda" %}
+  {% assign lang_code = "_es" %}
+{% endif %}
+
+{% assign i18n_banner_atendimento = "page-banner-atendimento" %}
+{% assign i18n_banner_atendimento_item = "atendimento-item" %}
+
+{% assign form_title = "Formuláro de Contato" %}
+{% assign form_label_name = "Nome" %}
+{% assign form_label_email = "Email" %}
+{% assign form_label_subject = "Assunto" %}
+{% assign form_label_message = "Mensagem" %}
+{% assign form_submit = "Enviar" %}
+{% assign form_message_success = "Obrigado!" %}
+{% assign form_message_error = "Ocorreu um erro ao enviar, tente novamente." %}
+
+{% if lang_code %}
+  {% assign i18n_banner_atendimento = i18n_banner_atendimento | append: lang_code %}
+  {% assign i18n_banner_atendimento_item = i18n_banner_atendimento_item | append: lang_code %}
+  
+  {% if lang_code contains "en" %}
+    {% assign form_title = "Contact Form" %}
+    {% assign form_label_name = "Name" %}
+    {% assign form_label_email = "E-mail" %}
+    {% assign form_label_subject = "Subject" %}
+    {% assign form_label_message = "Message" %}
+    {% assign form_submit = "Send" %}
+    {% assign form_message_success = "Thanks!" %}
+    {% assign form_message_error = "An error occurred while sending your message. Please, try again." %}
+  {% else %}
+    {% assign form_title = "Formulario de contacto" %}
+    {% assign form_label_name = "Nombre" %}
+    {% assign form_label_email = "Email" %}
+    {% assign form_label_subject = "Asunto" %}
+    {% assign form_label_message = "Mensaje" %}
+    {% assign form_submit = "Enviar" %}
+    {% assign form_message_success = "Tu mensaje ha sido enviado con éxito." %}
+    {% assign form_message_error = "Ocurrió un error." %}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
 <section class="page-banner-md">
   <div class="container">
-    {% banners tag: 'page-banner-atendimento' %}
+    {% banners tag: i18n_banner_atendimento %}
       {% if banner.file_url and banner.file_url != '' %}
         <div class="image">
           <img src="{{ banner.file_url | resize:'100x' }}">
@@ -34,7 +87,7 @@
   <section class="accordion">
     <input type="checkbox" name="collapse" id="handleContato">
     <h2 class="handle">
-      <label for="handleContato">Formulário de Contato</label>
+      <label for="handleContato">{{ form_title }}</label>
     </h2>
     <div class="content">      
         <div class="box-contato">
@@ -45,32 +98,32 @@
               <div class="msg-retorno" data-msg-retorno="">
                 <div data-msg=""></div>
                 <div class="msg-success" data-msg-success="">
-                  <p>Obrigado!</p>
+                  <p>{{ form_message_success }}</p>
                 </div>
                 <div class="msg-error" data-msg-error="">
-                  <p>Problema ao enviar, tente novamente.</p>
+                  <p>{{ form_message_error }}</p>
                 </div>
               </div>
 
               <div class="field">
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" placeholder="Nome" required>
+                <label for="nome">{{ form_label_name }}</label>
+                <input type="text" id="nome" name="nome" placeholder="{{ form_label_name }}" required>
               </div>
               <div class="field">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="Email" required>
+                <label for="email">{{ form_label_email }}</label>
+                <input type="email" id="email" name="email" placeholder="{{ form_label_email }}" required>
               </div>
               <div class="field">
-                <label for="assunto">Assunto</label>
-                <input type="text" id="assunto" name="assunto" placeholder="Ex: Dúvida sobre a loja" required>
+                <label for="assunto">{{ form_label_subject }}</label>
+                <input type="text" id="assunto" name="assunto" placeholder="{{ form_label_subject }}" required>
               </div>
               <div class="field">
-                <label for="mensagem">Mensagem</label>
-                <textarea id="mensagem" name="mensagem" placeholder="Mensagem" required></textarea>
+                <label for="mensagem">{{ form_label_message }}</label>
+                <textarea id="mensagem" name="mensagem" placeholder="{{ form_label_message }}" required></textarea>
               </div>
               <div class="field field-submit submit">
                 <button type="submit" class="animated-btn btn-aware">
-                  Enviar<span></span>
+                  <span>{{ form_submit }}</span>
                 </button>
               </div>
             </form>
@@ -78,7 +131,7 @@
 
     </div>
   </section>
-  {% banners tag: 'atendimento-item' %}
+  {% banners tag: i18n_banner_atendimento_item %}
     <section class="accordion">
       <input type="checkbox" name="collapse" id="handle{{forloop.index}}">
       <h2 class="handle">

@@ -2,9 +2,9 @@
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/page_above.css" inline>
 {% endcontentfor %}
 
-{% if page.slug == 'atendimento' %}
+{% if page.slug == 'atendimento' or page.slug == "support" or page.slug == "ayuda" %}
   {% include 'partials/page/atendimento' %}
-{% elsif page.slug == "sobre" %}
+{% elsif page.slug == "sobre" or page.slug == "about" or page.slug == "acerca" %}
   {% include "partials/page/sobre" %}
 {% else %}
   {% include "partials/page/default" %}

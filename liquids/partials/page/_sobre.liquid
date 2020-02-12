@@ -2,7 +2,33 @@
   <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/sobre.css" inline>
 {% endcontentfor %}
 
-{% banners tag:'fullbanner-page' %}
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign lang_code = false %}
+
+{% if page.slug == "about" %}
+  {% assign lang_code = "_en" %}
+{% elsif page.slug == "acerca" %}
+  {% assign lang_code = "_es" %}
+{% endif %}
+
+{% assign i18n_banner_fullbanner = "fullbanner-page" %}
+{% assign i18n_banner_sobre1 = "sobre1" %}
+{% assign i18n_banner_sobre2 = "sobre2" %}
+
+{% if lang_code %}
+  {% assign i18n_banner_fullbanner = i18n_banner_fullbanner | append: lang_code %}
+  {% assign i18n_banner_sobre1 = i18n_banner_sobre1 | append: lang_code %}
+  {% assign i18n_banner_sobre2 = i18n_banner_sobre2 | append: lang_code %}
+{% endif %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
+{% banners tag: i18n_banner_fullbanner %}
   <div class="topo-page" style="background-image: url({{ banner.file_url }}); background-size: cover; background-position: center;">
     <div class="container">
       <h2>{{ page.title }}</h2>
@@ -18,7 +44,7 @@
 {% endbanners %}
 
 <div class="page-bleed content-sobre">
-  {% banners tag:'sobre1' %}
+  {% banners tag: i18n_banner_sobre1 %}
     <div class="sobre-1">
       <div class="left">
         {{ banner.description }}
@@ -28,7 +54,7 @@
       </div>
     </div>
   {% endbanners %}
-  {% banners tag:'sobre2' %}
+  {% banners tag: i18n_banner_sobre2 %}
     <div class="sobre-2">
       <img src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
     </div>
