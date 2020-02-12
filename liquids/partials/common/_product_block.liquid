@@ -4,6 +4,14 @@
 {% assign i18n_text_buy = "Comprar" %}
 {% assign i18n_text_unavailable = "Produto indisponível" %}
 
+{% if language == "en" %}
+  {% assign i18n_text_buy = "Add to cart" %}
+  {% assign i18n_text_unavailable = "Out of stock" %}
+{% elsif language == "es" %}
+  {% assign i18n_text_buy = "Comprar" %}
+  {% assign i18n_text_unavailable = "Agotado" %}
+{% endif %}
+
 {% comment %}
   Internacionalização: Nome do produto
 {% endcomment %}

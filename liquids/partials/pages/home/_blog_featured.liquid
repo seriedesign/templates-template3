@@ -6,8 +6,10 @@
 {% assign banner_title_posts = "title-posts" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_post = banner_post | append: "_" | append: language %}
-  {% assign banner_title_posts = banner_title_posts | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign banner_post = banner_post | append: lang_code %}
+  {% assign banner_title_posts = banner_title_posts | append: lang_code %}
 {% endunless %}
 
 {% comment %}

@@ -2,11 +2,13 @@
   Internacionalização.
 {% endcomment %}
 
-{% assign banner_newsletter = "newsletter" %}
+{% assign i18n_banner_newsletter = "newsletter" %}
 {% assign form_newsletter_submit = "Cadastrar" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_newsletter = banner_newsletter | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign i18n_banner_newsletter = i18n_banner_newsletter | append: lang_code %}
 
   {% if language == "en" %}
     {% assign form_newsletter_submit = "Sign up" %}
@@ -19,7 +21,7 @@
   Fim da Internacionalização.
 {% endcomment %}
 
-{% banners tag: banner_newsletter limit: 1 %}
+{% banners tag: i18n_banner_newsletter limit: 1 %}
     <div class="newsletter" style="background: {{ banner.color }}">
         <div class="page-bleed">
             <div class="left">

@@ -1,10 +1,38 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign text_previous_label = "Ir para a página anterior" %}
+{% assign text_previous = "Anterior" %}
+
+{% assign text_next_label = "Ir para a próxima página" %}
+{% assign text_next = "Próxima" %}
+
+{% if language == "en" %}
+  {% assign text_previous_label = "Go to previous page" %}
+  {% assign text_previous = "Previous" %}
+  
+  {% assign text_next_label = "Go to next page" %}
+  {% assign text_next = "Next" %}
+{% elsif language == "es" %}
+  {% assign text_previous_label = "Ir a la página anterior" %}
+  {% assign text_previous = "Anterior" %}
+
+  {% assign text_next_label = "Ir a la página siguiente" %}
+  {% assign text_next = "Seguiente" %}
+{% endif %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
 {% if pagination.total_pages > 1 %}
   <div class="pagination-wrapper">
     <ul class="pagination">
       {% if pagination.prev_url and pagination.current_page != 1 %}
         <li class="prev">
-          <a href="{{ pagination.prev_url }}" aria-label="Ir para a página anterior" title="Anterior">
-            Anterior
+          <a href="{{ pagination.prev_url }}" aria-label="{{ text_previous_label }}" title="{{ text_previous }}">
+            {{ text_previous }}
           </a>
         </li>
       {% endif %}          
@@ -25,8 +53,8 @@
       
       {% if pagination.next_url and pagination.current_page != pagination.total_pages %}
         <li class="next">
-          <a href="{{ pagination.next_url }}" aria-label="Ir para a próxima página" title="Próxima">
-            Próxima
+          <a href="{{ pagination.next_url }}" aria-label="{{ text_next_label }}" title="{{ text_next }}">
+            {{ text_next }}
           </a>
         </li>
       {% endif %}

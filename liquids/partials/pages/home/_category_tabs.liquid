@@ -6,8 +6,10 @@
 {% assign banner_category_tabs = "category-tabs" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_post = banner_post | append: "_" | append: language %}
-  {% assign banner_category_tabs = banner_category_tabs | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign menu_home_products = menu_home_products | append: lang_code %}
+  {% assign banner_category_tabs = banner_category_tabs | append: lang_code %}
 {% endunless %}
 
 {% comment %}

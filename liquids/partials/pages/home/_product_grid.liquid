@@ -6,8 +6,10 @@
 {% assign banner_apoio = "banners-apoio" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_apoio_title = banner_apoio_title | append: "_" | append: language %}
-  {% assign banner_apoio = banner_apoio | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign banner_apoio_title = banner_apoio_title | append: lang_code %}
+  {% assign banner_apoio = banner_apoio | append: lang_code %}
 {% endunless %}
 
 {% comment %}

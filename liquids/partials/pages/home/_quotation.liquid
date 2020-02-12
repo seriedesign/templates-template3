@@ -5,7 +5,9 @@
 {% assign banner_quote = "quote" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_quote = banner_quote | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign banner_quote = banner_quote | append: lang_code %}
 {% endunless %}
 
 {% comment %}

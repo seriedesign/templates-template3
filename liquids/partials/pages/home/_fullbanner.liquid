@@ -5,7 +5,9 @@
 {% assign banner_fullbanner = "fullbanner" %}
 
 {% unless language == "pt-BR" %}
-  {% assign banner_fullbanner = banner_fullbanner | append: "_" | append: language %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign banner_fullbanner = banner_fullbanner | append: lang_code %}
 {% endunless %}
 
 {% comment %}

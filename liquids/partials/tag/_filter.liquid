@@ -1,3 +1,54 @@
+{% comment %}
+  Internacionalização
+{% endcomment %}
+
+{% assign i18n_filter_trigger = "Filtrar" %}
+{% assign i18n_filter_colors = "Cor" %}
+{% assign i18n_filter_sizes = "Tamanho" %}
+{% assign i18n_filter_sort = "Ordenar" %}
+{% assign i18n_filter_price = "Preço" %}
+{% assign i18n_filter_clear = "Limpar filtros" %}
+
+{% assign banner_filter_price = "filter-price" %}
+
+{% if language == "en" %}
+  {% assign i18n_filter_trigger = "Filter" %}
+  {% assign i18n_filter_colors = "Color" %}
+  {% assign i18n_filter_sizes = "Size" %}
+  {% assign i18n_filter_sort = "Sort" %}
+  {% assign i18n_filter_price = "Price" %}
+  {% assign i18n_filter_clear = "Clear filters" %}
+  
+  {% assign i18n_sort_default = "Default" %}
+  {% assign i18n_sort_newest = "Newest" %}
+  {% assign i18n_sort_oldest = "Oldest" %}
+  {% assign i18n_sort_lowest_price = "Lowest price" %}
+  {% assign i18n_sort_highest_price = "Highest price" %}
+{% elsif language == "es" %}
+  {% assign i18n_filter_trigger = "Filtro" %}
+  {% assign i18n_filter_colors = "Color" %}
+  {% assign i18n_filter_sizes = "Tamaño" %}
+  {% assign i18n_filter_sort = "Ordenar" %}
+  {% assign i18n_filter_price = "Precio" %}
+  {% assign i18n_filter_clear = "Limpiar filtros" %}
+  
+  {% assign i18n_sort_default = "Normal" %}
+  {% assign i18n_sort_newest = "Más reciente" %}
+  {% assign i18n_sort_oldest = "Más antiguo" %}
+  {% assign i18n_sort_lowest_price = "Precio más bajo" %}
+  {% assign i18n_sort_highest_price = "Precio más alto" %}
+{% endif %}
+
+{% if language != "pt-BR" %}
+  {% assign lang_code = language | prepend: "_" %}
+  
+  {% assign banner_filter_price = banner_filter_price | append: lang_code %}
+{% endif %}
+
+{% comment %}
+  Fim da Internacionalização
+{% endcomment %}
+
 {% comment %}Filtro de cores - property1{% endcomment %}
 
 {% assign cores = aggregations.properties.property1 | sort:'value' %}
@@ -54,7 +105,7 @@
 {% comment %}Filtro de preços - banner{% endcomment %}
 
 {% assign pricePow = params.price %}
-{% banners tag:'filter-price' %}
+{% banners tag: banner_filter_price %}
   {% capture html_filtro_preco %}
     {{ html_filtro_preco }}
     {% if pricePow == banner.subtitle %}
@@ -80,19 +131,19 @@
 <section id="filtros">
   <form action="" class="container">
     <div class="filtro cor">
-      <strong>Cor</strong>
+      <strong>{{ i18n_filter_colors }}</strong>
       <ul>     
         {{ html_filtro_cor }}
       </ul>
     </div>
     <div class="filtro tamanho">
-      <strong>Tamanho</strong>
+      <strong>{{ i18n_filter_sizes }}</strong>
       <ul data-list-filters-tamanho>          
         {{ html_filtro_tamanho }}
       </ul>
     </div>
     <div class="filtro ordenacao">
-      <strong>Ordenar</strong>
+      <strong>{{ i18n_filter_sort }}</strong>
       <ul>          
         {% for option in sort_options %}
           {% assign class_selected = '' %}
@@ -117,17 +168,33 @@
               id="sort_{{ forloop.index0 }}"
               onChange="this.form.submit()"
               {{ attr_selected }} >
-            <label for="sort_{{ forloop.index0 }}">{{ option.label }}</label>
+            <label for="sort_{{ forloop.index0 }}">
+              {% if language == "pt-BR" %}
+                {{ option.label }}
+              {% else %}
+                {% case option.value %}
+                  {% when "newest" %}
+                    {{ i18n_sort_newest }}
+                  {% when "oldest" %}
+                    {{ i18n_sort_oldest }}
+                  {% when "lowest_price" %}
+                    {{ i18n_sort_lowest_price }}
+                  {% when "highest_price" %}
+                    {{ i18n_sort_highest_price }}
+                  {% else %}
+                    {{ i18n_sort_default }}
+                {% endcase %}
+              {% endif %}</label>
           </li>
         {% endfor %}
       </ul>
     </div>
     <div class="filtro preco">
-      <strong>Preço</strong>
+      <strong>{{ i18n_filter_price }}</strong>
       <ul>
         {{ html_filtro_preco }}        
       </ul>
     </div>
-    <a href="{{ home_url }}{{ tag.name }}" class="limpar-filtros">Limpar filtros</a>
+    <a href="{{ home_url }}{{ tag.name }}" class="limpar-filtros">{{ i18n_filter_clear }}</a>
   </form> 
 </section>
