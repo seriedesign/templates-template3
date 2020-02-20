@@ -1175,10 +1175,6 @@ $(function (){
 
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
 
-/* Quick Link */
-
-quicklink.listen()
-
 /* Lazy Load */
 
 window.lazyLoadOptions = {
