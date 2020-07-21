@@ -1,16 +1,21 @@
 {
-  "name": "estrutura_padrao",
+  "name": "template3",
   "version": "2.0.0",
   "scripts": {
-    "build": "git submodule add git@gitlab.com:vnda/setup/build.git",
-    "update": "git submodule update",
-    "wiki": "store=$(basename \"$PWD\") && git submodule add git@gitlab.com:vnda/setup/${store}.wiki.git",
-    "start": "npm i && cd build && npm i",
-    "dev": "cd build && npm run dev"
+    "wiki": "run-script-os",
+    "wiki:default": "git submodule add git@gitlab.com:vnda/setup/$npm_package_name.wiki.git",
+    "wiki:win32": "git submodule add git@gitlab.com:vnda/setup/%npm_package_name%.wiki.git",
+    "dev": "run-script-os",
+    "dev:default": "cd ../build && gulp default --store=$npm_package_name",
+    "dev:win32": "cd ../build && gulp default --store=%npm_package_name%",
+    "update": "git submodule init && git submodule update"
   },
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",
   "devDependencies": {
-    "swiper": "5.0.2"
+    "jquery": "^3.4.1",
+    "run-script-os": "^1.0.7",
+    "swiper": "^5.3.0",
+    "vanilla-lazyload": "^12.4.0"
   }
 }
