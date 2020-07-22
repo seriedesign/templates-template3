@@ -22,21 +22,21 @@
 {% endcomment %}
 
 {% banners tag: i18n_banner_newsletter limit: 1 %}
-    <div class="newsletter" style="background: {{ banner.color }}">
-        <div class="page-bleed">
-            <div class="left">
-                <h4>{{ banner.description | strip_html }}</h4>
-            </div>
-            <div class="right">
-                <form action="" data-webform="newsletter" method="post" class="form form-newsletter" target="_blank">
-                    <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
-                    <input type="hidden" name="reply_to" id="reply_to" value="">
-                    <input name="honeypot" class="form-honeypot" type="text">
+  <div class="newsletter" style="background: {{ banner.color }}">
+    <div class="container-fluid">
+      <div class="left">
+        <h4>{{ banner.description | strip_html }}</h4>
+      </div>
+      <div class="right">
+        <form action="" data-webform="newsletter" method="post" class="form form-newsletter" target="_blank">
+          <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+          <input type="hidden" name="reply_to" id="reply_to" value="">
+          <input name="vnda" class="form-honeypot" type="text">
 
-                    <input type="email" name="email" placeholder="{{ banner.subtitle }}" required>
-                    <button type="submit" class="btn-submit">{{ form_newsletter_submit }}</button>
-                </form>
-            </div>
-        </div>
+          <input type="email" name="email" placeholder="{{ banner.subtitle }}" required>
+          <button type="submit" class="btn-submit">{{ form_newsletter_submit }}</button>
+        </form>
+      </div>
     </div>
+  </div>
 {% endbanners %}

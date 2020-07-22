@@ -16,38 +16,40 @@
   Fim da internacionalização.
 {% endcomment %}
 
-<footer>
-    <div class="page-bleed">
-        <div class="column">
-            {% banners tag: banner_logo_branco %}
-                <div class="logo">
-                    <a href="{{ home_url }}">
-                        <img src="{{ banner.file_url }}" alt="{{ store.title }}">
-                    </a>
-                </div>
-            {% endbanners %}
-            {% banners tag: banner_infos_footer %}
-                <div class="info">
-                    {{ banner.description }}
-                </div>
-            {% endbanners %}
-            {% include 'partials/components/social' %}
+<footer class="footer" id="footer">
+  <div class="container-fluid">
+    <div class="column">
+      {% banners tag: banner_logo_branco %}
+        <div class="logo">
+          <a href="{{ home_url }}">
+            <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+          </a>
         </div>
-        {% menus position: menu_footer %}
-            <div class="column">
-                <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
-                    <h4>{{ menu.title }}</h4>
-                </a>
-                {% for menu in menu.children %}
-                    <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
-                {% endfor %}
-            </div>
-        {% endmenus %}
-        <div class="column instagram">
-            {% include 'partials/components/instagram' %}
+      {% endbanners %}
+
+      {% banners tag: banner_infos_footer %}
+        <div class="info">
+          {{ banner.description }}
         </div>
+      {% endbanners %}
+
+      {% include 'partials/components/social' %}
     </div>
-    <div class="ass-vnda">
-        <a href="https://www.vnda.com.br/" target="_blank">Vnda - Tecnologia em Ecommerce</a>
+    {% menus position: menu_footer %}
+      <div class="column">
+        <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
+          <h4>{{ menu.title }}</h4>
+        </a>
+        {% for menu in menu.children %}
+          <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
+        {% endfor %}
+      </div>
+    {% endmenus %}
+    <div class="column instagram">
+      {% include 'partials/components/instagram' %}
     </div>
+  </div>
+  <div class="ass-vnda">
+    <a href="https://www.vnda.com.br/" target="_blank">Vnda - Tecnologia em Ecommerce</a>
+  </div>
 </footer>

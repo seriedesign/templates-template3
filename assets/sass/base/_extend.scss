@@ -1,0 +1,118 @@
+%container-fluid {
+  padding-left: $margin-section;
+  padding-right: $margin-section;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+
+  @include media ('xs') {
+    padding-left: $gutter1-mobile;
+    padding-right: $gutter1-mobile;
+  }
+
+  @include media('lg'){
+    // max-width: 1200px;
+  }
+
+  @include media ('xlg') {
+    max-width: 1600px;
+    padding-left: $margin-section * 2;
+    padding-right: $margin-section * 2;
+  }
+}
+
+%container {
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: $margin-section;
+  padding-right: $margin-section;
+  width: 100%;
+
+  @include media ('xs') {
+    padding-left: $gutter1-mobile;
+    padding-right: $gutter1-mobile;
+  }
+
+  @include media('sm'){
+    max-width: 750px;
+  }
+
+  @include media('md'){
+    max-width: 980px;
+  }
+
+  @include media('lg'){
+    max-width: 95%;
+  }
+
+  @include media('xlg'){
+    max-width: 1400px;
+  }
+}
+
+%section {
+  padding-top: $margin-section;
+  padding-bottom: $margin-section;
+
+  .section-heading {
+    text-align: center;
+    
+    .section-subtitle {
+      font-weight: $font-weight;
+      margin: 0;
+      line-height: 1.4em;
+
+      & + .section-title {
+        margin-top: 10px;
+      }
+    }
+
+    .section-title {
+      margin: 0 0 .67em;
+      font-family: $font-primary;
+      font-size: $font-size-title;
+      font-weight: $font-weight-title;
+      text-transform: $text-transform-title;
+    }
+  }
+
+  @include media ('xs') {
+    // padding-top: $margin-section;
+    // padding-bottom: $margin-section;
+
+    .section-heading {
+      .section-title {
+        font-size: $font-size-title-mobile;
+      }
+    }
+  }
+}
+
+%btn {
+  // border-radius: $border-radius-btn;
+  // border: $border-width solid $white;
+  // padding: 10px;
+  // min-width: 150px;
+  // margin-top: 10px;
+  // color: $dark-grey;
+  // background-color: $white;
+  // position: relative;
+  // text-align: center;
+  // font-family: $font-primary;
+  // text-transform: uppercase;
+  // font-weight: $font-weight-title;
+  // letter-spacing: $letter-spacing-default;
+  // font-size: $font-size-menu;
+  // height: $height-input;
+  // display: inline-flex;
+  // align-items: center;
+  // justify-content: center;
+  // cursor: pointer;
+  // @include transition;
+
+  // &:hover {
+  //   color: $white;
+  //   background-color: $dark-grey;
+  //   border-color: $dark-grey;
+  // }
+}

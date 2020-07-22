@@ -830,19 +830,16 @@ var template_store = {
     }
   },
   home: {
+    init: function () {      
 
-    init: function () {
-      $(document).ready(function() {
-
-        $('.category-tabs .links a').on('click', function(e){
-          e.preventDefault();
-          $('.category-tabs .links a').removeClass('active');
-          $(this).addClass('active');
-          var tag = $(this).attr('href');
-          $('.category-tabs .item').removeClass('active');
-          $('[data-link="'+ tag + '"]').addClass('active');
-        })
-
+      $('.category-tabs .links a').on('click', function(e){
+        e.preventDefault();
+        $('.category-tabs .links a').removeClass('active');
+        $(this).addClass('active');
+        var tag = $(this).attr('href');
+        $('.category-tabs .item').removeClass('active');
+        $('[data-link="'+ tag + '"]').addClass('active');
+      })
 
       /* Sliders */
 
@@ -890,21 +887,18 @@ var template_store = {
         }
       })
 
-
       /* Masonry grid */
+        
+      var $grid = $('.grid').masonry({
+        // options
+        itemSelector: '.grid-item',
+        //columnWidth: '.grid-item',
+        percentPosition: true
+      });
 
-        var $grid = $('.grid').masonry({
-          // options
-          itemSelector: '.grid-item',
-          //columnWidth: '.grid-item',
-          percentPosition: true
-        });
-
-        $grid.imagesLoaded().progress( function() {
-          $grid.masonry('layout');
-        });
-
-      })
+      $grid.imagesLoaded().progress( function() {
+        $grid.masonry('layout');
+      });
     }
   },
   product: {
@@ -1137,7 +1131,7 @@ var template_store = {
       event.preventDefault();
       var $form = $(this);
 
-      var honeyPot = $(this).find('[name="honeypot"]');
+      var honeyPot = $(this).find('[name="vnda"]');
 
       if (honeyPot.length > 0) {
         if (honeyPot.val() != '') {

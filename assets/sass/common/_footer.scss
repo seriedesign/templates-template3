@@ -1,97 +1,109 @@
-footer{
-    background: $black;
+.footer{
+  background: $black;
+  color: $white;
+  padding: 50px 0;
+
+  p, a{
+    font-size: .8rem;
+    display: block;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  h4{
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 1rem;
+  }
+  .container-fluid {
+    display: flex;
+    justify-content: space-between;
+
+    @include media('xs'){
+      flex-direction: column;
+    }
+  }
+
+  .ass-vnda{
+    text-align: center;
+    margin-top: 20px;
+
+    a{
+      margin-bottom: 0;
+    }
+  }
+
+  .logo{
+    margin-bottom: 30px;
+  }
+
+  .instagram{
+    width: 35%;
+    @include media('xs'){
+      width: 100%;
+    }
+    .content{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: -10px;
+      margin-top: 20px;
+    }
+    .image{
+      height: 0;
+      width: calc(25% - 20px);
+      padding-bottom: calc(25% - 20px);
+      overflow: hidden;
+      position: relative;
+      margin: 10px;
+      
+      @include media('xs'){
+        width: calc(50% - 20px);
+        padding-bottom: calc(50% - 20px);
+      }
+      
+      img{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .social{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 10px;
+
+    a{
+      padding: 10px;
+      border: 1px solid $white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      border-radius: 50%;
+      transition: .3s;
+
+      &:hover{
+        background: $white;
+
+        .icon{
+          color: $black;
+        }
+      }
+    }
+  }
+
+  .icon{
     color: $white;
-    padding: 50px 0;
-    p, a{
-        font-size: .8rem;
-        display: block;
-        margin-bottom: 20px;
-        font-weight: 400;
-    }
-    h4{
-        text-transform: uppercase;
-        font-weight: normal;
-        font-size: 1rem;
-    }
-    .page-bleed{
-        display: flex;
-        justify-content: space-between;
-        @include media('xs'){
-            flex-direction: column;
-        }
-    }
-    .ass-vnda{
-        text-align: center;
-        margin-top: 20px;
-        a{
-            margin-bottom: 0;
-        }
-    }
-    .logo{
-        margin-bottom: 30px;
-    }
-    .instagram{
-        width: 35%;
-        @include media('xs'){
-            width: 100%;
-        }
-        .content{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: -10px;
-            margin-top: 20px;
-        }
-        .image{
-            height: 0;
-            width: calc(25% - 20px);
-            padding-bottom: calc(25% - 20px);
-            overflow: hidden;
-            position: relative;
-            margin: 10px;
-            
-            @include media('xs'){
-                width: calc(50% - 20px);
-                padding-bottom: calc(50% - 20px);
-            }
-            
-            img{
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
-    }
-    .social{
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        margin-top: 10px;
-        a{
-            padding: 10px;
-            border: 1px solid $white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 10px;
-            border-radius: 50%;
-            transition: .3s;
-            &:hover{
-                background: $white;
-                .icon{
-                    color: $black;
-                }
-            }
-        }
-    }
-    .icon{
-        color: $white;
-        width: 20px;
-        height: 20px;
-        transition: .3s;
-    }
+    width: 20px;
+    height: 20px;
+    transition: .3s;
+  }
 }

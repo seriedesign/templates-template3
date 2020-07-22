@@ -16,7 +16,7 @@
 
 {% banners tag: banner_quote %}
   <div class="quote">
-    <div class="page-bleed">
+    <div class="container-fluid">
       {{ banner.description }}
       <img src="{{ banner.file_url | resize: '150x' }}" alt="{{ banner.title }}">
       <span>{{ banner.subtitle }}</span>

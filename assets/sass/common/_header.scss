@@ -1,4 +1,4 @@
-header {
+.header {
   z-index: 10;
 
   .top {
@@ -7,6 +7,7 @@ header {
 
   .middle {
     height: 100px;
+
     @include media('xlg') {
       height: 120px;
     }
@@ -28,6 +29,7 @@ header {
         img {
           height: 100%;
           width: auto;
+          max-width: 320px;
         }
       }
     }
@@ -42,7 +44,6 @@ header {
         .menu {
           display: flex;
           align-items: center;
-          
           height: 100%;
 
           .item {
@@ -51,7 +52,6 @@ header {
             position: relative;
             height: 100%;
             margin: 0 20px;
-
 
             &:hover {
               & > a:after {
@@ -77,6 +77,7 @@ header {
               line-height: 2rem;
               display: flex;
               align-items: center;
+              white-space: nowrap;
 
               &:after {
                 content: "";
@@ -267,15 +268,12 @@ header {
             }
 
             & > a {
-              
               transition: color 250ms ease;
 
               &:hover {
                 color: $accent-color;
-                
                 transition: color 250ms ease;
               }
-
 
               svg {
                 width: 1.5rem;

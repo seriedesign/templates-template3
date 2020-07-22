@@ -71,126 +71,129 @@
   Fim da internacionalização.
 {% endcomment %}
 
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/login_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor opengraph %}
+{% capture opengraph %}
+  {{ opengraph }}
   <title>{{ page_title }} - {{ store.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
-{% endcontentfor %}
+{% endcapture %}
 
 <div class="section-heading">
-    <h2>
-      {{ page_heading }}
-    </h2>
+  <h2>
+    {{ page_heading }}
+  </h2>
 </div>
 
 <div class="login-body" data-content-login>
-      <div class="box-login">
-        <h4 class="title-form">
-          {{ form_title_login }}
-        </h4>
+  <div class="box-login">
+    <h4 class="title-form">
+      {{ form_title_login }}
+    </h4>
 
-        <form class="wrapper-form-login form-login form" action="{{ login_url }}" method="post" id="form_login" data-form-login>
-          <input type="hidden" name="_method" value="put">
-          <input type="hidden" name="redirect_to" value="account">
+    <form class="wrapper-form-login form-login form" action="{{ login_url }}" method="post" id="form_login" data-form-login>
+      <input type="hidden" name="_method" value="put">
+      <input type="hidden" name="redirect_to" value="account">
 
-          <div class="field">
-            <label for="login-email">{{ form_label_email }}</label>
-            <input type="email" name="email" id="login-email">
-          </div>
-
-          <div class="field">
-            <label for="login-email">{{ form_label_password }}</label>
-            <input type="password" name="password" id="login-senha">
-          </div>
-
-          <div class="field field-forget-password">
-            <a href="#" data-forget-password class="forget-password">
-              {{ form_login_recover_password }}
-            </a>
-          </div>
-
-          <div class="field field-submit text-center">
-            <button class="btn-2 login btn-action btn-submit" type="submit">
-              {{ form_login_submit }}
-            </button>
-          </div>
-
-          <div class="msg-retorno" data-msg-retorno>
-            <div data-msg></div>
-          </div>
-
-          <div class="field field-submit login-with-facebook">
-            <a href="{% urlfor 'facebook_connect' %}" class="btn-fb">
-              <span class="text-btn">{{ form_login_facebook }}</span>
-            </a>
-          </div>
-        </form>
-
-        <form class="wrapper-form-recover form-recover form" action="{{ recover_password_url }}" method="post" id="form-recover" data-form-recover>
-          <div class="field">
-            <label for="recover-email">{{ form_label_email }}</label>
-            <input type="email" name="email" id="recover-email">
-          </div>
-          <div class="field field-forget-password forgot-password-back text-center">
-            <a href="#" data-forget-password-back class="forget-password">
-              {{ form_recover_back }}
-            </a>
-          </div>
-
-          <div class="field field-submit">
-            <button class="btn-2 login btn-action btn-submit" type="submit">
-              {{ form_recover_submit }}
-            </button>
-          </div>
-
-          <div class="msg-retorno" data-msg-retorno>
-            <div data-msg></div>
-          </div>
-        </form>
+      <div class="field">
+        <label for="login-email">{{ form_label_email }}</label>
+        <input type="email" name="email" id="login-email">
       </div>
-      <div class="box-register">
-        <h4 class="title-form">
-          {{ form_title_register }}
-        </h4>
 
-        <form class="form-register form" action="{{ login_url }}" method="post" id="form-register" data-form-register>
-          <input type="hidden" name="new_client[terms]" value="on">
-          <input type="hidden" name="redirect_to" value="account">
-          <input type="hidden" name="terms" value="true">
-
-          <div class="field">
-            <label for="register-first-name">{{ form_label_first_name }}</label>
-            <input type="text" id="register-first-name" name="first_name">
-          </div>
-          <div class="field">
-            <label for="register-last-name">{{ form_label_last_name }}</label>
-            <input type="text" id="register-last-name" name="last_name">
-          </div>
-          <div class="field">
-            <label for="register-email">{{ form_label_email }}</label>
-            <input type="email" id="register-email" name="email">
-          </div>
-          <div class="field field-password">
-            <label for="register-password">{{ form_label_password }}</label>
-            <input type="password" id="register-password" name="password">
-          </div>
-          <div class="field field-confirm-password">
-            <label for="register-confirm-password">{{ form_label_password_confirmation }}</label>
-            <input type="password" id="register-confirm-password" name="password_confirmation">
-          </div>
-
-          <div class="msg-retorno" data-msg-retorno>
-            <div data-msg></div>
-          </div>
-
-          <div class="field field-submit">
-            <button class="btn-2 login btn-action btn-submit" type="submit">
-              {{ form_register_submit }}
-            </button>
-          </div>
-        </form>
+      <div class="field">
+        <label for="login-email">{{ form_label_password }}</label>
+        <input type="password" name="password" id="login-senha">
       </div>
+
+      <div class="field field-forget-password">
+        <a href="#" data-forget-password class="forget-password">
+          {{ form_login_recover_password }}
+        </a>
+      </div>
+
+      <div class="field field-submit text-center">
+        <button class="btn-2 login btn-action btn-submit" type="submit">
+          {{ form_login_submit }}
+        </button>
+      </div>
+
+      <div class="msg-retorno" data-msg-retorno>
+        <div data-msg></div>
+      </div>
+
+      <div class="field field-submit login-with-facebook">
+        <a href="{% urlfor 'facebook_connect' %}" class="btn-fb">
+          <span class="text-btn">{{ form_login_facebook }}</span>
+        </a>
+      </div>
+    </form>
+
+    <form class="wrapper-form-recover form-recover form" action="{{ recover_password_url }}" method="post" id="form-recover" data-form-recover>
+      <div class="field">
+        <label for="recover-email">{{ form_label_email }}</label>
+        <input type="email" name="email" id="recover-email">
+      </div>
+      <div class="field field-forget-password forgot-password-back text-center">
+        <a href="#" data-forget-password-back class="forget-password">
+          {{ form_recover_back }}
+        </a>
+      </div>
+
+      <div class="field field-submit">
+        <button class="btn-2 login btn-action btn-submit" type="submit">
+          {{ form_recover_submit }}
+        </button>
+      </div>
+
+      <div class="msg-retorno" data-msg-retorno>
+        <div data-msg></div>
+      </div>
+    </form>
+  </div>
+  
+  <div class="box-register">
+    <h4 class="title-form">
+      {{ form_title_register }}
+    </h4>
+
+    <form class="form-register form" action="{{ login_url }}" method="post" id="form-register" data-form-register>
+      <input type="hidden" name="new_client[terms]" value="on">
+      <input type="hidden" name="redirect_to" value="account">
+      <input type="hidden" name="terms" value="true">
+
+      <div class="field">
+        <label for="register-first-name">{{ form_label_first_name }}</label>
+        <input type="text" id="register-first-name" name="first_name">
+      </div>
+      <div class="field">
+        <label for="register-last-name">{{ form_label_last_name }}</label>
+        <input type="text" id="register-last-name" name="last_name">
+      </div>
+      <div class="field">
+        <label for="register-email">{{ form_label_email }}</label>
+        <input type="email" id="register-email" name="email">
+      </div>
+      <div class="field field-password">
+        <label for="register-password">{{ form_label_password }}</label>
+        <input type="password" id="register-password" name="password">
+      </div>
+      <div class="field field-confirm-password">
+        <label for="register-confirm-password">{{ form_label_password_confirmation }}</label>
+        <input type="password" id="register-confirm-password" name="password_confirmation">
+      </div>
+
+      <div class="msg-retorno" data-msg-retorno>
+        <div data-msg></div>
+      </div>
+
+      <div class="field field-submit">
+        <button class="btn-2 login btn-action btn-submit" type="submit">
+          {{ form_register_submit }}
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

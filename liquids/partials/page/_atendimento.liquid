@@ -1,6 +1,7 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/atendimento.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
 {% comment %}
   Internacionalização
@@ -93,8 +94,8 @@
         <div class="box-contato">
             <form action="" method="POST" class="form" data-webform="contato">
               <input type="hidden" name="key" value="{{ store.subdomain }}-contato">
-              <input type="text" name="honeypot" value="" class="honeypot" style="display: none">
-              <input type="hidden" name="reply_to" value="">      
+              <input type="text" name="vnda" value="" class="honeypot" style="display: none">
+              <input type="hidden" name="reply_to" value="">
               <div class="msg-retorno" data-msg-retorno="">
                 <div data-msg=""></div>
                 <div class="msg-success" data-msg-success="">

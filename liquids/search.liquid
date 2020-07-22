@@ -1,10 +1,12 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcontentfor %}
+{% endcapture %}
 
 {% assign per_page = 24 %}
 

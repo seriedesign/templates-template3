@@ -1,15 +1,18 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/home_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor js_page %}
+{% capture js_page %}
+  {{ js_page }}
   <script src="{{ 'masonry.pkgd.min.js' | javascript_path }}"></script>
   <script src="{{ 'imagesloaded.pkgd.min.js' | javascript_path }}"></script>
-{% endcontentfor %}
+{% endcapture %}
 
 {% include 'partials/pages/home/fullbanner' %}
 {% include 'partials/pages/home/product_grid' %}

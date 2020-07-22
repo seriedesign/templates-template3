@@ -1,5 +1,5 @@
-<header>
-  <div class="middle page-bleed">
+<header class="header" id="header">
+  <div class="middle container-fluid">
     {% banners tag: "header_logo" %}
       {% assign logo_url = banner.file_url %}
       {% assign logo_color = banner.color %}
@@ -8,7 +8,7 @@
     <div class="left">
       <div class="logo-box">
         <a href="{{ home_url }}" aria-label="{{ store.name }}">
-          <img class="lazy lazy--loading" data-src="{{ logo_url }}" alt="{{ store.name }}">
+          <img src="{{ logo_url }}" alt="{{ store.name }}">
         </a>
       </div>
     </div>

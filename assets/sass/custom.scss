@@ -21,7 +21,7 @@ $main-color-light: lighten($main-color, 0.5);
 $main-color-dark: darken($main-color, 0.5);
 $color-text: $black;
 
-$path-logo: url('../images/logo.png?#{random(999999999)}');
+$path-logo: url('../images/logo.png?');
 
 $color-success: #58c55a;
 $color-success-dark: #387b39;

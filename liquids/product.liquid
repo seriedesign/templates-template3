@@ -1,18 +1,21 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline> 
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor variants %}
+{% capture variants %}
+  {{ variants }}
   <script defer src="{{ 'variants.js' | javascript_path }}"></script>
-{% endcontentfor %}
+{% endcapture %}
 
 {% assign current_product = product %}
 
-<div class="product-section page-bleed" data-section-product>
+<div class="product-section container-fluid" data-section-product>
   <div class="product-wrap">
 
     <div class="product-images" data-product-images>
@@ -39,7 +42,7 @@
 {% for tag in product.tags %}
   {% if tag.type == "relacionado" %}
     <div class="produtos-relacionados">
-      <div class="page-bleed">
+      <div class="container-fluid">
         <div class="title">
           {{ tag.title }}
         </div>

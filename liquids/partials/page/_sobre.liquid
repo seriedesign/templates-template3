@@ -1,6 +1,7 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/sobre.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
 {% comment %}
   Internacionalização
@@ -43,7 +44,7 @@
   </div>
 {% endbanners %}
 
-<div class="page-bleed content-sobre">
+<div class="container-fluid content-sobre">
   {% banners tag: i18n_banner_sobre1 %}
     <div class="sobre-1">
       <div class="left">

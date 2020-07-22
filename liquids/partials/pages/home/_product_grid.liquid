@@ -16,24 +16,27 @@
   Fim da Internacionalização.
 {% endcomment %}
 
-<section class="product-grid">
+<section class="product-grid section">
   {% banners tag: banner_apoio_title %}
     <div class="section-heading">
       <h2>{{banner.subtitle}}</h2>
     </div>
   {% endbanners %}
-  <div class="grid page-bleed">
-    {% banners tag: banner_apoio %}
-      <div class="grid-item">
-        <a href="{{banner.url}}" aria-label="{{banner.title}}">
-          <div class="wrapper">
-              <img src="{{banner.file_url | resize: '500x'}}" alt="{{banner.title}}">
-            <div class="overlay">
-              <h4>{{banner.subtitle}}</h4>
+
+  <div class="container-fluid">
+    <div class="grid">
+      {% banners tag: banner_apoio %}
+        <div class="grid-item">
+          <a href="{{banner.url}}" aria-label="{{banner.title}}">
+            <div class="wrapper">
+                <img src="{{ banner.file_url | resize: '500x' }}" alt="{{banner.title}}">
+              <div class="overlay">
+                <h4>{{ banner.subtitle }}</h4>
+              </div>
             </div>
-          </div>
-        </a>
-      </div>
-    {% endbanners %}
+          </a>
+        </div>
+      {% endbanners %}
+    </div>
   </div>
 </section>

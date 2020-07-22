@@ -1,6 +1,7 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/page_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
 {% if page.slug == 'atendimento' or page.slug == "support" or page.slug == "ayuda" %}
   {% include 'partials/page/atendimento' %}

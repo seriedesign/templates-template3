@@ -7,6 +7,8 @@
 body {
   font-family: $font-primary;
   background: $white;
+  overflow-x: hidden;
+  
   main {
     min-height: 70vh;
   }
@@ -106,6 +108,18 @@ img {
   @include media('xlg') {
     padding: 0 80px;
   }
+}
+
+.container-fluid {
+  @extend %container-fluid;
+}
+
+.container {
+  @extend %container;
+}
+
+.section {
+  @extend %section;
 }
 
 /* Responsive hiding */
