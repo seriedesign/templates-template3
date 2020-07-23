@@ -1,6 +1,7 @@
 section.product-slider {
   display: flex;
   flex-wrap: nowrap;
+  
   @include media('xs'){
     flex-direction: column;
   }
