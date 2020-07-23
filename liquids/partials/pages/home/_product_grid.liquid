@@ -2,15 +2,15 @@
   Internacionalização.
 {% endcomment %}
 
-{% assign banner_apoio_title = "banners_apoio" %}
+{% assign banner_apoio_title = "banners-apoio-title" %}
 {% assign banner_apoio = "banners-apoio" %}
 
-{% unless language == "pt-BR" %}
+{% if language != "pt-BR" %}
   {% assign lang_code = language | prepend: "_" %}
   
   {% assign banner_apoio_title = banner_apoio_title | append: lang_code %}
   {% assign banner_apoio = banner_apoio | append: lang_code %}
-{% endunless %}
+{% endif %}
 
 {% comment %}
   Fim da Internacionalização.
@@ -27,9 +27,11 @@
     <div class="grid">
       {% banners tag: banner_apoio %}
         <div class="grid-item">
-          <a href="{{banner.url}}" aria-label="{{banner.title}}">
+          <a href="{{banner.url}}" aria-label="{{ banner.title }}">
             <div class="wrapper">
-                <img src="{{ banner.file_url | resize: '500x' }}" alt="{{banner.title}}">
+              
+              <img src="{{ banner.file_url | resize: '600x' }}" alt="{{banner.title}}">
+
               <div class="overlay">
                 <h4>{{ banner.subtitle }}</h4>
               </div>

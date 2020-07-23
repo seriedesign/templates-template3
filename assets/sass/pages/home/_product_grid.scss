@@ -4,11 +4,12 @@ section.product-grid {
   // common header
   .section-heading {
     text-align: center;
-    padding: 50px 0;
+    padding: 0px 0 $gutter1;
 
     h2 {
       display: inline-block;
       position: relative;
+      
       &:after {
         content: "";
         display: inline-block;
