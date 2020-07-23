@@ -67,6 +67,35 @@ img {
 
 /* Lazy load */
 
+.lazyload-container {
+  position: relative;
+  overflow: hidden;
+  
+  &--square {
+    padding-bottom: 100%;
+  }
+  
+  &--product {
+    padding-bottom: 146.09929078014184%;
+  }
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    object-fit: cover;
+
+    @media (min-width: 991px) {
+      background-size: cover;
+      background-position: top;
+    }
+  }
+}
+
 .lazy {
   transition: all ease 350ms;
 
@@ -140,4 +169,8 @@ img {
   @include media('md') {
     display: none;
   }
+}
+
+.popup {
+  display: none;
 }

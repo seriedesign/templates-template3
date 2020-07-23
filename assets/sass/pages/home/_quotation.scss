@@ -1,13 +1,17 @@
 .quote{
   background: #f9f9f9;
-  padding: 50px 0;
+  padding: $margin-section 0;
+  margin-top: $margin-section;
+  margin-bottom: $margin-section;
   text-align: center;
   font-size: 2.5rem;
   line-height: 3.5rem;
+
   @include media('xs'){
     font-size: 1.3rem;
     line-height: 2.5rem;
   }
+
   p{
     max-width: 80%;
     margin: 0 auto;
@@ -15,12 +19,14 @@
       max-width: 100%;
     }
   }
+
   img{
     padding-top: 20px;
     padding-bottom: 20px;
     margin: 0 auto;
     display: block;
   }
+
   span{
     color: $accent-color;
     font-size: 1.5rem;

@@ -1,53 +1,161 @@
 @import "../base/variables";
 @import "../base/mixins";
 
+.page-product {
 
-.tabs{
-  margin-top: 50px;
-  margin-bottom: 50px;
-  display: flex;
-  align-content: center;
-  justify-content: flex-start;
-  .titulo{
-    font-size: 1.1rem;
-    color: $mediumgray;
-    padding: 15px 30px;
-    display: block;
-    cursor: pointer;
-    &.active{
-      background: $black;
-      color: $white;
-    }
-  }
-}
-.contents{
-  font-size: 1.1rem;
-  font-weight: 400;
-  line-height: 2rem;
-  margin-bottom: 20px;
-  ul{
-    margin-top: 20px;
-    margin-bottom: 20px;
-    li{
-      list-style-position: inside;
-      list-style-type: disc;
-    }
-  }
-  .content{
-    display: none;
-    &.active{
-      display: block;
-    }
-  }
-}
-.produtos-relacionados{
-  padding: 50px 0;
-  margin-top: 50px;
-  background: #f9f9f9;
-  .title{
-    font-size: 2.5rem;
-    line-height: 2.5rem;    
-    font-weight: 400;
+  .tabs{
+    margin-top: 50px;
     margin-bottom: 50px;
+    display: flex;
+    align-content: center;
+    justify-content: flex-start;
+  
+    .titulo{
+      font-size: 1.1rem;
+      color: $mediumgray;
+      padding: 15px 30px;
+      display: block;
+      cursor: pointer;
+  
+      &.active{
+        background: $black;
+        color: $white;
+      }
+    }
+  }
+  
+  .contents{
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 2rem;
+    margin-bottom: 20px;
+  
+    ul{
+      margin-top: 20px;
+      margin-bottom: 20px;
+  
+      li{
+        list-style-position: inside;
+        list-style-type: disc;
+      }
+    }
+  
+    .content{
+      display: none;
+  
+      &.active{
+        display: block;
+      }
+  
+    }
+    
+  }
+  
+  .popup-guia-medidas {
+    .table {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: $gutter1;
+      background-color: white; // Reset for nesting within parents with `background-color`.
+      text-align: center;
+      border-collapse: collapse;
+      font-size: 16px;
+      max-width: 600px;
+      border-bottom: 1px solid $mediumgray;
+    
+      td {
+        padding: 5px;
+        vertical-align: top;
+        border-top: 1px solid $mediumgray;
+      }
+    
+      thead th {
+        padding: 5px;
+        vertical-align: bottom;
+        border-bottom: 1px solid $mediumgray;
+      }
+    
+      tbody + tbody {
+        border-top: (2 * 1px) solid $mediumgray;
+      }
+    
+      .table {
+        background-color: #f9f9f9;
+      }
+    
+      tbody {
+        tr:first-child {
+          td {
+            border-top: 0;
+          }
+        }
+    
+        tr {
+          td:first-child {
+            text-align: left;
+          }
+        }
+      }
+    }
+  
+    .table-responsive {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+    }
+  
+    .content {
+      padding: 0;
+    }
+  
+    .image {
+      padding-right: 10px;
+      width: 50%;
+    }
+  
+    .text {
+      padding-left: 10px;
+      width: 50%;
+    }
+  
+    @include media ('xs') {
+      .popup-wrapper {
+        padding: 25px;
+      }
+
+      .close {
+        top: 5px;
+        right: 5px;
+      }
+  
+      .content {
+        padding: 0;
+      }
+  
+      .image {
+        width: 100%;
+        margin-bottom: 25px;
+        padding-right: 0;
+      }
+  
+      .text {
+        width: 100%;
+        padding-left: 0;
+      }
+    }
+  }
+  
+  .produtos-relacionados{
+    padding: 50px 0;
+    margin-top: 50px;
+    background: #f9f9f9;
+  
+    .title{
+      font-size: 2.5rem;
+      line-height: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 50px;
+    }
   }
 }
+

@@ -9,26 +9,30 @@ body {
   display: flex;
   align-content: flex-start;
   justify-content: flex-start;
+
   @include media('xs'){
     flex-direction: column;
   }
+
   .product-images{
     width: 50%;
-    @include media('xs'){
-      width: 100%;
-    }
+
     .wrapper-images{
       display: flex;
       justify-content: flex-start; 
     }
+
     .wrapper-thumbs{
       width: calc(15% - 10px);
       margin-right: 10px;
+
       .swiper-container-vertical{
         height: calc(136px * 4 - 10px);
       }
+
       .image-thumb{
         position: relative;
+
         img{
           position: absolute;
           left: 0;
@@ -39,10 +43,12 @@ body {
         }
       }
     }
+    
     .wrapper-slider{
-      width: 85%;   
-      position: relative;  
+      width: 85%;
+      position: relative;
     }
+
     .button-prev, .button-next{
       background:transparent;
       border: 0;
@@ -50,57 +56,79 @@ body {
       top: 50%;
       transform: translateY(-50%);
       z-index: 9;
+
       &.swiper-button-disabled{
         display: none;
       }
+
       svg{
         width: 50px;
         height: 50px;
       }
     }
+    
     .button-prev{
       left: 0;
     }
+
     .button-next{
       right: 0;
     }
+
+    @include media ('xs') {
+      width: 100%;
+
+      .wrapper-slider {
+        width: 100%;
+      }
+    }
   }
+
   .product-infos{
     width: 50%;
+
     @include media('xs'){
       width: 100%;
     }
+
     .infos-block{
       padding: 0 50px;
+
       @include media('xs'){
         padding: 0;
         padding-top: 50px;
       }
+
       .product-name{
         font-size: 2.5rem;
         line-height: 2.5rem;
         font-weight: normal;
         margin: 0;
       }
+
       .price{
         margin-top: 20px;
         font-weight: 300;
         font-size: 1.5em;
-        margin-bottom: 20px;      
+        margin-bottom: 20px;
       }
+
       .description{ 
         font-size: .8rem;
         font-weight: 400;
         line-height: 1.5rem;
         margin-bottom: 20px;
+
         ul{
           margin-top: 20px;
+
           li{
             list-style-position: inside;
             list-style-type: disc;
           }
         }
       }
+
       .prod-option{
         .inner{
           display: flex;
@@ -109,16 +137,20 @@ body {
           flex-wrap: wrap;
           margin-bottom: 10px;
         }
+
         input{
           display: none;
+
           &:checked + .label{
             border: 2px solid $black;
+
             .color{
               width: 24px !important;
               height: 24px !important;
             }
           }
         }
+
         .label{
           width: 30px;
           height: 30px;
@@ -130,13 +162,43 @@ body {
           margin-right: 10px;
           margin-bottom: 10px;
           font-size: 12px;
+          position: relative;
+          
+          .color {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+  
+            & > span {
+              display: block;
+              height: 100%;
+              width: 100%;
+            }
+          }
         }
       }
+
+      .btn-medidas {
+        border: none;
+        background-color: transparent;
+        padding: 0;
+        text-decoration: underline;
+        font-size: 1em;
+        cursor: pointer;
+      }
+
       .actions{
         display: flex;
         align-content: center;
         justify-content: flex-start;
-        margin-bottom: 20px;;
+        margin-bottom: 20px;
+        margin-top: 20px;
+
         .quantity{
           font-weight: bold;
           font-size: 16px;
@@ -144,6 +206,7 @@ body {
           display: flex;
           align-items: center;
           justify-content: center;
+
           span{
             display: flex;
             align-items: center;
@@ -151,6 +214,7 @@ body {
             padding: 10px;
             cursor: pointer;
           }
+          
           input{
             background: transparent;
             border: 0;
@@ -158,6 +222,7 @@ body {
             width: 30px;
           }
         }
+
         .add-to-cart-button{
           border: 1px solid $black;
           background:$black;
@@ -166,16 +231,19 @@ body {
           font-size: 20px;
           cursor: pointer;
           transition: .3s;
+
           &:hover{
             background: transparent;
             color: $black;
           }
         }
       }
+
       .share{
         display: flex;
         align-items: center;
         justify-content: flex-start;
+
         .icon{
           width: 30px;
           height: 30px;

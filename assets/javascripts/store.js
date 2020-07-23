@@ -998,8 +998,11 @@ var template_store = {
           prevEl: $('.produtos-relacionados').find('.swiper-button-prev'),
         },
         breakpoints: {
-          640: {
+          400: {
             slidesPerView: 1
+          },
+          640: {
+            slidesPerView: 2
           },
           768: {
             slidesPerView: 3
@@ -1060,7 +1063,7 @@ var template_store = {
         if ($('#filtros').innerHeight() > 0){
           $('#filtros').css('height', 0)
         } else {
-          $('#filtros').css('height', $('#filtros').find('.container').innerHeight() + 50)
+          $('#filtros').css('height', $('#filtros').find('.container-fluid').innerHeight() + 50)
         }
       })
     }
@@ -1122,10 +1125,47 @@ var template_store = {
       });
     }
   },
-  init: function () {
-    this.setMenuMobile();
+  popup: {
+    closePopup: function (_popup) {
+      $('[data-popup="' + _popup + '"]').removeClass('active');
+    },
+    togglePopup: function (_popup) {
+      $('.active[data-popup]').removeClass('active');
 
+      if (_popup != '') {
+        if ($('.active[data-popup]').length > 0) {
+          setTimeout(function () {
+            $('[data-popup="' + _popup + '"]').addClass('active');
+          }, 350);
+        } else {
+          $('[data-popup="' + _popup + '"]').addClass('active');
+        }
+      }
+    },
+    init: function () {
+      var _this = this;
+      $(document).on('click', '[data-action="open-popup"]', function (event) {
+        event.preventDefault();
+        console.info('event open-opopup');
+        var popup = $(this).data('popup');
+        _this.togglePopup(popup);
+      });
+
+
+      $(document).on('click', '[data-action="close-popup"]', function (event) {
+        event.preventDefault();
+        console.info('event close-opopup');
+        var popup = $(this).data('popup');
+        _this.closePopup(popup);
+      });
+    }
+  },
+  init: function () {
     var _this = this;
+    
+    _this.setMenuMobile();
+    _this.popup.init();
+
     // ENVIO DE FORMULÁRIOS
     $('[data-webform]').on('submit', function (event) {
       event.preventDefault();

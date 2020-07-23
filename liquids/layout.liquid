@@ -113,11 +113,17 @@
     {% include 'partials/common/icons' %}
     {% include "partials/common/header" %}
     {% include "partials/common/search_container" %}
+
     <main>
       {{ yield }}
     </main>
     {% include "partials/common/footer" %}
   </div>
+
+  {% include "partials/common/newsletter"  %}
+
+  {{ html_end_body }}
+
   
   {% comment %} JS {% endcomment %}
   <script src="{{ 'jquery-3.3.1.min.js' | javascript_path }}"></script>

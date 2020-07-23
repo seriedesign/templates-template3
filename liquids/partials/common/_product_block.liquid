@@ -53,37 +53,63 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
+{% assign has_img = false %}
+{% assign img_quantity = 0 %}
+
+{% assign html_images_product = '' %}
 {% assign image_urls = product.images | map: 'url' | uniq %}
+
 {% capture html_images_product %}
-  {% for image in image_urls limit: 2 %}
+  {{ html_images_product }}
+  
+  {% for image in image_urls limit: 1 %}
     {% capture srcset_image %}
-      {{ image | resize: '800x' }} 800w,
-      {{ image | resize: '480x' }} 480w,
+      {{ image | resize: '700x' }} 800w,
+      {{ image | resize: '420x' }} 480w,
+      {{ image | resize: '320x' }} 320w,
       {{ image | resize: '350x' }} 350w,
-      {{ image | resize: '210x' }} 210w,
-      {{ image | resize: '420x' }} 420w,
+      {{ image | resize: '170x' }} 400w,
     {% endcapture %}
-      <img
-        alt="{{ product.name }}"
-        title="{{ product.name }}"
-        src="{{ image | resize: '600x' }}"
-        srcset="{{ srcset_image }}"
-        sizes="
-              (min-width: 1921px) 800px
-              (max-width: 1920px) 480px,
-              (max-width: 1400px) 350px,
-              (max-width: 767px) 210px,
-              (max-width: 480px) 420px" />
+    
+    <figure class="img-el">
+      <div class="lazyload-container">
+        <img
+          alt="{{ product.name }}" 
+          title="Foto do produto {{ product.name }}"
+          class="lazy lazy--loading"
+          data-srcset="{{ srcset_image }}"
+          data-sizes="
+            (max-width: 1920px) 480px,
+            (max-width: 1400px) 350px,
+            (max-width: 767px) 480px,
+            (max-width: 480px) 480px",
+            (min-width: 1921px) 800px, />
+      </div>
+    </figure>
   {% endfor %}
 {% endcapture %}
 
-<div class="product-block {{class_sold_out}}">
-  <figure class="product-top">
-    <a href="{{product.url}}">
-      <picture class="img-container">
-        {{html_images_product}}
+<article class="product-block {{class_sold_out}}">
+  <div class="product-top">
+    <a href="{{ product.url }}">
+      <div class="images">
+        {% if image_urls.size > 0 %}
+          {{ html_images_product }}
+        {% else %}
+          <figure class="img-el">
+            <div class="lazyload-container">
+              <img
+                alt="{{ product.name }}" 
+                title="Foto do produto {{ product.name }}"
+                class="lazy lazy--loading"
+                data-src="//placehold.it/1000x1000"/>
+            </div>
+          </figure>
+        {% endif %}
+
         {% include 'partials/common/flag' %}
-      </picture>
+      </div>
+
       <div class="buy">
         {% if product.available %}
           {{ i18n_text_buy }}
@@ -92,9 +118,9 @@
         {% endif %}
       </div>
     </a>
-  </figure>
+  </div>
 
-  <figcaption class="product-bottom">
+  <div class="product-bottom">
     <a href="{{product.url}}"><h4 class="name">{{ product_name }}</h4></a>
     <p class="price">
       {% if language == "pt-BR" %}
@@ -108,5 +134,5 @@
         {{ product_price | money_format }}
       {% endif %}
     </p>
-  </figcaption>
-</div>
+  </div>
+</article>

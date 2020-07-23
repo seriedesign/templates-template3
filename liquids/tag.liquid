@@ -91,7 +91,7 @@
 
 <div class="section-list-products">
   <div class="topo-tag" {% if tag.image_url != nil %} style="background-image: url({{ tag.image_url }}); background-size: cover; background-position: center;" {% endif %}>
-    <div class="container">
+    <div class="container-fluid">
       <h2>{{ tag_title }}</h2>
       <div class="breadcrumbs">
         <li>
@@ -108,8 +108,9 @@
       </div>
     </div>
   </div>
+  
   <div class="filter">
-    <div class="container">
+    <div class="container-fluid">
       <p class="product-count">
         {{ pagination.count }} {{ text_products_found }}
       </p>
@@ -118,8 +119,10 @@
       </div>
     </div>
   </div>
+  
   {% include 'partials/tag/filter' %}
-  <div class="container product-list-content">
+  
+  <div class="container-fluid product-list-content">
     <div class="products-wrapper">
       <div class="list-products">
         {{ html_products }}

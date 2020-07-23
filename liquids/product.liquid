@@ -15,6 +15,15 @@
 
 {% assign current_product = product %}
 
+{% comment %} Pega as tags principais do produto {% endcomment %}
+{% assign tag_medidas = false %}
+
+{% for tag in product.tags %}
+  {% if tag.type == "guia-medidas" %}
+    {% assign tag_medidas = tag %}
+  {% endif %}
+{% endfor %}
+
 <div class="product-section container-fluid" data-section-product>
   <div class="product-wrap">
 
@@ -30,12 +39,12 @@
 
   {% if tabs and tabs != "" %}
     <div class="tabs">
-      {{tabs}} 
+      {{ tabs }}
     </div>
   {% endif %}
   {% if content and content != "" %}
     <div class="contents">
-      {{content}} 
+      {{ content }} 
     </div>
   {% endif %}
 </div>
@@ -61,3 +70,7 @@
   {% endif %}  
 {% endfor %}
 
+{% capture html_end_body %}
+  {{ html_end_body }}
+  {% include 'partials/product/popup_guia_medidas' %}
+{% endcapture %}

@@ -30,16 +30,19 @@
       }
     }
   }
+
   .filter{
     padding: 30px 0;
+
     @include media('xs'){
       display: none;
     }
-    .container{
+    .container-fluid {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+
     .open-filter{
       display: flex;
       align-items: center;
@@ -52,12 +55,14 @@
       text-transform: uppercase;
     }
   }
+
   .product-list-content {
     display: flex;
     flex-wrap: wrap;
     @include media('xs'){
       margin-top: 40px;
     }
+
     .products-wrapper {
       width: 100%;
       .list-products {
@@ -91,9 +96,11 @@
   overflow: hidden;
   transition: .3s;
   position: relative;
+
   @include media('xs'){
     display: none;
   }
+
   .limpar-filtros{
     position: absolute;
     bottom: 30px;
@@ -103,23 +110,27 @@
     left: 0;
     color: $mediumgray;
   }
-  .container{
+  
+  .container-fluid{
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
     padding-bottom: 50px;
     .filtro{
       width: 25%;
+
       &.cor{
         ul{
           display: flex;
           flex-wrap: wrap;
         }
+
         .selected{
           label{
             border-color: $mediumgray;
           }
         }
+
         label{
           border: 1px solid transparent;
           height: 34px;
@@ -129,6 +140,7 @@
           justify-content: center;
           margin-right: 5px;
         }
+
         .color{
           width: 28px;
           height: 28px;
@@ -136,36 +148,43 @@
           margin: 2px;
         }
       }
+
       &.tamanho{
         ul{
           display: flex;
           flex-wrap: wrap;
         }
+
         label{
           padding: 5px 8px;
           border: 1px solid;
           margin-right: 5px;
         }
+
         .selected{
           label{
             color: $black;
           }
         }
       }
+
       strong{
         text-transform: uppercase;
         font-size: 14px;
         font-weight: 700;
         letter-spacing: 2px;
       }
+
       input{
         display: none;
       }
+
       .selected{
         label{
           color: $black;
         }
       }
+      
       label{
         font-size: 14px;
         margin-top: 20px;

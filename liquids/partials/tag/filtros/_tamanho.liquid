@@ -1,0 +1,40 @@
+{% assign tamanhos = aggregations.properties.property2 | sort:'value' %}
+
+{% if aggregations.properties.property2.size > 0 %}
+  <div class="filtro tamanho">
+    <strong>{{ i18n_filter_sizes }}</strong>
+    
+    <ul data-list-filters-tamanho>
+      {% for tamanho in tamanhos %}
+        {% if tamanho.value != '' %}
+          {% assign class_selected = '' %}
+          {% assign attr_selected = '' %}
+          
+          {% if params.tamanho contains tamanho.value %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
+          {% endif %}
+
+          <li 
+            data-tamanho='{{ tamanho.value }}' 
+            class="{{ class_selected }}" 
+            data-filter-tamanho>
+            
+            <input 
+              type="checkbox" 
+              name="tamanho[]" 
+              value="{{ tamanho.value }}" 
+              id="tamanho_{{ forloop.index0 }}" 
+              onChange="this.form.submit()" 
+              {{ attr_selected }}>
+
+            <label for="tamanho_{{ forloop.index0 }}" ata-filter-tamanho="{{ tamanho.value }}" class="{{ class_selected }}">
+              {{ tamanho.value }}
+            </label>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+

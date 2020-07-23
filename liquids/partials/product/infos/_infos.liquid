@@ -97,13 +97,13 @@
           {% capture tabs %}
             {{ tabs }}
             <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
-              {{p[0] | strip_html}}
+              {{ p[0] | strip_html }}
             </span>
           {% endcapture %}
           {% capture content %}
             {{ content }}
             <div class="content {{class}}" id="id-{{forloop.index}}">
-              {{p[1]}}
+              {{ p[1] | replace: '<table', '<table class="table"' }}
             </div>
           {% endcapture %}
         {% endif %}
@@ -166,6 +166,10 @@
         <div class="attributes" data-product-attributes>
           {% include 'partials/product/variants/variants' %}
         </div>
+
+        {% if tag_medidas %}
+          <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
+        {% endif %}
 
         <div class="msg-response resp-validate" data-msg-retorno>
           <span class="msg"></span>

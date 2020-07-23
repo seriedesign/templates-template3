@@ -1,0 +1,34 @@
+{% assign pricePow = params.price %}
+
+{% banners tag: banner_filter_price %}
+  {% capture html_filtro_preco %}
+    {{ html_filtro_preco }}
+    {% if pricePow == banner.subtitle %}
+      {% assign class_selected = 'selected' %}
+      {% assign attr_selected = 'checked' %}
+    {% else %}
+      {% assign class_selected = '' %}
+      {% assign attr_selected = '' %}
+    {% endif %}
+
+    <li class="{{ class_selected }}">
+      <input
+        type="radio"
+        name="price"
+        value="{{ banner.subtitle }}"
+        id="price_{{ forloop.index0 }}"
+        onChange="this.form.submit()"
+        {{ attr_selected }} >
+      <label for="price_{{ forloop.index0 }}">{{ banner.title }}</label>
+    </li>
+  {% endcapture %}
+{% endbanners %}
+
+{% if html_filtro_preco != blank %}
+  <div class="filtro preco">
+    <strong>{{ i18n_filter_price }}</strong>
+    <ul>
+      {{ html_filtro_preco }}
+    </ul>
+  </div>
+{% endif %}

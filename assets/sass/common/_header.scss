@@ -7,13 +7,12 @@
 
   .middle {
     height: 100px;
+    display: flex;
+    justify-content: space-between;
 
     @include media('xlg') {
       height: 120px;
     }
-
-    display: flex;
-    justify-content: space-between;
     
     .left, .center, .right {
       display: flex;
@@ -32,10 +31,22 @@
           max-width: 320px;
         }
       }
+
+      @include media ('xs') {
+        .logo-box {
+          max-width: 150px;
+
+          img {
+            display: block;
+            max-width: 100%;
+          }
+        }
+      }
     }
     
     .center {
       justify-content: center;
+
       @include media('xs'){
         display: none;
       }
