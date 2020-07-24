@@ -31,7 +31,7 @@
   {% endcomment %}
 
   <section class="product-slider section">
-    <div class="img-wrapper">
+    <div class="img-wrapper lazyload-container">
       <img class="lazy lazy--loading" data-src="{{ loaded_tag.image_url | resize:'1000x' }}" alt="{{ slider_title }}">
     </div>
     <div class="slider-wrapper" style="background: {{ slider_bg_color }}">

@@ -2,24 +2,55 @@
   Internacionalização
 {% endcomment %}
 
-{% assign banner_token_instagram = "token-instagram" %}
+{% assign banner_instagram = "instagram" %}
 
 {% unless language == "pt-BR" %}
   {% assign lang_code = language | prepend: "_" %}
   
-  {% assign banner_token_instagram = banner_token_instagram | append: lang_code %}
+  {% assign banner_instagram = banner_token_instagram | append: lang_code %}
 {% endunless %}
 
 {% comment %}
   Fim da internacionalização.
 {% endcomment %}
 
-{% assign token_instagram = '' %}
-{% banners tag: i18n_token_instagram %}
+
+{% load_posts from: 'instagram' %}
+
+<script>console.log({{ loaded_posts | json }})</script>
+
+{% comment %} Monta os posts do Instagram {% endcomment %}
+{% capture html_instagram_posts %}
+  {% assign count_posts = 0 %}
+  {% for post in loaded_posts %}
+    {% comment %} loaded_posts está retornando objeto mesmo sem posts, por isso o unless {% endcomment %}
     
-    {% assign token_instagram = banner.subtitle %}
+    {% if count_posts < 8 %}
+      {% unless post.image contains '.mp4' %}
+        {% unless post.permalink == null %}
+          <div class="image">
+            <a href="{{ post.permalink }}">
+              <img src="{{ post.image }}" alt="{{ post.title }}">
+            </a>
+          </div>
 
-    <h4>{{ banner.description | strip_html }}</h4>
+          {% assign count_posts = count_posts | plus: 1 %}
+        {% endunless %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
 
-    <div class="content" data-posts-instagram data-token-instagram="{{ token_instagram }}"></div>
-{% endbanners %}
+
+{% comment %} ========== {% endcomment %}
+
+{% if html_instagram_posts != blank %}
+  {% banners tag: banner_instagram %}
+    <div class="column instagram">
+      <h4>{{ banner.description | strip_html }}</h4>
+      <div class="content" data-posts-instagram>
+        {{ html_instagram_posts }}
+      </div>
+    </div>
+  {% endbanners %}
+{% endif %}
