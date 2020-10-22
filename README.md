@@ -1,4 +1,4 @@
-# Template 1
+# Template 3
 
 ## Como iniciar um projeto a partir desse template?
 
@@ -6,7 +6,7 @@
 - No diretório do repositório execute o comando:
 
 ```bash
-git pull git@gitlab.com:vnda/setup/template1.git
+git pull git@gitlab.com:vnda/setup/template3.git
 ```
 - Altere o *name* do package.json com o nome do projeto
 - Crie uma página na Wiki do repositório do projeto no GitLab
