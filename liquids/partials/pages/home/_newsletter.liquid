@@ -21,7 +21,8 @@
   Fim da Internacionalização.
 {% endcomment %}
 
-{% banners tag: i18n_banner_newsletter limit: 1 %}
+{% load_banners position: i18n_banner_newsletter %}
+{% for banner in loaded_banners limit: 1 %}
   <div class="newsletter" style="background: {{ banner.color }}">
     <div class="container-fluid">
       <div class="left">
@@ -29,7 +30,7 @@
       </div>
       <div class="right">
         <form action="" data-webform="newsletter" method="post" class="form form-newsletter" target="_blank">
-          <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+          <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
           <input type="hidden" name="reply_to" id="reply_to" value="">
           <input name="vnda" class="form-honeypot" type="text">
 
@@ -39,4 +40,4 @@
       </div>
     </div>
   </div>
-{% endbanners %}
+{% endfor %}

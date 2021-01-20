@@ -1,25 +1,28 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css" inline>
-{% endcapture %}
-
-{% capture css_page %}
-  {{ css_page }}
+{% head %}
+  {% opengraphfor tag %}
+  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
+{% endhead %}
 
 {% assign per_page = 24 %}
 
-{% if params.price contains '-' %}
-  {% assign max = params.price | split:'-'| last %}
-  {% assign min = params.price | split:'-'| first %}
+{% getparam 'sort' as params_sort %}
+{% getparam 'price' as params_price %}
+
+{% assign max = 100000000000 %}
+{% assign min = 0.1 %}
+
+{% if params_price contains '-' %}
+  {% assign max = params_price | split:'-'| last %}
+  {% assign min = params_price | split:'-'| first %}
 {% endif %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name page: params.page per_page: per_page per_page sort: params.sort property1_values:params.cor property2_values:params.tamanho min_price:min max_price:max %}
+
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort min_price:min max_price:max %}
 
 {% capture html_products %}
   {% for product in products %}
-    {% include 'partials/common/product_block' %}
+    {% render "partials/common/product_block", language: language, product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -61,12 +64,6 @@
     {% assign tag_title = i18_tag_titles[2] %}
   {% endif %}
 {% endif %}
-
-{% capture opengraph %}
-  {{ opengraph }}
-  
-  <title>{{ tag_title }} - {{ store.name }}</title>
-{% endcapture %}
 
 {% if parent_tag %}
   {% assign parent_tag_title = parent_tag.title %}
@@ -120,7 +117,8 @@
     </div>
   </div>
   
-  {% include 'partials/tag/filter' %}
+  {% render 'partials/tag/filter', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, language
+  : language %}
   
   <div class="container-fluid product-list-content">
     <div class="products-wrapper">
@@ -132,5 +130,5 @@
       </div>
     </div>
   </div>
-  {% include 'partials/tag/pagination' %}
+  {% render 'partials/tag/pagination', pagination: pagination, language: language %}
 </div>

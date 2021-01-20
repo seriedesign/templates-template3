@@ -1,6 +1,6 @@
 <div class="social">
-  {% menus position: 'social' %}
-
+  {% load_menus position: 'social' %}  
+  {% for menu in loaded_menus %}
     {% assign target = '' %}
     {% if menu.external %}
       {% assign target = 'target="_blank"' %}
@@ -11,5 +11,5 @@
         <use xlink:href="#icon-{{ menu.tooltip }}" />
       </svg>
     </a>
-  {% endmenus %}
+  {% endfor %}
 </div>

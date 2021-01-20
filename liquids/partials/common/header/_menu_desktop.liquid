@@ -12,9 +12,9 @@
   Fim da Internacionalização
 {% endcomment %}
 
-<!-- MENU DESKTOP -->
 {% capture html_menu_desk %}
-  {% menus position: i18n_main_menu %}
+  {% load_menus position: i18n_main_menu %}
+  {% for menu in loaded_menus %}
     {% comment %} Checa se é externo {% endcomment %}
     {% if menu.external %}
       {% assign target = "target='_blank'" %}
@@ -99,7 +99,7 @@
         {% endfor %}
       {% endif %}
     </li>
-  {% endmenus %}
+  {% endfor %}
 {% endcapture %}
 
 <nav class="menu-desktop hide-tablet">

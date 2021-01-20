@@ -17,7 +17,7 @@
 
 {% load_posts from: 'instagram' %}
 
-<script>console.log({{ loaded_posts | json }})</script>
+<script>console.log({{ loaded_posts | to_json }})</script>
 
 {% comment %} Monta os posts do Instagram {% endcomment %}
 {% capture html_instagram_posts %}
@@ -45,12 +45,13 @@
 {% comment %} ========== {% endcomment %}
 
 {% if html_instagram_posts != blank %}
-  {% banners tag: banner_instagram %}
+  {% load_banners position: banner_instagram %}
+  {% for banner in loaded_banners limit: 1 %}
     <div class="column instagram">
       <h4>{{ banner.description | strip_html }}</h4>
       <div class="content" data-posts-instagram>
         {{ html_instagram_posts }}
       </div>
     </div>
-  {% endbanners %}
+  {% endfor %}
 {% endif %}

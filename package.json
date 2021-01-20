@@ -1,19 +1,36 @@
 {
   "name": "template3",
+  "repository": "gitlab:vnda/setup/template3",
   "version": "2.0.0",
+  "config": {
+    "liquid": "4.0.3",
+    "url": "https://www.template3.com.br/",
+    "name_prod": "template3",
+    "debug": "true"
+  },
   "scripts": {
     "wiki": "run-script-os",
     "wiki:default": "git submodule add git@gitlab.com:vnda/setup/$npm_package_name.wiki.git",
     "wiki:win32": "git submodule add git@gitlab.com:vnda/setup/%npm_package_name%.wiki.git",
     "dev": "run-script-os",
-    "dev:default": "cd ../build && gulp default --store=$npm_package_name",
-    "dev:win32": "cd ../build && gulp default --store=%npm_package_name%",
-    "update": "git submodule init && git submodule update"
+    "dev:default": "cd ../build && gulp default --store=$npm_package_name --liquid=$npm_package_config_liquid --debug=$npm_package_config_debug",
+    "dev:win32": "cd ../build && gulp default --store=%npm_package_name% --liquid=%npm_package_config_liquid% --debug=%npm_package_config_debug%",
+    "update": "git submodule init && git submodule update",
+    "deploy": "run-script-os",
+    "deploy:default": "cd ../build && node deploy.js --stg=$npm_package_name --prod=$npm_package_config_name_prod --liquid=$npm_package_config_liquid --url=$npm_package_config_url",
+    "deploy:win32": "cd ../build && node deploy.js --stg=%npm_package_name% --prod=%npm_package_config_name_prod% --liquid=%npm_package_config_liquid% --url=%npm_package_config_url%",
+    "sync": "run-script-os",
+    "sync:default": "cd ../build && gulp sync --store=$npm_package_name --liquid=$npm_package_config_liquid --debug=$npm_package_config_debug",
+    "sync:win32": "cd ../build && gulp sync --store=%npm_package_name% --liquid=%npm_package_config_liquid --debug=$npm_package_config_debug%",
+    "vndajs": "run-script-os",
+    "vndajs:default": "cd ../build && gulp getVndaJs --store=$npm_package_name --liquid=$npm_package_config_liquid",
+    "vndajs:win32": "cd ../build && gulp getVndaJs --store=%npm_package_name% --liquid=%npm_package_config_liquid%"
   },
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",
   "devDependencies": {
     "jquery": "^3.4.1",
+    "mmenu-js": "^8.5.14",
     "run-script-os": "^1.0.7",
     "swiper": "^5.3.0",
     "vanilla-lazyload": "^12.4.0"

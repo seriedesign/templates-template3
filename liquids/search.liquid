@@ -1,20 +1,17 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/tag_above.css" inline>
-{% endcapture %}
-
-{% capture css_page %}
-  {{ css_page }}
+{% head %}
+  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
+{% endhead %}
+
+{% getparam 'q' as params_q %}
 
 {% assign per_page = 24 %}
 
-{% load_products q:params.q page: params.page per_page: per_page per_page %}
+{% load_products q:params_q per_page: per_page %}
 
 {% capture html_products %}
   {% for product in products %}
-    {% include 'partials/common/product_block' %}
+    {% render "partials/common/product_block", language: language, product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -46,13 +43,13 @@
 <div class="section-list-products">
   <div class="topo-tag">
     <div class="container">
-      <h2>{{ text_search }} {{ params.q }}</h2>
+      <h2>{{ text_search }} {{ params_q }}</h2>
       <div class="breadcrumbs">
         <li>
           <a href="{{ home_url }}">{{ text_home }}</a>
           >
         </li>
-        <li><span class="current">{{ text_search }} {{ params.q }}</span></li>
+        <li><span class="current">{{ text_search }} {{ params_q }}</span></li>
       </div>
     </div>
   </div>
@@ -73,5 +70,5 @@
       </div>
     </div>
   </div>
-  {% include 'partials/tag/pagination' %}
+  {% render 'partials/tag/pagination', pagination: pagination, language: language %}
 </div>

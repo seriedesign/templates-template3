@@ -1,7 +1,7 @@
 {% comment %} ========== {% endcomment %}
 
-{% banners tag: 'popup-newsletter' limit: 1 %}
-
+{% load_banners position: 'popup-newsletter' %}
+{% for banner in loaded_banners limit: 4 %}
   {% assign banner_color = '#fff' %}
   {% assign banner_text = banner.description %}
   {% assign banner_updated = banner.updated_at %}
@@ -38,7 +38,7 @@
 
     <div class="newsletter">
       <form action="" data-webform="newsletter" method="post" target="_blank" id="popup-newsletter">
-        <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+        <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
         <input type="hidden" name="reply_to" id="reply_to-popup" value="">
         <input type=“text” name=“a_password” style=“display:none !important” tabindex=“-1” autocomplete=“false”>
         
@@ -55,7 +55,7 @@
       </form>
     </div>
   {% endcapture %}
-{% endbanners %}
+{% endfor %}
 
 {% comment %} ========== {% endcomment %}
 
@@ -84,49 +84,44 @@
 
 {% comment %} ========== {% endcomment %}
 
+<script>
+  function showPromoCode() {
+    {% if promo_code != '' %}
+      let divEl = document.getElementById('box_content');
 
-{% capture javascripts %}
-  {{ javascripts }}
+      divEl.classList.add('-changing');
+      setTimeout(() => {
+        divEl.innerHTML = {{ promo_code | to_json }};
+        divEl.classList.remove('-changing');
+      }, 2000)
+    {% endif %}
+  }
 
-  <script>
-    function showPromoCode() {
-      {% if promo_code != '' %}
-        let divEl = document.getElementById('box_content');
+  $(window).on('load', function() {
+    var $boxPopupStore = $('[data-popup-newsletter]');
+    var dateUpdated = $boxPopupStore.data('updated-at');
 
-        divEl.classList.add('-changing');
-        setTimeout(() => {
-          divEl.innerHTML = {{ promo_code | json }};
-          divEl.classList.remove('-changing');
-        }, 2000)
-      {% endif %}
+    function showPopupNewsletter () {
+      $boxPopupStore.removeClass('hide');
+      localStorage.setItem('showPopupNewsletter', dateUpdated);
     }
 
-    $(window).on('load', function() {
-      var $boxPopupStore = $('[data-popup-newsletter]');
-      var dateUpdated = $boxPopupStore.data('updated-at');
+    function closePopupNewsletter () {
+      $boxPopupStore.addClass('hide');
+    }
 
-      function showPopupNewsletter () {
-        $boxPopupStore.removeClass('hide');
-        localStorage.setItem('showPopupNewsletter', dateUpdated);
+    console.info(localStorage.getItem('showPopupNewsletter'));
+    
+    if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
+      setTimeout(function () {
+        showPopupNewsletter();
+      }, 2000);
+    }
+
+    $boxPopupStore.on('click',  function (e) {
+      if ($(e.target).hasClass('close')) {
+        closePopupNewsletter();
       }
-
-      function closePopupNewsletter () {
-        $boxPopupStore.addClass('hide');
-      }
-
-      console.info(localStorage.getItem('showPopupNewsletter'));
-      
-      if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
-        setTimeout(function () {
-          showPopupNewsletter();
-        }, 2000);
-      }
-
-      $boxPopupStore.on('click',  function (e) {
-        if ($(e.target).hasClass('close')) {
-          closePopupNewsletter();
-        }
-      });
     });
-  </script>
-{% endcapture %}
+  });
+</script>

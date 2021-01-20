@@ -4,9 +4,24 @@ const basePath = `../${ current_project }/node_modules`;
 
 module.exports = {
   modules: [
+    {'jquery': {
+      'files': [
+        `${basePath}/jquery/dist/jquery.min.js`,
+      ]
+    }},
     {'swiper': {
       'files': [
         `${basePath}/swiper/js/swiper.min.js`
+      ]
+    }},
+    {'mmenu': {
+      'files': [
+        `${basePath}/mmenu-js/dist/mmenu.js`
+      ]
+    }},
+    {'vanilla-lazyload': {
+      'files': [
+        `${basePath}/vanilla-lazyload/dist/lazyload.min.js`
       ]
     }}
   ]

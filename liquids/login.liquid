@@ -71,16 +71,12 @@
   Fim da internacionalização.
 {% endcomment %}
 
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/login_above.css" inline>
-{% endcapture %}
-
-{% capture opengraph %}
-  {{ opengraph }}
-  <title>{{ page_title }} - {{ store.name }}</title>
+{% head %}
+  <title>Entrar - {{ current_shop.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
-{% endcapture %}
+  
+  <link rel="stylesheet" type="text/css" href="/pages/login_above.css" inline>
+{% endhead %}
 
 <div class="section-heading">
   <h2>
@@ -125,7 +121,7 @@
       </div>
 
       <div class="field field-submit login-with-facebook">
-        <a href="{% urlfor 'facebook_connect' %}" class="btn-fb">
+        <a href="{{ facebook_connect_url }}" class="btn-fb">
           <span class="text-btn">{{ form_login_facebook }}</span>
         </a>
       </div>

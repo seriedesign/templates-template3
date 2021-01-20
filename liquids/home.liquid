@@ -1,23 +1,25 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/home_above.css" inline>
-{% endcapture %}
+{% head %}
+  <meta property="og:description" content="{{ tag.description | strip_html }}">
+  <meta property="og:image" content="{{ tag.image_url  | strip_html }}" />
+  <meta property="og:url" content="{{ home_url }}" />
+  <meta name="description" content="{{ tag.description | strip_html }}">
+  <meta name="image" content="{{ tag.image_url  | strip_html }}" />
+  <meta meta="url" content="{{ home_url }}" />
+  <title>{{ tag.title }}</title>
 
-{% capture css_page %}
-  {{ css_page }}
+  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
+{% endhead %}
 
-{% capture js_page %}
-  {{ js_page }}
+{% body %}
   <script src="{{ 'masonry.pkgd.min.js' | javascript_path }}"></script>
   <script src="{{ 'imagesloaded.pkgd.min.js' | javascript_path }}"></script>
-{% endcapture %}
+{% endbody %}
 
-{% include 'partials/pages/home/fullbanner' %}
-{% include 'partials/pages/home/product_grid' %}
-{% include 'partials/pages/home/product_slider' %}
-{% include 'partials/pages/home/category_tabs' %}
-{% include 'partials/pages/home/quotation' %}
-{% include 'partials/pages/home/blog_featured' %}
-{% include 'partials/pages/home/newsletter' %}
+{% render 'partials/pages/home/fullbanner', language: language %}
+{% render 'partials/pages/home/product_grid', language: language %}
+{% render 'partials/pages/home/product_slider', language: language %}
+{% render 'partials/pages/home/category_tabs', language: language %}
+{% render 'partials/pages/home/quotation', language: language %}
+{% render 'partials/pages/home/blog_featured', language: language %}
+{% render 'partials/pages/home/newsletter', language: language, current_shop: current_shop %}

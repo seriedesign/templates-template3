@@ -15,8 +15,8 @@
 {% comment %}
   Fim da Internacionalização.
 {% endcomment %}
-
-{% menus position: menu_home_products %}
+{% load_menus position: menu_home_products %}
+{% for menu in loaded_menus %}
   {% assign primeiro = false %}
   {% if forloop.first %}
     {% assign primeiro = true %}
@@ -30,15 +30,16 @@
     {% load_products tag:menu.tag_id %}
     {% for product in products %}
       <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
-        {% include "partials/common/product_block" %}
+        {% render "partials/common/product_block", language: language, product: product %}
       </div>
     {% endfor %}
-  {% endcapture %}
-{% endmenus %}
+  {% endcapture %}  
+{% endfor %}
 
 {% assign html_produtos = html_produtos | strip %}
 
-{% banners tag: banner_category_tabs %}
+{% load_banners position: banner_category_tabs %}
+{% for banner in loaded_banners %}
   <section class="category-tabs container-fluid section">
     <div class="section-heading">
       <h2>{{ banner.subtitle }}</h2>
@@ -52,4 +53,4 @@
       </div>
     {% endif %}
   </section>
-{% endbanners %}
+{% endfor %}

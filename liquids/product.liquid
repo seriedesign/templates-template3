@@ -1,17 +1,14 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline> 
-{% endcapture %}
+{% gtm product_detail: product %}
 
-{% capture css_page %}
-  {{ css_page }}
+{% head %}
+  {% opengraphfor product %}
+  <link rel="stylesheet" type="text/css" href="/pages/product_above.css" inline> 
   <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
+{% endhead %}
 
-{% capture variants %}
-  {{ variants }}
+{% body %}
   <script defer src="{{ 'variants.js' | javascript_path }}"></script>
-{% endcapture %}
+{% endbody %}
 
 {% assign current_product = product %}
 
@@ -24,15 +21,68 @@
   {% endif %}
 {% endfor %}
 
+{% comment %}
+  i18n: Descrição do Produto
+{% endcomment %}
+
+{% assign product_description = product.description %}
+
+{% if product.description contains "[idioma]" %}
+  {% assign i18n_product_descriptions = product.description | split: "[idioma]" %}
+
+  {% assign product_description = i18n_product_descriptions[0] %}
+
+  {% if language == "en" %}
+    {% assign product_description = i18n_product_descriptions[1] %}
+  {% elsif language == "es" %}
+    {% assign product_description = i18n_product_descriptions[2] %}
+  {% endif %}
+{% endif %}
+
+{% assign tabs = '' %}
+{% assign content = '' %}
+
+{% if product_description contains "<hr/>" %}
+  {% assign descParts = product_description | split:"<hr/>" %}
+  {% for part in descParts %}
+    {% if forloop.first %}
+      {% assign descricao = part | strip_html %}
+    {% else %}
+        {% if forloop.index == 2 %}
+          {% assign class = "active" %}
+        {% else %}
+          {% assign class = "" %}
+        {% endif %}
+        {% if part contains "</h1>" %}
+          {% assign p = part | split:"</h1>" %}
+          {% capture tabs %}
+            {{ tabs }}
+            <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
+              {{ p[0] | strip_html }}
+            </span>
+          {% endcapture %}
+          {% capture content %}
+            {{ content }}
+            <div class="content {{class}}" id="id-{{forloop.index}}">
+              {{ p[1] | replace: '<table', '<table class="table"' }}
+            </div>
+          {% endcapture %}
+        {% endif %}
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% assign descricao = product.descricao %}
+{% endif %}
+
 <div class="product-section container-fluid" data-section-product>
   <div class="product-wrap">
 
     <div class="product-images" data-product-images>
-      {% include 'partials/product/images/images' %}
+      {% render 'partials/product/images/images', product: product, language: language %}
     </div>
 
     <div class="product-infos">
-      {% include 'partials/product/infos/infos' %}
+      {% render 'partials/product/infos/infos', product: product, descricao: descricao, language: language %}
     </div>
 
   </div>
@@ -60,7 +110,7 @@
             {% load_products tag:tag.name %}
             {% for product in products %}
               <div class="swiper-slide">
-                {% include 'partials/common/product_block' %}
+                {% render "partials/common/product_block", language: language, product: product %}
               </div>
             {% endfor %}
           </div>
@@ -70,7 +120,5 @@
   {% endif %}  
 {% endfor %}
 
-{% capture html_end_body %}
-  {{ html_end_body }}
-  {% include 'partials/product/popup_guia_medidas' %}
-{% endcapture %}
+{% render 'partials/product/popup_guia_medidas', language: language, product: product, tag_medidas: tag_medidas %}
+

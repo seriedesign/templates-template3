@@ -2,21 +2,15 @@
 
 {% capture html_thumb %}
   {% for image in product_images %}
-    {% include 'partials/product/images/item_image_thumb' with image %}
+    {% render 'partials/product/images/item_image_thumb', image: image %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_product_images %}
   {% for image in product_images %}
-    {% include 'partials/product/images/item_main_image' with image %}
+    {% render 'partials/product/images/item_main_image', image: image %}
   {% endfor %}
 {% endcapture %}
-
-{% comment %} {% capture html_product_videos %}
-  {% videos %}
-    {% include 'partials/product/images/item_main_video' %}
-  {% endvideos %}
-{% endcapture %}{% endcomment %}
 
 <div class="wrapper-images">
   

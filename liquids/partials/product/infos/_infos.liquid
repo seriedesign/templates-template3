@@ -38,29 +38,6 @@
   {% elsif language == "es" %}
     {% assign product_name = i18n_product_names[2] %}
   {% endif %}
-  
-  {% capture opengraph %}
-    {{ opengraph }}
-    <title>{{ product_name }} - {{ store.name }}</title>
-  {% endcapture %}
-{% endif %}
-
-{% comment %}
-  i18n: Descrição do Produto
-{% endcomment %}
-
-{% assign product_description = product.description %}
-
-{% if product.description contains "[idioma]" %}
-  {% assign i18n_product_descriptions = product.description | split: "[idioma]" %}
-
-  {% assign product_description = i18n_product_descriptions[0] %}
-
-  {% if language == "en" %}
-    {% assign product_description = i18n_product_descriptions[1] %}
-  {% elsif language == "es" %}
-    {% assign product_description = i18n_product_descriptions[2] %}
-  {% endif %}
 {% endif %}
 
 {% comment %}
@@ -80,39 +57,6 @@
 {% comment %}
   Fim da Internacionalização
 {% endcomment %}
-
-{% if product_description contains "<hr/>" %}
-  {% assign descParts = product_description | split:"<hr/>" %}
-  {% for part in descParts %}
-    {% if forloop.first %}
-      {% assign descricao = part | strip_html %}
-    {% else %}
-        {% if forloop.index == 2 %}
-          {% assign class = "active" %}
-        {% else %}
-          {% assign class = "" %}
-        {% endif %}
-        {% if part contains "</h1>" %}
-          {% assign p = part | split:"</h1>" %}
-          {% capture tabs %}
-            {{ tabs }}
-            <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
-              {{ p[0] | strip_html }}
-            </span>
-          {% endcapture %}
-          {% capture content %}
-            {{ content }}
-            <div class="content {{class}}" id="id-{{forloop.index}}">
-              {{ p[1] | replace: '<table', '<table class="table"' }}
-            </div>
-          {% endcapture %}
-        {% endif %}
-    {% endif %}
-  {% endfor %}
-{% else %}
-  {% assign descricao = product.descricao %}
-{% endif %}
-
 
 <div class="infos-block">
   <div class="main-infos">
@@ -164,7 +108,7 @@
         data-form-product>
 
         <div class="attributes" data-product-attributes>
-          {% include 'partials/product/variants/variants' %}
+          {% render 'partials/product/variants/variants', product, product, language: language %}
         </div>
 
         {% if tag_medidas %}
@@ -232,7 +176,7 @@
         </div>
       </form>
 
-      {% include 'partials/product/form_notify', classNotify: classNotify %}
+      {% render 'partials/product/form_notify', classNotify: classNotify, language: language, product: product %}
     </div>
   </div>
 </div>

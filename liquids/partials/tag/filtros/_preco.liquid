@@ -1,6 +1,7 @@
 {% assign pricePow = params.price %}
 
-{% banners tag: banner_filter_price %}
+{% load_banners position: banner_filter_price %}
+{% for banner in loaded_banners %}
   {% capture html_filtro_preco %}
     {{ html_filtro_preco }}
     {% if pricePow == banner.subtitle %}
@@ -22,7 +23,7 @@
       <label for="price_{{ forloop.index0 }}">{{ banner.title }}</label>
     </li>
   {% endcapture %}
-{% endbanners %}
+{% endfor %}
 
 {% if html_filtro_preco != blank %}
   <div class="filtro preco">

@@ -14,8 +14,10 @@
   Fim da Internacionalização.
 {% endcomment %}
 
+
 {% capture html_fullbanner %}
-  {% banners tag: banner_fullbanner %}
+  {% load_banners position: banner_fullbanner %}
+  {% for banner in loaded_banners %}
     {% if forloop.first %}
       {% assign active_default = 'active' %}
     {% else %}
@@ -38,7 +40,7 @@
       </div>
     </div>
 
-  {% endbanners %}
+  {% endfor %}
 {% endcapture %}
 
 <section class="fullbanner swiper-container" id="fullbanner-swiper">

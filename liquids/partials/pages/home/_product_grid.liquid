@@ -17,15 +17,17 @@
 {% endcomment %}
 
 <section class="product-grid section">
-  {% banners tag: banner_apoio_title %}
+  {% load_banners position:banner_apoio_title  %}
+  {% for banner in loaded_banners %}
     <div class="section-heading">
       <h2>{{banner.subtitle}}</h2>
     </div>
-  {% endbanners %}
+  {% endfor %}
 
   <div class="container-fluid">
     <div class="grid">
-      {% banners tag: banner_apoio %}
+      {% load_banners position: banner_apoio %}        
+      {% for banner in loaded_banners %}
         <div class="grid-item">
           <a href="{{banner.url}}" aria-label="{{ banner.title }}">
             <div class="wrapper">
@@ -38,7 +40,7 @@
             </div>
           </a>
         </div>
-      {% endbanners %}
+      {% endfor %}
     </div>
   </div>
 </section>

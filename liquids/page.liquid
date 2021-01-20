@@ -1,13 +1,13 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/page_above.css" inline>
-{% endcapture %}
+{% body %}
+  {% opengraphfor page %}
+  <link rel="stylesheet" type="text/css" href="/pages/page_above.css" inline>
+{% endbody %}
 
 {% if page.slug == 'atendimento' or page.slug == "support" or page.slug == "ayuda" %}
-  {% include 'partials/page/atendimento' %}
+  {% render 'partials/page/atendimento', page: page, language: language %}
 {% elsif page.slug == "sobre" or page.slug == "about" or page.slug == "acerca" %}
-  {% include "partials/page/sobre" %}
+  {% render "partials/page/sobre", page: page, language: language %}
 {% else %}
-  {% include "partials/page/default" %}
+  {% render "partials/page/default", page: page, language: language %}
 {% endif %}
 

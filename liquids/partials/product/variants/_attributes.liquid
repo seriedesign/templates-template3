@@ -38,7 +38,7 @@
             
 
             {% if attribute_value contains '#' %}
-              {% include 'partials/components/check_color', color: attribute_value %}
+              {% render 'partials/components/check_color', color: attribute_value %}
             {% else %}
               <span class="text">{{ attribute_value }}</span>
             {% endif %}

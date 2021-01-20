@@ -1,7 +1,6 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/sobre.css" inline>
-{% endcapture %}
+{% body %}
+  <link rel="stylesheet" type="text/css" href="/pages/sobre.css" inline>
+{% endbody %}
 
 {% comment %}
   Internacionalização
@@ -29,7 +28,8 @@
   Fim da Internacionalização
 {% endcomment %}
 
-{% banners tag: i18n_banner_fullbanner %}
+{% load_banners position: i18n_banner_fullbanner %}
+{% for banner in loaded_banners %}
   <div class="topo-page" style="background-image: url({{ banner.file_url }}); background-size: cover; background-position: center;">
     <div class="container">
       <h2>{{ page.title }}</h2>
@@ -42,10 +42,11 @@
       </div>
     </div>
   </div>
-{% endbanners %}
+{% endfor %}
 
 <div class="container-fluid content-sobre">
-  {% banners tag: i18n_banner_sobre1 %}
+  {% load_banners position: i18n_banner_sobre1 %} 
+  {% for banner in loaded_banners %}
     <div class="sobre-1">
       <div class="left">
         {{ banner.description }}
@@ -54,10 +55,12 @@
         <img src="{{ banner.file_url | resize:'1000x' }}" alt="{{ page.title }}">
       </div>
     </div>
-  {% endbanners %}
-  {% banners tag: i18n_banner_sobre2 %}
+  {% endfor %}
+  
+  {% load_banners position: i18n_banner_sobre2 %}
+  {% for banner in loaded_banners %}
     <div class="sobre-2">
       <img src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
     </div>
-  {% endbanners %}
+  {% endfor %}
 </div>

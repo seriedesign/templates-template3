@@ -17,23 +17,14 @@
   Fim da internacionalização.
 {% endcomment %}
 
-{% credits %}
+{% load_credits %}
 
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css" inline>
-{% endcapture %}
-
-{% capture opengraph %}
-  {{ opengraph }}
-  <title>{{ page_title }} - {{ store.name }}</title>
-  <meta name="description" content=""/>
-{% endcapture %}
-
-{% capture css_page_head %}
-  {{ css_page_head }}
+{% head %}
+  <title>Minha Conta - {{ current_shop.name }}</title>
+  <meta name="description" content="Minha Conta - {{ current_shop.name }}"/>
+  <link rel="stylesheet" type="text/css" href="/pages/account_above.css" inline>
   <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
-{% endcapture %}
+{% endhead %}
 
 <div class="container content">
   <section class="account">
@@ -66,7 +57,6 @@
   </section>
 </div>
 
-{% capture javascripts %}
-  {{ javascripts }}
+{% body %}
   <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
-{% endcapture %}
+{% endbody %}

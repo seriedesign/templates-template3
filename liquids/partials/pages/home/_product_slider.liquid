@@ -45,7 +45,7 @@
 
             {% for product in products %}
               <div class="swiper-slide">
-                {% include 'partials/common/product_block' %}
+                {% render "partials/common/product_block", language: language, product: product %}
               </div>
             {% endfor %}
           </div>

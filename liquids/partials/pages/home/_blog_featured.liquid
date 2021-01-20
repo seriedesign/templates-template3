@@ -17,7 +17,8 @@
 {% endcomment %}
 
 {% capture html_posts %}
-  {% banners tag: banner_post limit: 3 %}
+  {% load_banners position: banner_post %}
+  {% for banner in loaded_banners limit: 3 %}
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
         <img src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
@@ -26,7 +27,7 @@
         {{ banner.description }}
       </a>
     </div>
-  {% endbanners %}
+  {% endfor %}
 {% endcapture %}
 
 {% assign html_posts = html_posts | strip %}
@@ -34,11 +35,12 @@
 {% if html_posts != '' %}
   <div class="posts section">
     <div class="container-fluid">
-      {% banners tag: banner_title_posts %}
+      {% load_banners position: banner_title_posts %}        
+      {% for banner in loaded_banners  %}
         <div class="section-heading">
           <h2>{{ banner.subtitle }}</h2>
         </div>
-      {% endbanners %}
+      {% endfor %}
       <div class="content">
         {{ html_posts }}
       </div>

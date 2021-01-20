@@ -19,8 +19,6 @@
     <link rel="preconnect" href="https://a4.vnda.com.br">
   {% endif %}
   
-  {{ "favicon.ico" | favicon_tag }}
-  
   <link rel="apple-touch-icon" sizes="57x57" href="{{ 'favicon/apple-icon-57x57.png' | image_path }}">
   <link rel="apple-touch-icon" sizes="60x60" href="{{ 'favicon/apple-icon-60x60.png' | image_path }}">
   <link rel="apple-touch-icon" sizes="72x72" href="{{ 'favicon/apple-icon-72x72.png' | image_path }}">
@@ -36,59 +34,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon/favicon-16x16.png' | image_path }}">
   <link rel="icon" type="icon" sizes="16x16" href="{{ 'favicon/favicon.ico' | image_path }}">
   <link rel="manifest" href="{{ 'favicon/manifest.json' | image_path }}">
-  <meta name="msapplication-TileColor" content="#E0AF1F">
+  <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-TileImage" content="{{ 'favicon/ms-icon-144x144.png' | image_path }}">
-  <meta name="theme-color" content="#E0AF1F">
-  
-  {% if template == "home" %}
-    <meta property="og:description" content="{{ tag.description | strip_html }}">
-    <meta property="og:image" content="{{ tag.image_url  | strip_html }}" />
-    <meta property="og:url" content="{{ home_url }}" />
-    <meta name="description" content="{{ tag.description | strip_html }}">
-    <meta name="image" content="{{ tag.image_url  | strip_html }}" />
-    <meta meta="url" content="{{ home_url }}" />
-  {% endif %}
-  {% if opengraph %}
-    {{ opengraph }}
-  {% else %}
-    {% case template %}
-      {% when 'tag' %}{% opengraphfor tag %}{{ opengraph }}
-      {% when 'product' %}{% opengraphfor product %}{{ opengraph }}
-      {% when 'page' %}{% opengraphfor page %}{{ opengraph }}
-      {% when 'search' %}{% assign title = params.q %}
-      {% when 'finished' %}{% assign pretitle = 'Concluído' %}
-    {% endcase%}
-  
-    {% assign _pretitle = pretitle | strip %}
-    {% assign _title = title | strip %}
-    {% assign _meta_title = tag.title | strip %}
-  
-    {% if _pretitle != '' or _title != '' or _meta_title != '' %}
-      <title>
-        {% if pretitle %}
-          {{ _pretitle }} | {{ store.name }}
-        {% elsif title  %}
-          {{ _title }} | {{ store.name }}
-        {% else %}
-          {{ _meta_title }}
-        {% endif %}
-      </title>        
-    {% endif %}
-  {% endif %}
+  <meta name="theme-color" content="#000000">
   
   <link rel="prefetch" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,400i,500,700,700i&display=swap" as="font" family="Space Mono" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,400,400i,700,500,700i&display=swap" as="font" family="Space Mono" />
 
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/main.css" inline>
-
-  {{ css_above }}
-  {{ css_page }}
-
+  <link rel="stylesheet" type="text/css" href="/main.css" inline>
   <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 
-  {% comment %} 
-  - Url para adicionar no carinho 
-  {% endcomment %}
+  {{ content_for_head }}
+
   <script>
     var urlCart = "{{ cart_url }}";
     var urlCartAdd = "{{ cart_item_url }}";
@@ -110,34 +67,52 @@
 <body class="page-{{ template | replace: '/','-' | replace: '_','-' }} {{ extra_classes }} is-loading window-loading" data-page="{{ template }}">
   
   <div class="wrapper" id="wrapper">
-    {% include 'partials/common/icons' %}
-    {% include "partials/common/header" %}
-    {% include "partials/common/search_container" %}
+    {% render "partials/common/icons" %}
+    {% render "partials/common/header", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop, language: language %}
+    {% render "partials/common/search_container", language: language, search_url: search_url %}
 
     <main>
       {{ yield }}
     </main>
-    {% include "partials/common/footer" %}
+    {% render "partials/common/footer", current_shop: current_shop, language: language %}
   </div>
-
-  {% include "partials/common/newsletter"  %}
-
-  {{ html_end_body }}
-
   
   {% comment %} JS {% endcomment %}
-  <script src="{{ 'jquery-3.3.1.min.js' | javascript_path }}"></script>
+  <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
   <script src="{{ 'swiper.min.js' | javascript_path }}"></script>
-  
-  {{ assets_js }}
-
-  <script src="{{ 'jquery_menu_mobile.js' | javascript_path }}"></script>
-  
+  <script src="{{ 'jquery_menu_mobile.js' | javascript_path }}"></script>  
   <script src="{{ 'store.js' | javascript_path }}"></script>
   
-  {{ variants }}
-  {{ js_page }}
-  {{ javascripts }}
+  {{ content_for_body }}
+
+  <script>
+    $('body').removeClass('loading');
+
+    window.addEventListener('load', function () {
+      $('body').removeClass('window-loading');
+    });
+  </script>
+
+  {% comment %} <script>
+    window.lazyLoadOptions = {
+      elements_selector: ".lazy",
+      threshold: 600
+    };
+
+    window.addEventListener(
+      "LazyLoad::Initialized",
+      function (event) {
+        window.lazyLoadInstance = event.detail.instance;
+      },
+      false
+    );
+    window.addEventListener('load', function() {
+      document.getElementsByTagName('body')[0].classList.remove('-loading');
+    })
+  </script>
+  <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script> {% endcomment %}
+
+  {% render "partials/common/newsletter", language: language, current_shop: current_shop %}
 
 </body>
 </html>

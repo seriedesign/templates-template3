@@ -1,0 +1,3 @@
+[submodule "template3.wiki"]
+	path = template3.wiki
+	url = git@gitlab.com:vnda/setup/template3.wiki.git

@@ -9,6 +9,20 @@
         {% if tamanho.value != '' %}
           {% assign class_selected = '' %}
           {% assign attr_selected = '' %}
+
+          {% if tamanho.value contains "[idioma]" %}
+            {% assign i18n_variant_values = tamanho.value | split: "[idioma]" %}
+            
+            {% assign attribute_value = i18n_variant_values[0] %}
+            
+            {% if language == "en" %}
+              {% assign attribute_value = i18n_variant_values[1] %}
+            {% elsif language == "es" %}
+              {% assign attribute_value = i18n_variant_values[2] %}
+            {% endif %}
+          {% else %}
+            {% assign attribute_value = tamanho.value %}
+          {% endif %}
           
           {% if params.tamanho contains tamanho.value %}
             {% assign class_selected = 'selected' %}
@@ -22,14 +36,14 @@
             
             <input 
               type="checkbox" 
-              name="tamanho[]" 
+              name="property2_values[]" 
               value="{{ tamanho.value }}" 
               id="tamanho_{{ forloop.index0 }}" 
               onChange="this.form.submit()" 
               {{ attr_selected }}>
 
             <label for="tamanho_{{ forloop.index0 }}" ata-filter-tamanho="{{ tamanho.value }}" class="{{ class_selected }}">
-              {{ tamanho.value }}
+              {{ attribute_value }}
             </label>
           </li>
         {% endif %}

@@ -1,7 +1,6 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/atendimento.css" inline>
-{% endcapture %}
+{% body %}
+  <link rel="stylesheet" type="text/css" href="/pages/atendimento.css" inline>
+{% endbody %}
 
 {% comment %}
   Internacionalização
@@ -58,7 +57,8 @@
 
 <section class="page-banner-md">
   <div class="container">
-    {% banners tag: i18n_banner_atendimento %}
+    {% load_banners position: i18n_banner_atendimento %}
+    {% for banner in loaded_banners %}
       {% if banner.file_url and banner.file_url != '' %}
         <div class="image">
           <img src="{{ banner.file_url | resize:'100x' }}">
@@ -80,7 +80,7 @@
           {{banner.description}}
         </div>
       </div>
-    {% endbanners %}
+    {% endfor %}
   </div>
 </section>
 
@@ -93,7 +93,7 @@
     <div class="content">      
         <div class="box-contato">
             <form action="" method="POST" class="form" data-webform="contato">
-              <input type="hidden" name="key" value="{{ store.subdomain }}-contato">
+              <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
               <input type="text" name="vnda" value="" class="honeypot" style="display: none">
               <input type="hidden" name="reply_to" value="">
               <div class="msg-retorno" data-msg-retorno="">
@@ -132,7 +132,8 @@
 
     </div>
   </section>
-  {% banners tag: i18n_banner_atendimento_item %}
+  {% load_banners position: i18n_banner_atendimento_item %}
+  {% for banner in loaded_banners %}
     <section class="accordion">
       <input type="checkbox" name="collapse" id="handle{{forloop.index}}">
       <h2 class="handle">
@@ -142,5 +143,5 @@
         {{banner.description}}
       </div>
     </section>
-  {% endbanners %}
+  {% endfor %}
 </div>

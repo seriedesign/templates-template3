@@ -1,12 +1,13 @@
 var $window = $(window);
 var $body = $('body');
-var page = $body.data('page');
 var $header = $('#header');
 var $wrapper = $('#wrapper');
 var spaceToHeaderFixed;
 var language = $('html').attr('lang');
 var timeTransitionDefault = 350;
 var texts = [];
+
+window.page = $body.data('page');
 
 texts['pt-BR'] = {
   quantity: 'quantidade',
@@ -55,7 +56,7 @@ function getText (key, subKey) {
   }
 }
 
-var store = {
+window.store = {
   config: {
     // Seletor do botão de comprar
     selectorBtnBuy: '[data-action="add-cart"]',
@@ -584,7 +585,7 @@ var store = {
   },
 }
 
-var template_store = {
+window.template_store = {
   setMenuMobile: function () {
     $("#menu-mobile").mmenu(
     {
@@ -889,16 +890,16 @@ var template_store = {
 
       /* Masonry grid */
         
-      var $grid = $('.grid').masonry({
-        // options
-        itemSelector: '.grid-item',
-        //columnWidth: '.grid-item',
-        percentPosition: true
-      });
+      // var $grid = $('.grid').masonry({
+      //   // options
+      //   itemSelector: '.grid-item',
+      //   //columnWidth: '.grid-item',
+      //   percentPosition: true
+      // });
 
-      $grid.imagesLoaded().progress( function() {
-        $grid.masonry('layout');
-      });
+      // $grid.imagesLoaded().progress( function() {
+      //   $grid.masonry('layout');
+      // });
     }
   },
   product: {
@@ -1208,24 +1209,3 @@ $(function (){
 
 
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
-
-/* Lazy Load */
-
-window.lazyLoadOptions = {
-  elements_selector: '.lazy',
-  callback_load: function (el) {
-    $(el).removeClass('lazy--loading');
-    $(el).addClass('lazy--loaded');
-  }
-};
-
-window.addEventListener('LazyLoad::Initialized', function (e) {
-  lazyLoadInstance = e.detail.instance;
-}, false);
-
-var b = document.getElementsByTagName('body')[0];
-var s = document.createElement('script');
-var v = !('IntersectionObserver' in window) ? '8_17_0' : '10_19_0';
-s.async = true;
-s.src = '/javascripts/lazyload-' + v + '.min.js';
-b.appendChild(s);

@@ -1,25 +1,23 @@
 <header class="header" id="header">
-  <div class="middle container-fluid">
-    {% banners tag: "header_logo" %}
-      {% assign logo_url = banner.file_url %}
-      {% assign logo_color = banner.color %}
-    {% endbanners %}
-
+  <div class="middle container-fluid">  
     <div class="left">
       <div class="logo-box">
-        <a href="{{ home_url }}" aria-label="{{ store.name }}">
-          <img src="{{ logo_url }}" alt="{{ store.name }}">
+        <a href="{{ home_url }}" aria-label="{{ current_shop.name }}">
+          {% load_banners position: 'header_logo' %}  
+          {% for banner in loaded_banners limit: 1 %}
+            <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+          {% endfor %}
         </a>
       </div>
     </div>
 
     <div class="center">
-      {% include 'partials/common/header/menu_desktop' %}
-      {% include 'partials/common/header/menu_mobile' %}
+      {% render 'partials/common/header/menu_desktop', language: language %}
+      {% render 'partials/common/header/menu_mobile', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, language: language %}
     </div>
 
     <div class="right">
-      {% include 'partials/common/header/shortcuts' %}
+      {% render 'partials/common/header/shortcuts', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, language: language %}
     </div>
   </div>
 </header>
