@@ -35,7 +35,7 @@
       </div>
       <div class="img-wrapper">
         <a href="{{banner.url}}" aria-label="{{banner.title}}">
-          <img src="{{banner.file_url | resize:'2000x' }}" alt="{{banner.title}}">
+          <img class="lazy" data-src="{{banner.file_url | resize:'2000x' }}" alt="{{banner.title}}">
         </a>
       </div>
     </div>

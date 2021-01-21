@@ -23,7 +23,7 @@
       {% for banner in loaded_banners limit: 1 %}
         <div class="logo">
           <a href="{{ home_url }}">
-            <img src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+            <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
           </a>
         </div>      
       {% endfor %}

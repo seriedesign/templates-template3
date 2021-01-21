@@ -52,7 +52,7 @@
         {{ banner.description }}
       </div>
       <div class="right">
-        <img src="{{ banner.file_url | resize:'1000x' }}" alt="{{ page.title }}">
+        <img class="lazy" data-src="{{ banner.file_url | resize:'1000x' }}" alt="{{ page.title }}">
       </div>
     </div>
   {% endfor %}
@@ -60,7 +60,7 @@
   {% load_banners position: i18n_banner_sobre2 %}
   {% for banner in loaded_banners %}
     <div class="sobre-2">
-      <img src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
+      <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
     </div>
   {% endfor %}
 </div>

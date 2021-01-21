@@ -421,6 +421,43 @@ window.store = {
     }
 
   },
+  getCartCount: function () {
+    async function getCartItens () {
+      let itens;
+
+      try {
+        itens = await $.ajax({
+          url: '/carrinho/itens', 
+          type: 'GET', 
+          dataType: 'text'
+        });
+
+        return itens;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    if ($(store.config.cartCount.selector).length > 0) {
+      getCartItens().then((total) => {
+        var itens = Number.isInteger(parseInt(total));
+        if (itens) {
+          $(store.config.cartCount.attr).attr('data-cart-count-attr', total);
+          $(store.config.cartCount.selector).html(total);
+  
+          var $boxCart = $('[data-cart-body]');
+  
+          if ($boxCart.length > 0) {
+            if (total > 0) {
+              template_store.headerCart.loadCart();
+            } else {
+              $boxCart.html('<div class="empty"><p>Seu carrinho está vazio...</p></div>');
+            }
+          }
+        }
+      });
+    };
+  },
   submitForm: function (_$form) {
 
     _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
@@ -651,21 +688,21 @@ window.template_store = {
               sku: _$form.find('[name="sku"]').val(),
             },
           })
-            .done(function (resp) {
-              _$form.find("button[type=submit]").text("Enviado");
-              setTimeout(function () {
-                _$form.find("button[type=submit]").text("Enviar");
-              }, 3500);
-              _$form[0].reset();
-            })
-            .fail(function (error) {
-              _$form.find("button[type=submit]").text("Falha ao enviar");
-              setTimeout(function () {
-                _$form.find("button[type=submit]").text("Enviar");
-              }, 3500);
-            })
-            .always(function () {
-            })
+          .done(function (resp) {
+            _$form.find("button[type=submit]").text("Enviado");
+            setTimeout(function () {
+              _$form.find("button[type=submit]").text("Enviar");
+            }, 3500);
+            _$form[0].reset();
+          })
+          .fail(function (error) {
+            _$form.find("button[type=submit]").text("Falha ao enviar");
+            setTimeout(function () {
+              _$form.find("button[type=submit]").text("Enviar");
+            }, 3500);
+          })
+          .always(function () {
+          })
 
           if (resp.error) {
             _$form.find('.msg-response').removeClass('happy').addClass('error');
@@ -689,7 +726,7 @@ window.template_store = {
           }
         })
         .fail(function (resp) {
-         //console.log("error");
+          //console.log("error");
           //console.error(resp);
           //console.error(resp.responseText);
           //console.error(resp.responseText.error);
@@ -697,13 +734,12 @@ window.template_store = {
           var errorText = JSON.parse(resp.responseText);
           //console.info(errorText);
 
-
           _$form.find('.msg-response').removeClass('happy');
           _$form.find('.msg-response span').html(errorText.error);
           _$form.find('.msg-response').slideDown(350);
 
           setTimeout(function () {
-            $_$form.find('.msg-response').slideUp(350);
+            _$form.find('.msg-response').slideUp(350);
           }, 3500);
         })
         .always(function () {
@@ -850,6 +886,7 @@ window.template_store = {
         followFinger: false,
         allowTouchMove: false,
         autoHeight: true,
+        watchOverflow: true,
         pagination: {
           el: '.swiper-pagination',
           type: 'bullets',
@@ -864,6 +901,7 @@ window.template_store = {
         slidesPerView: 2.7,
         loop: false,
         spaceBetween: 60,
+        watchOverflow: true,
         pagination: {
           el: '.swiper-pagination-section',
           type: 'bullets',
@@ -953,42 +991,54 @@ window.template_store = {
     },
     setGallery: function () {
       var _this = this;
+
       var gallery = new Swiper(_this.$sliderProduct, {
         slidesPerView: 1,
-        spaceBetween: 30,
+        spaceBetween: 0,
         watchOverflow: true,
+        simulateTouch: false,
         navigation: {
-          nextEl: $('.wrapper-slider').find('.button-next'),
-          prevEl: $('.wrapper-slider').find('.button-prev'),
+          nextEl: _this.$sliderProduct.parent().find('.button-next'),
+          prevEl: _this.$sliderProduct.parent().find('.button-prev'),
         },
-      })
+      });
 
       var galleryThumbs = new Swiper(_this.$thumbsProduct, {
-        slidesPerView: 4,
         spaceBetween: 10,
+        slidesPerView: 5,
+        freeMode: true,
+        watchSlidesVisibility: true,
+        watchSlidesProgress: true,
+        simulateTouch: true,
         watchOverflow: true,
         direction: 'vertical',
         navigation: {
-          nextEl: _this.$thumbsProduct.find('.swiper-button-next'),
-          prevEl: _this.$thumbsProduct.find('.swiper-button-prev'),
+          nextEl: _this.$thumbsProduct.parent().find('.button-next'),
+          prevEl: _this.$thumbsProduct.parent().find('.button-prev'),
         },
       })
 
       this.sliderProduct.push(gallery);
       this.sliderProduct.push(galleryThumbs);
 
-      $('[data-slide-index]').on('click', function () {
+      $('[data-image-thumb]').on('click', function () {
         //console.log('oie');
         //console.log($(this).data('index'));
-        gallery.slideTo($(this).data('slide-index') - 1);
+        gallery.slideTo($(this).data('index'));
       });
     },
-
+    submitNotify: function () {
+      $(document).on('submit', '[data-form-notify]', function (event) {
+        event.preventDefault();
+        template_store.submitFormNotify($(this));
+      });
+    },
     init: function () {
       var _this = this;
 
       _this.showFirstImages();
       _this.setGallery();
+      _this.submitNotify();
 
       var galleryRelated = new Swiper('.produtos-relacionados .swiper-container', {
         slidesPerView: 4,
@@ -1147,7 +1197,7 @@ window.template_store = {
       var _this = this;
       $(document).on('click', '[data-action="open-popup"]', function (event) {
         event.preventDefault();
-        console.info('event open-opopup');
+        //console.info('event open-opopup');
         var popup = $(this).data('popup');
         _this.togglePopup(popup);
       });
@@ -1155,7 +1205,7 @@ window.template_store = {
 
       $(document).on('click', '[data-action="close-popup"]', function (event) {
         event.preventDefault();
-        console.info('event close-opopup');
+        //console.info('event close-opopup');
         var popup = $(this).data('popup');
         _this.closePopup(popup);
       });
@@ -1165,6 +1215,7 @@ window.template_store = {
     var _this = this;
     
     _this.setMenuMobile();
+    store.getCartCount();
     _this.popup.init();
 
     // ENVIO DE FORMULÁRIOS

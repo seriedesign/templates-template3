@@ -93,7 +93,7 @@
     });
   </script>
 
-  {% comment %} <script>
+  <script>
     window.lazyLoadOptions = {
       elements_selector: ".lazy",
       threshold: 600
@@ -110,7 +110,7 @@
       document.getElementsByTagName('body')[0].classList.remove('-loading');
     })
   </script>
-  <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script> {% endcomment %}
+  <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
 
   {% render "partials/common/newsletter", language: language, current_shop: current_shop %}
 

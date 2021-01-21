@@ -28,11 +28,11 @@
     <div class="grid">
       {% load_banners position: banner_apoio %}        
       {% for banner in loaded_banners %}
-        <div class="grid-item">
+        <div class="grid-item item-{{ forloop.index }}">
           <a href="{{banner.url}}" aria-label="{{ banner.title }}">
             <div class="wrapper">
               
-              <img src="{{ banner.file_url | resize: '600x' }}" alt="{{banner.title}}">
+              <img class="lazy" data-src="{{ banner.file_url | resize: '600x' }}" alt="{{banner.title}}">
 
               <div class="overlay">
                 <h4>{{ banner.subtitle }}</h4>

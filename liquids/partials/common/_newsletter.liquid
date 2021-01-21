@@ -27,7 +27,7 @@
   {% comment %} Monta HTML interno do popup {% endcomment %}
   {% capture html_image %}
     {% if banner.file_url %}
-      <img class="image" src="{{ banner.file_url }}">
+      <img class="image lazy" data-src="{{ banner.file_url }}">
     {% endif %}
   {% endcapture %}
 
@@ -110,7 +110,7 @@
       $boxPopupStore.addClass('hide');
     }
 
-    console.info(localStorage.getItem('showPopupNewsletter'));
+    //console.info(localStorage.getItem('showPopupNewsletter'));
     
     if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
       setTimeout(function () {

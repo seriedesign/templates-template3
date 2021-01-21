@@ -21,7 +21,7 @@
   {% for banner in loaded_banners limit: 3 %}
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
-        <img src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
+        <img class="lazy" data-src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
         <h3 class="title">{{ banner.title }}</h3>
         <h6 class="subtitle">{{ banner.subtitle }}</h6>
         {{ banner.description }}

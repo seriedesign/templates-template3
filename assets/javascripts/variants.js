@@ -92,7 +92,7 @@ var variants = {
   },
   setDisponibility: function () {
     var _this = this;
-    console.info('setDisponibility');
+    //console.info('setDisponibility');
     // console.info(_this.config);
 
     if (_this.config.qtdAttributes > 1) {
@@ -205,9 +205,9 @@ var variants = {
     var $attr2 = this.config.$attr2;
     var $attr3 = this.config.$attr3;
 
-    console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-    console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-    console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+    //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
     // atributo com dropdown
     if ($attr1.find('[data-attribute-value][data-available=true]').first().length > 0) {
@@ -238,10 +238,12 @@ var variants = {
 
       obj[variants.config.attr1Name] = String(attribute);
       var results = vnda.variants.find(obj);
+      var available = results.filter(el => el.available);
 
-      var variantResult = results[0];
+      //console.log('resultssssss', results)
+      //console.log('availableeee', available)
 
-      if (variantResult.available) {
+      if (available) {
         attrSize.data('available', true);
         attrSize.attr('data-available', true);
 
@@ -281,8 +283,8 @@ var variants = {
 
     objVariant = vnda.variants.find(objFindVariant);
 
-    console.info('objFindVariant', objFindVariant);
-    console.info('objVariant', objVariant);
+    //console.info('objFindVariant', objFindVariant);
+    //console.info('objVariant', objVariant);
 
     return objVariant;
 
@@ -346,7 +348,9 @@ var variants = {
 
 
     // AVISE-ME QUANDO CHEGAR AQUI
-    _this.setFormNotify(_variant);
+    if (_variant) {
+      _this.setFormNotify(_variant);
+    }
   },
   setFormNotify: function (_variant) {
     var height = $("[data-form-notify]").find('.form-wrapper').outerHeight(true);
@@ -369,8 +373,8 @@ var variants = {
     obj[_attributeName] = String(_value);
     var results = vnda.variants.find(obj);
 
-    console.info('checkCombinations', _attributeName, _value);
-    console.info('results combinations', results);
+    //console.info('checkCombinations', _attributeName, _value);
+    //console.info('results combinations', results);
 
     // Verifica a disponibilidade dos tamanhos quando uma cor é selecionada
     if (_this.config.attr1Name == _attributeName) {
@@ -386,19 +390,14 @@ var variants = {
         var tamanho = tamanhos[i];
         var $tamanho = $('[data-attribute-value="' + tamanho + '"]');
 
-        console.info('corTamanhoResults', corTamanhoResults);
+        //console.info('corTamanhoResults', corTamanhoResults);
 
         if (corTamanhoResults.length > 0) {
-          var variantResult = corTamanhoResults[0];
-          var stock = variantResult.available_quantity;
+          var available = corTamanhoResults.filter(el => el.available);
 
           $tamanho.removeClass('disable');
 
-          $tamanho.data('stock', stock);
-          $tamanho.attr('data-stock', stock);
-
-
-          if (variantResult.available) {
+          if (available) {
             $tamanho.data('available', true);
             $tamanho.attr('data-available', true);
 
@@ -413,6 +412,49 @@ var variants = {
           }
         } else {
           $tamanho.addClass('disable');
+        }
+      }
+    }
+
+    // verifica a disponibilidade do terceiro atributo quando o segundo é selecionado
+    else if (_this.config.attr2Name == _attributeName) {
+      var itemsAttr3 = _this.config.itemsAttr3;
+      var objFind = {};
+      objFind[_this.config.attr1Name] = String($(`[name="attribute-${ _this.config.attr1Name }"]:checked`).val());
+      objFind[_this.config.attr2Name] = String(_value);
+
+      // console.log('objFind', objFind)
+
+      for (var i = 0; i < itemsAttr3.length; i++) {
+
+        objFind[_this.config.attr3Name] = String(itemsAttr3[i]);
+        var AllAttrResults = vnda.variants.find(objFind);
+
+        var selected = itemsAttr3[i];
+        var $attr3El = $('[data-attribute-value="' + selected + '"]');
+
+        // console.info('AllAttrResults', AllAttrResults);
+
+        if (AllAttrResults.length > 0) {
+          var variantResult = AllAttrResults[0];
+
+          $attr3El.removeClass('disable');
+
+          if (variantResult.available) {
+            $attr3El.data('available', true);
+            $attr3El.attr('data-available', true);
+
+            $attr3El.removeClass('unavailable');
+            $attr3El.addClass('available')
+          } else {
+            $attr3El.data('available', false);
+            $attr3El.attr('data-available', false);
+
+            $attr3El.removeClass('available')
+            $attr3El.addClass('unavailable');
+          }
+        } else {
+          $attr3El.addClass('disable');
         }
       }
     }
@@ -439,12 +481,13 @@ var variants = {
     var $mainImages = template_store.product.$sliderProduct;
     var $thumbsImages = template_store.product.$thumbsProduct;
     var slideProduct = template_store.product.sliderProduct[0];
+    var slideProductThumb = template_store.product.sliderProduct[1];
     var qtdImagesSku = $mainImages.find('[data-skus-image*="' + _sku + ',"]').length;
     var $imagesWithoutSkus = $mainImages.find('.image-without-sku');
     var $thumbsWithoutSkus = $thumbsImages.find('.image-without-sku');
 
-    console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
-    console.info('[data-skus-image*="' + _sku + '"]');
+    //console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
+    //console.info('[data-skus-image*="' + _sku + '"]');
 
     if (qtdImagesSku > 0) {
       // Esconde as imagens que não contém o sku
@@ -475,9 +518,10 @@ var variants = {
         .addClass('active');
 
       // $(document.body).trigger("sticky_kit:recalc");
-      console.log(slideProduct)
-      slideProduct.update();
-      slideProduct.slideTo(0);
+      //console.log(slideProduct)
+      slideProductThumb.update();
+      $('.image-thumb.active').first().trigger('click')
+
     } else {
 
       $mainImages.find('[data-image][data-skus-image]')
@@ -569,9 +613,9 @@ function attr1Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
   if ($attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first().length > 0) {
     //console.log('THIS', $attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first())
@@ -588,9 +632,9 @@ function attr2Action(_valueSelected) {
   var $attr2 = variants.config.$attr2;
   var $attr3 = variants.config.$attr3;
 
-  console.log($attr1.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr2.find('[data-attribute-value][data-available=true]').first());
-  console.log($attr3.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
+  //console.log($attr3.find('[data-attribute-value][data-available=true]').first());
 
   if ($attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first().length > 0) {
     //console.log('THIS', $attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first())

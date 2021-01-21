@@ -11,11 +11,6 @@
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
-{% body %}
-  <script src="{{ 'masonry.pkgd.min.js' | javascript_path }}"></script>
-  <script src="{{ 'imagesloaded.pkgd.min.js' | javascript_path }}"></script>
-{% endbody %}
-
 {% render 'partials/pages/home/fullbanner', language: language %}
 {% render 'partials/pages/home/product_grid', language: language %}
 {% render 'partials/pages/home/product_slider', language: language %}

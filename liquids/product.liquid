@@ -8,6 +8,25 @@
 
 {% body %}
   <script defer src="{{ 'variants.js' | javascript_path }}"></script>
+  <script>
+    var mzOptions = { 
+      expand: "off", 
+      zoomOn: "click",
+      zoomPosition: "inner", 
+      expandZoomMode: "off",
+      textHoverZoomHint: "",
+      textClickZoomHint: "Clique para dar zoom"
+    };
+    var mzMobileOptions = {
+      zoomWidth: 30, 
+      zoomOn: "click", 
+      zoomPosition: "inner", 
+      expand: "off", 
+      expandZoomMode: "off",
+      textClickZoomHint: 'Dois toques para o zoom'
+    };
+  </script>
+  <script src="{{ 'zoom.js' | javascript_path }}"></script>
 {% endbody %}
 
 {% assign current_product = product %}
@@ -82,7 +101,7 @@
     </div>
 
     <div class="product-infos">
-      {% render 'partials/product/infos/infos', product: product, descricao: descricao, language: language %}
+      {% render 'partials/product/infos/infos', product: product, descricao: descricao, language: language, tag_medidas: tag_medidas %}
     </div>
 
   </div>

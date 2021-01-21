@@ -100,6 +100,7 @@ section.product-slider {
           opacity: 1;
           transition: opacity 250ms ease-out;
           cursor: pointer;
+          border-radius: 0;
           @include media('xs'){
             width: 30px;
             height: 3px;

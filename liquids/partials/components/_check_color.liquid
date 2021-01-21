@@ -1,11 +1,7 @@
 
-{% if color contains '|' %}
-  {% assign color_name = color | split: '|' | first %}
-  {% assign color_hexa = color | split: '|' | last | downcase %}
-{% else %}
-  {% assign color_name = false %}
-  {% assign color_hexa = color | downcase %}
-{% endif %}
+{% assign color_name = color | split: '|' | first %}
+{% assign color_hexa = color | split: '|' | last | downcase %}
+
 
 {% comment %} 
 
@@ -17,26 +13,6 @@
   {% assign color_white = 'is-white' %}
 {% endif %}
 
-{% comment %} verifica se há mais de uma cor {% endcomment %}
-{% capture html_color %}
-  {% if color_hexa contains ',' %}
-    {% assign color_splited = color_hexa | split: ',' %}
-    {% assign quantity_colors = color_splited.size %}
-
-    <span class="many-colors w-{{ quantity_colors }}-colors">
-      {% for color in color_splited %}
-        <span class="part-color" style="background-color: {{ color }}"></span>
-      {% endfor %}
-    </span>
-  {% else %}
-    <span style="background: {{ color_hexa }};"></span>
-  {% endif %}
-{% endcapture %}
-
-<span class="color {{ color_white }}">
-  {% if color_name != blank %}
-    <span class="tooltip">{{ color_name }}</span>
-  {% endif %}
-
-  {{ html_color | strip }}
+<span class="color {{ color_white }}" style="background: {{ color_hexa }};">
+  {% comment %} <span class="tooltip">{{ color_name }}</span> {% endcomment %}
 </span>
