@@ -1,60 +1,85 @@
 .posts{
-  padding: 50px 0;
+  padding: 45px 0;
   .section-heading {
     text-align: center;
+    padding: 0 0 37px 0;
+    
     h2 {
       display: inline-block;
       position: relative;
-      margin-bottom: 50px;
-      &:after {
-        content: "";
-        display: inline-block;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        transform: scaleX(0.3) translateY(25px);
-        height: 2px;
-        background: $accent-color;
-      }
+      text-transform: uppercase;
+      font-size: 34px;
+      line-height: 45px;
+      font-weight: bold;
     }
   }
   .content{
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    margin: -15px;
+    margin: -12.5px;
     @include media('xs'){
       flex-direction: column;
       margin: 0;
     }
     .post{
       width: 33.33%;
-      padding: 15px;
-      text-align: center;
+      margin: 12.5px;
+      text-align: left;
+      position: relative;
       @include media('xs'){
         width: 100%;
-        padding: 15px 0;
+      }
+      &:hover{
+        .text{
+          opacity: 1;
+        }
       }
       img{
         max-width: 100%;
       }
+      .text{
+        padding: 48px 30px;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        opacity: 0;
+        transition: .3s;
+      }
       h3{
-        font-weight: 300;
-        margin-bottom: 10px;
-        font-size: 1rem;
-        margin-top: 20px;
+        font-weight: bold;
+        margin-bottom: 4px;
+        font-size: 18px;
+        line-height: 24px;
+        text-transform: uppercase;
       }
       h6{
-        font-weight: 300;
-        margin-bottom: 20px;
-        font-size: 0.8rem;
-        color: $accent-color;
+        font-weight: normal;
+        margin-bottom: 16px;
+        font-size: 14px;
+        line-height: 19px;
+        text-transform: uppercase;
       }
       p{
-        font-size: 0.8rem;
+        font-size: 14px;
         font-weight: normal;
-        line-height: 1.5rem;
+        line-height: 20px;
+        margin-bottom: 16px;
+      }
+      .cta{
+        font-size: 14px;
+        line-height: 19px;
+        position: relative;
+        &:after{
+          content: '';
+          left: 0;
+          top: calc(100% + 7.5px);
+          height: 1px;
+          width: 50%;
+          position: absolute;
+          background-color: $black;
+        }
       }
     }
   }

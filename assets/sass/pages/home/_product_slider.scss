@@ -1,13 +1,14 @@
 section.product-slider {
   display: flex;
   flex-wrap: nowrap;
+  padding-top: 21px;
   
   @include media('xs'){
     flex-direction: column;
   }
 
   .img-wrapper {
-    width: 40%;
+    width: 30%;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -24,61 +25,29 @@ section.product-slider {
 
   .slider-wrapper {
     overflow: hidden;
-    width: 60%;
-    padding-top: 25px;
-    padding-bottom: 25px;
+    width: 70%;
+    padding: 50px 0 50px 50px;
     @include media('xs'){
       width: 100%;
       padding-left: 30px;
       padding-right: 30px;
     }
 
-    .swiper-slide {
-      //width: 40%;
-      opacity: 1;
-      transition: opacity 250ms ease-out;
-
-      &:not(.swiper-slide-active):not(.swiper-slide-next) {
-        opacity: 0.5;
-        transition: opacity 250ms ease-out;
-      }
-    }
-
 
     .inner {
-
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
 
-      @include media('sm-md') {
-        margin-left: 80px;
-      }
-      
-      @include media('md') {
-        margin-left: 60px;
-      }
-      
-      @include media('xlg') {
-        margin-left: 80px;
-      }
-
       .heading {
-        padding-top: 40px;
-        padding-bottom: 60px;
+        padding-bottom: 35px;
 
         h2 {
-          color: $white;
-        }
-      }
-
-      .product-block{
-        .product-bottom{
-          padding-bottom: 20px;
-          .name, .price{
-            color: $white;
-          }
+          color: $black;
+          font-size: 34px;
+          line-height: 45px;
+          font-weight: bold;
         }
       }
 
@@ -88,26 +57,21 @@ section.product-slider {
       }
 
       .swiper-pagination-section {
-        padding-top: 25px;
-        padding-bottom: 25px;
+        padding-top: 58px;
 
         span {
           display: inline-block;
-          height: 10px;
-          width: 100px;
-          margin-right: 15px;
-          background: $white;
+          height: 3px;
+          width: 30px;
+          margin-right: 20px;
+          background: $black;
           opacity: 1;
           transition: opacity 250ms ease-out;
           cursor: pointer;
           border-radius: 0;
-          @include media('xs'){
-            width: 30px;
-            height: 3px;
-          }
 
           &:not(.swiper-pagination-bullet-active) {
-            opacity: 0.5;
+            opacity: 0.2;
             transition: opacity 250ms ease-out;
           }
         }

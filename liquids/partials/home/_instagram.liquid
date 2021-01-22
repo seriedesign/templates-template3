@@ -1,0 +1,84 @@
+{% load_posts from: 'instagram' %}
+
+<script>console.log({{ loaded_posts | json }})</script>
+
+{% capture html_instagram_posts %}
+  {% assign count_posts = 0 %}
+  {% for post in loaded_posts %}    
+    {% if count_posts < 6 %}
+      {% unless post.image contains '.mp4' %}
+        {% unless post.permalink == null %}
+          <div class="image">
+            <a href="{{ post.permalink }}" rel="external" target="_blank">
+              <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}">
+            </a>
+          </div>
+          {% assign count_posts = count_posts | plus: 1 %}
+        {% endunless %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% if html_instagram_posts != blank %}
+  {% capture html_section_header %}
+    {% load_banners position: 'instagram-titulo' %}
+    {% for banner in loaded_banners %}   
+      <div class="instagram-title">
+        {% if banner.subtitle != '' %}
+          <h3 class="title">{{ banner.subtitle }}</h3>
+          <p class="subtitle">{{ banner.description | strip_html }}</p>
+        {% endif %} 
+      </div>
+    {% endfor %}
+  {% endcapture %}
+{% endif %}
+
+{% comment %} ========== {% endcomment %}
+{% if html_instagram_posts != blank %}
+  <div class="instagram">
+    {{ html_section_header }}
+    <div class="content">
+      {{ html_instagram_posts }}
+    </div>
+  </div>
+{% else %}
+    <div class="instagram">
+    <div class="instagram-title">
+      <h3 class="title">Instagram</h3>
+      <p class="subtitle">@seuinstagram</p>
+    </div>
+    <div class="content">
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+      <div class="image">
+        <a href="" rel="external" target="_blank">
+          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+{% endif %}

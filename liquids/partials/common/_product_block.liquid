@@ -121,8 +121,8 @@
   </div>
 
   <div class="product-bottom">
-    <a href="{{product.url}}"><h4 class="name">{{ product_name }}</h4></a>
-    <p class="price">
+    <a href="{{product.url}}"><h1 class="name">{{ product_name }}</h1></a>
+    <h2 class="price">
       {% if language == "pt-BR" %}
         {% if product.on_sale %}
           <del>{{ product.price | money_format }}</del>
@@ -133,6 +133,17 @@
       {% else %}
         {{ product_price | money_format }}
       {% endif %}
-    </p>
+    </h2>
+    {% if product.installments.size > 1 %}
+      <p class="installments">
+        {% if product.on_sale %}
+          <span>ou em {{ product.installments.size }}x de</span>
+          <span>{{ product | apply_discount | installments | money_format }}</span>
+        {% else %}
+          <span>ou em {{ product.installments.size }}x de</span>
+          <span>{{ product.price | installments | money_format }}</span>
+        {% endif %}
+      </p>
+    {% endif %}
   </div>
 </article>

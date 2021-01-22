@@ -22,9 +22,16 @@
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
         <img class="lazy" data-src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
-        <h3 class="title">{{ banner.title }}</h3>
-        <h6 class="subtitle">{{ banner.subtitle }}</h6>
-        {{ banner.description }}
+          {% assign desc = '' %}
+        {% if banner.subtitle contains '|' %}
+          {% assign desc = banner.subtitle | split: '|' %}
+        {% endif %}
+        <div class="text">
+          <h3 class="title">{{ desc[0] }}</h3>
+          <h6 class="subtitle">{{ desc[1] }}</h6>
+          {{ banner.description }}
+          <span class="cta">{{ desc[2] }}</span>
+        </div>
       </a>
     </div>
   {% endfor %}

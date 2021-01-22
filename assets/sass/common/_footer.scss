@@ -3,17 +3,28 @@
   color: $white;
   padding: 50px 0;
 
-  p, a{
-    font-size: .8rem;
+  a{
+    font-size: 13px;
     display: block;
-    margin-bottom: 20px;
-    font-weight: 400;
+    line-height: 23px;
+    font-weight: normal;
+    &:hover{
+      color: $accent-color;
+    }
+  }
+  p{
+    line-height: 17px;
+    font-size: 12px;
+    font-weight: normal;
+    display: block;
   }
 
   h4{
     text-transform: uppercase;
-    font-weight: normal;
-    font-size: 1rem;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 19px;
+    margin-bottom: 17px;
   }
   .container-fluid {
     display: flex;
@@ -34,7 +45,7 @@
   }
 
   .logo{
-    margin-bottom: 30px;
+    margin-bottom: 35px;
   }
 
   .instagram{
@@ -78,23 +89,18 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    margin-top: 10px;
+    margin-top: 38px;
 
     a{
-      padding: 10px;
-      border: 1px solid $white;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-right: 10px;
-      border-radius: 50%;
+      margin-right: 30px;
       transition: .3s;
 
       &:hover{
-        background: $white;
-
         .icon{
-          color: $black;
+          color: $accent-color;
         }
       }
     }
@@ -102,8 +108,8 @@
 
   .icon{
     color: $white;
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
     transition: .3s;
   }
 }

@@ -60,7 +60,7 @@
 
     input {
       background: transparent;
-      text-align: center;
+      text-align: left;
       box-shadow: none;
       border: none;
       padding: 10px;
@@ -82,8 +82,8 @@
         }
       }
       svg {
-        width: 2rem;
-        height: 2rem;
+        width: 20px;
+        height: 20px;
         transition: color 250ms ease-in;
       }
     }

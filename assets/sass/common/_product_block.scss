@@ -8,7 +8,7 @@
       filter: brightness(.9);
 
       .buy{
-        bottom: 0;
+        bottom: 30px;
       }
 
       .img-container{
@@ -28,18 +28,20 @@
 
     .buy{
       position: absolute;
-      bottom: -58px;
+      bottom: -60px;
       text-align: center;
-      width: 100%;
-      padding: 20px;
+      width: max-content;
+      padding: 13px 23px;
       background: $black;
       color: $white;
       text-transform: uppercase;
       font-weight: 300;
-      font-size: 1rem;
+      font-size: 14px;
       transition: .3s;
-      opacity: 0.7;
       z-index: 2;
+      line-height: 19px;
+      left: 50%;
+      transform: translateX(-50%);
     }
     
 
@@ -47,7 +49,6 @@
       position: relative;
       overflow: hidden;
       padding-bottom: 125%;
-      border: 1px solid $mediumgray;
 
       figure {
         background: #fff;
@@ -79,18 +80,25 @@
   }
 
   .product-bottom {
-    padding-top: 20px;
-
+    padding-top: 10px;
     .name {
-      font-weight: 300;
-      margin-bottom: 10px;
-      font-size: 1rem;
+      font-weight: medium;
+      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 21px;
     }
     
     .price {
-      font-weight: 500;
-      font-size: 1.5rem;
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 19px;
       color: $black;
+    }
+    .installments{
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: normal;
+      opacity: .5;
     }
   }
 }

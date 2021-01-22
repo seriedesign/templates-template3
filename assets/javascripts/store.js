@@ -885,7 +885,6 @@ window.template_store = {
         speed: 0,
         followFinger: false,
         allowTouchMove: false,
-        autoHeight: true,
         watchOverflow: true,
         pagination: {
           el: '.swiper-pagination',
@@ -898,9 +897,9 @@ window.template_store = {
       })
 
       var sliderSectionHome = new Swiper('#swiper-section', {
-        slidesPerView: 2.7,
+        slidesPerView: 3.3,
         loop: false,
-        spaceBetween: 60,
+        spaceBetween: 40,
         watchOverflow: true,
         pagination: {
           el: '.swiper-pagination-section',
@@ -920,8 +919,8 @@ window.template_store = {
             spaceBetween: 30,
           },
           1024: {
-            slidesPerView: 2.7,
-            spaceBetween: 60,
+            slidesPerView: 3.3,
+            spaceBetween: 40,
           },
         }
       })

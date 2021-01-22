@@ -9,7 +9,7 @@
 @import './base/mixins';
 @import './base/variables';
 // @import './components/buttons';
-@import "https://fonts.googleapis.com/css?family=Roboto+Condensed:400,400i,700,700i&display=swap";
+@import "https://fonts.googleapis.com/css?family=Roboto:400,400i,700,700i&display=swap";
 
 $background-color-content: $white;
 $background-color: $white;
@@ -29,8 +29,8 @@ $color-success-dark: #387b39;
 $color-error: #ff7370;
 $color-error-dark: #a7403e;
 
-$primary-font-family: 'Roboto Condensed', sans-serif;
-$secondary-font-family: 'Roboto Condensed', sans-serif;
+$primary-font-family: 'Roboto', sans-serif;
+$secondary-font-family: 'Roboto', sans-serif;
 $third-font-family: $primary-font-family;
 
 #checkout {
