@@ -6,27 +6,33 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 50px;
+    margin-bottom: 60px;
     @include media('xs'){
       flex-direction: column;
     }
     > div{
       width: 100%;
+      &.left{
+        @include media('xs'){
+          margin-bottom: 30px;
+        }
+      }
       img{
         width: 100%;
       }
       h1{
         width: 80%;
-        font-size: 40px;
+        font-size: 34px;
+        line-height: 45px;
+        margin-bottom: 25px;
         @include media('xs'){
           width: 100%;
         }
       }
       p{
         width: 80%;
-        margin-bottom: 20px;
-        font-size: 16px;
-        line-height: 34px;
+        font-size: 14px;
+        line-height: 20px;
         @include media('xs'){
           width: 100%;
         }
@@ -34,6 +40,6 @@
     }
   }
   .sobre-2{
-    margin-bottom: 50px;
+    margin-bottom: 75px;
   }
 }

@@ -25,6 +25,10 @@ section.product-grid {
       "one two four"
       "one three four";
 
+      @include media('xs'){
+        gap: 5px 5px;
+      }
+
     .item-1 { grid-area: one; }
     .item-2 { grid-area: two; }
     .item-3 { grid-area: three; }

@@ -897,9 +897,9 @@ window.template_store = {
       })
 
       var sliderSectionHome = new Swiper('#swiper-section', {
-        slidesPerView: 3.3,
         loop: false,
-        spaceBetween: 40,
+        slidesPerView: 1.7,
+        spaceBetween: 15,
         watchOverflow: true,
         pagination: {
           el: '.swiper-pagination-section',
@@ -912,7 +912,7 @@ window.template_store = {
         breakpoints: {
           640: {
             slidesPerView: 1.7,
-            spaceBetween: 30,
+            spaceBetween: 15,
           },
           768: {
             slidesPerView: 1.7,
@@ -1003,7 +1003,7 @@ window.template_store = {
       });
 
       var galleryThumbs = new Swiper(_this.$thumbsProduct, {
-        spaceBetween: 10,
+        spaceBetween: 11,
         slidesPerView: 5,
         freeMode: true,
         watchSlidesVisibility: true,
@@ -1040,7 +1040,7 @@ window.template_store = {
       _this.submitNotify();
 
       var galleryRelated = new Swiper('.produtos-relacionados .swiper-container', {
-        slidesPerView: 4,
+        slidesPerView: 2,
         spaceBetween: 20,
         watchOverflow: true,
         navigation: {
@@ -1049,7 +1049,7 @@ window.template_store = {
         },
         breakpoints: {
           400: {
-            slidesPerView: 1
+            slidesPerView: 2
           },
           640: {
             slidesPerView: 2
@@ -1058,7 +1058,7 @@ window.template_store = {
             slidesPerView: 3
           },
           1024: {
-            slidesPerView: 5
+            slidesPerView: 3
           },
         }
       })

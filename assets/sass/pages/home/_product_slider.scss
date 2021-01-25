@@ -5,6 +5,7 @@ section.product-slider {
   
   @include media('xs'){
     flex-direction: column;
+    padding-top: 0px;
   }
 
   .img-wrapper {
@@ -29,8 +30,7 @@ section.product-slider {
     padding: 50px 0 50px 50px;
     @include media('xs'){
       width: 100%;
-      padding-left: 30px;
-      padding-right: 30px;
+      padding: 30px;
     }
 
 
@@ -58,6 +58,9 @@ section.product-slider {
 
       .swiper-pagination-section {
         padding-top: 58px;
+        @include media('xs'){
+          margin-top: 0;
+        }
 
         span {
           display: inline-block;

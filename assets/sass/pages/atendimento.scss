@@ -13,80 +13,41 @@ $font-color: #000;
   position: relative;
   width: 100%;
   .container {
-    padding-right: 5%;
-    padding-left: 5%;
+    padding-right: 0;
+    padding-left: 0;
     margin-right: auto;
     margin-left: auto;
     width: 100%;
-    max-width: 2000px;
+    max-width: 820px;
     display: flex;
     align-items: center;
     flex-direction: column;
-  }
-  .image {
-    position: relative;
-    width: 20%;
-    min-width: 200px;
-    &::after{
-      content: '';
-      display: block;
-      padding-bottom: 60%;
-    }
-    img {
-      position: absolute;
-      height: 100%;
-      width: 100%;
-      top: 50%;
-      right: 0;
-      transform: translate(0%, -50%);
-      object-fit: contain;
-      transition: all .2s cubic-bezier(.45,0,.14,1.03);
-    }
+    width: 90%;
   }
   .content {
-    margin-top: 150px;
-    width: 40%;
-    min-width: 300px;
-    padding: 6% 30px 4%;
-    border: 1px solid #fff;
-    margin-top: -5%;
-    margin-bottom: 50px;
-    background: $main-bg-color;
-    text-align: center;
-    box-shadow: 0 0 0px 10px #fff, 0 0 0 12px $main-color;
-    @include media('xs') {
-
-    }
     h2 {
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-weight: bold;
       position: relative;
-      line-height: 2rem;
+      font-size: 34px;
+      line-height: 45px;
       text-align: center;
-      margin-bottom: 0;
+      margin-bottom: 52px;
+      text-transform: uppercase;
     }
     h3 {
-      font-size: 1.3rem;
-      font-weight: 300;
-      margin-top: 10px;
-      margin-bottom: .67em;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      color: #363636;
+      text-align: center;
     }
-    a {
-      display: inline-block;
-      font-weight: 400;
+    p{
       font-size: 14px;
-      text-transform: initial;
-      letter-spacing: 2px;
-      border: 1px solid;
-      padding: 10px 14px;
-      margin: 30px 0 0;
-      outline-style: none;
-      transition: all .2s cubic-bezier(.45,0,.14,1.03);
-      &:hover {
-        background: $main-bg-color;
-        border-color: $main-bg-color;
-        color: #fff;
-      }
+      line-height: 20px;
+      margin-bottom: 70px;
+      color: #363636;
     }
   }
 }
@@ -102,13 +63,15 @@ $font-color: #000;
 
 .accordion .content {
   overflow-y: hidden;
-  height: auto;
-  max-height: 0;
+  height: 0;
   transition: all 0.3s ease;
-  padding: 0px 20px;
+  padding: 0;
+  margin-bottom: 0;
   p {
-    font-size: 16px;
-    font-weight: 300;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: normal;
+    margin-bottom: 10px;
   }
 }
 
@@ -116,7 +79,7 @@ $font-color: #000;
   height: auto;
   max-height: unset;
   overflow: visible;
-  padding: 20px 20px;
+  padding: 20px 0;
 }
 
 .accordion > input[type="checkbox"]:checked ~ .handle {
@@ -129,25 +92,41 @@ $font-color: #000;
   display: block;
 }
 
+.accordions.container{
+  border-top: 1px solid black;
+  margin-right: auto;
+  margin-left: auto;
+  width: 90%;
+  max-width: 820px;
+  padding-right: 0;
+  padding-left: 0;
+  margin-bottom: 90px;
+}
 
 .accordion {
-  margin: 20px 0 30px;
   color: $font-color;
 }
 .handle {
   border-bottom: 1px solid $main-color;
-  padding: 10px;
-  text-align: center;
+  padding: 16px 0;
+  text-align: left;
   position: relative;
-  font-size: 16px;
-  font-weight: 300;
+  font-size: 14px;
+  line-height: 19px;
+  text-transform: uppercase;
+  font-weight: normal;
+  cursor: pointer;
   &::after {
     content: '+';
     position: absolute;
     color: $main-color;
-    right: 5px;
+    right: 0;
+    font-size: 20px;
     top: 50%;
     transform: translateY(-50%);    
+  }
+  label{
+    cursor: pointer;
   }
 }
 
@@ -262,9 +241,9 @@ $font-color: #000;
       a {
         font-size: 12px;
         text-transform: initial;
-        font-weight: 300;
+        font-weight: normal;
         text-decoration: none;
-        color: #888;
+        color: $white;
       }
 
       .fa {
@@ -278,12 +257,10 @@ $font-color: #000;
       margin-top: 0px;
       .btn-aware {
         display: inline-block;
-        font-weight: 300;
         font-size: 14px;
-        text-transform: initial;
-        letter-spacing: 2px;
+        text-transform: uppercase;
         border: 1px solid black;
-        padding: 10px 14px;
+        padding: 15px;
         width: 100%;
         outline-style: none;
         background: black;

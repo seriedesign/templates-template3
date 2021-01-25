@@ -4,64 +4,69 @@
 
 .section-list-products {
   .topo-tag{
-    padding: 100px 0;
-    background-color: $mediumgray;
+    background-color: #7B7B7B;
     text-align: center;
-
-    h2{
-      text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include media('xs'){
+      flex-direction: column;
     }
 
-    .breadcrumbs{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      li{
-        list-style: none;
-        margin-right: 5px;
-        a, span{
-          font-size: .8rem;
-          font-weight: 400;
-          line-height: 1.5rem;
-        }
-      }
+    .title{
+      width: 30%;
+      text-align: left;
+      padding: 41px;
+      padding-right: 0;
       @include media('xs'){
-        display: none;;
+        padding: 50px;
+        text-align: center;
+        width: 100%;
+      }
+      h2{
+        text-transform: uppercase;
+        color: #FFFFFF;
+        line-height: 40px;
+        font-size: 34px;
+      }
+    }
+
+    img{
+      width: 70%;
+      @include media('xs'){
+        width: 100%;
       }
     }
   }
 
   .filter{
-    padding: 30px 0;
-
-    @include media('xs'){
-      display: none;
-    }
+    padding: 27px 0;
     .container-fluid {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .open-filter{
+    .open-filter, .product-count{
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      letter-spacing: 2px;
-      line-height: 2rem;
+      line-height: 19px;
       color: $black;
       cursor: pointer;
       text-transform: uppercase;
+      font-size: 14px;
+      text-transform: uppercase;
+      > span{
+        font-weight: bold;
+        padding-right: 5px;
+      }
     }
   }
 
   .product-list-content {
     display: flex;
     flex-wrap: wrap;
-    @include media('xs'){
-      margin-top: 40px;
-    }
 
     .products-wrapper {
       width: 100%;
@@ -97,10 +102,6 @@
   transition: .3s;
   position: relative;
 
-  @include media('xs'){
-    display: none;
-  }
-
   .limpar-filtros{
     position: absolute;
     bottom: 30px;
@@ -116,8 +117,15 @@
     align-items: flex-start;
     justify-content: flex-start;
     padding-bottom: 50px;
+    @include media('xs'){
+      flex-wrap: wrap;
+    }
     .filtro{
       width: 25%;
+      @include media('xs'){
+        width: 50%;
+        margin-bottom: 30px;
+      }
 
       &.cor{
         ul{

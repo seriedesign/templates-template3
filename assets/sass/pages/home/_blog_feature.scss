@@ -28,7 +28,7 @@
       text-align: left;
       position: relative;
       @include media('xs'){
-        width: 100%;
+        width: calc(100% - 25px);
       }
       &:hover{
         .text{
@@ -46,6 +46,9 @@
         width: 100%;
         opacity: 0;
         transition: .3s;
+        @include media('xs'){
+          opacity: 1;
+        }
       }
       h3{
         font-weight: bold;

@@ -3,10 +3,10 @@
 {% endcomment %}
 
 {% assign page_title = "Entrar" %}
-{% assign page_heading = "Conecte-se aqui" %}
+{% assign page_heading = "CONECTE-SE AQUI" %}
 
-{% assign form_title_login = "JÁ SOU CLIENTE" %}
-{% assign form_title_register = "AINDA NÃO TENHO CADASTRO" %}
+{% assign form_title_login = "Já sou cliente" %}
+{% assign form_title_register = "Ainda não tenho cadastro" %}
 
 {% assign form_login_recover_password = "Esqueci minha senha" %}
 {% assign form_login_submit = "Entrar" %}
@@ -94,7 +94,7 @@
       <input type="hidden" name="_method" value="put">
       <input type="hidden" name="redirect_to" value="account">
 
-      <div class="field">
+      <div class="field " >
         <label for="login-email">{{ form_label_email }}</label>
         <input type="email" name="email" id="login-email">
       </div>
@@ -160,11 +160,11 @@
       <input type="hidden" name="redirect_to" value="account">
       <input type="hidden" name="terms" value="true">
 
-      <div class="field">
+      <div class="field field-submit">
         <label for="register-first-name">{{ form_label_first_name }}</label>
         <input type="text" id="register-first-name" name="first_name">
       </div>
-      <div class="field">
+      <div class="field field-submit">
         <label for="register-last-name">{{ form_label_last_name }}</label>
         <input type="text" id="register-last-name" name="last_name">
       </div>
@@ -172,11 +172,11 @@
         <label for="register-email">{{ form_label_email }}</label>
         <input type="email" id="register-email" name="email">
       </div>
-      <div class="field field-password">
+      <div class="field field-password field-submit">
         <label for="register-password">{{ form_label_password }}</label>
         <input type="password" id="register-password" name="password">
       </div>
-      <div class="field field-confirm-password">
+      <div class="field field-confirm-password field-submit">
         <label for="register-confirm-password">{{ form_label_password_confirmation }}</label>
         <input type="password" id="register-confirm-password" name="password_confirmation">
       </div>

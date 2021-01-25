@@ -14,13 +14,16 @@
       width: 40%;
       @include media('xs'){
         width: 100%;
-        text-align: center;
+        margin-bottom: 20px;
       }
 
       h4{
         font-size: 24px;
         line-height: 32px;
         color: $white;
+        @include media('xs'){
+          font-size: 20px;
+        }
       }
     }
 

@@ -108,12 +108,8 @@
         data-form-product>
 
         <div class="attributes" data-product-attributes>
-          {% render 'partials/product/variants/variants', product: product, language: language %}
+          {% render 'partials/product/variants/variants', product: product, language: language, tag_medidas: tag_medidas %}
         </div>
-
-        {% if tag_medidas %}
-          <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
-        {% endif %}
 
         <div class="msg-response resp-validate" data-msg-retorno>
           <span class="msg"></span>
@@ -151,31 +147,8 @@
 
       {% render 'partials/product/form_notify', classNotify: classNotify, language: language, product: product %}
 
-      <div class="description">
+      <div class="ref">
         <p>Ref: {{ product.reference }}</p>
-      </div>
-      <div class="share">
-        <div class="facebook">
-          <a href="https://www.facebook.com/sharer/sharer.php?u={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="{{ link_facebook }}">
-            <svg class="icon">
-              <use xlink:href="#icon-facebook" />
-            </svg>
-          </a>
-        </div>
-        <div class="twitter">
-          <a href="https://twitter.com/share?url={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="{{ link_twitter }}">
-            <svg class="icon">
-              <use xlink:href="#icon-twitter" />
-            </svg>
-          </a>
-        </div>
-        <div class="whatsapp">
-          <a href="https://wa.me/?text={{ home_url }}produto/{{ product.url | split: '/' | last }}" target="_blank" alt="{{ link_whatsapp }}">
-            <svg class="icon">
-              <use xlink:href="#icon-whatsapp" />
-            </svg>
-          </a>
-        </div>
       </div>
     </div>
   </div>

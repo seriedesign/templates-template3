@@ -43,6 +43,11 @@
       margin-bottom: 0;
     }
   }
+  .column{
+    @include media('xs'){
+      margin-bottom: 40px;
+    }
+  }
 
   .logo{
     margin-bottom: 35px;
@@ -90,6 +95,10 @@
     align-items: center;
     justify-content: flex-start;
     margin-top: 38px;
+
+    @include media('xs'){
+      margin-top: 20px;
+    }
 
     a{
       display: flex;

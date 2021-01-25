@@ -27,6 +27,9 @@ section.category-tabs {
       line-height: 19px;
       transition: .3s;
       text-transform: uppercase;
+      @include media('xs'){
+        margin: 0 10px;
+      }
       &.active, &:hover{
         color: $black;
       }
@@ -48,7 +51,7 @@ section.category-tabs {
       margin-bottom: 38px;
       .product-bottom{}
       @include media('xs'){
-        width: calc(100% - 20px);  
+        width: calc(50% - 20px);  
       }
       &.active{
         display: block;

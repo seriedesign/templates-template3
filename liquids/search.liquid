@@ -42,16 +42,11 @@
 
 <div class="section-list-products">
   <div class="topo-tag">
-    <div class="container">
-      <h2>{{ text_search }} {{ params_q }}</h2>
-      <div class="breadcrumbs">
-        <li>
-          <a href="{{ home_url }}">{{ text_home }}</a>
-          >
-        </li>
-        <li><span class="current">{{ text_search }} {{ params_q }}</span></li>
+    {% if params_q != blank %}
+      <div class="title">
+        <h2>{{ text_search }} {{ params_q }}</h2>
       </div>
-    </div>
+    {% endif %}
   </div>
   <div class="filter">
     <div class="container">

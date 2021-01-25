@@ -30,17 +30,15 @@
 
 {% load_banners position: i18n_banner_fullbanner %}
 {% for banner in loaded_banners %}
-  <div class="topo-page" style="background-image: url({{ banner.file_url }}); background-size: cover; background-position: center;">
-    <div class="container">
-      <h2>{{ page.title }}</h2>
-      <div class="breadcrumbs">
-        <li>
-          <a href="{{ home_url }}">Home</a>
-          /
-        </li>
-        <li><span class="current">{{ page.title }}</span></li>
+  <div class="topo-page">
+    {% if page.title != blank %}
+      <div class="title">
+        <h2>{{ page.title }}</h2>
       </div>
-    </div>
+    {% endif %}
+    {% if banner.file_url != nil %} 
+      <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+    {% endif %}
   </div>
 {% endfor %}
 

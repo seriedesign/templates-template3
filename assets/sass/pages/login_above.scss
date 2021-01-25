@@ -3,26 +3,20 @@
 
 .section-heading {
   text-align: center;
-  padding: 50px 0;
+  padding-top: 80px;
+  padding-bottom: 39px;
 
   h2 {
     display: inline-block;
     position: relative;
-    &:after {
-      content: "";
-      display: inline-block;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      transform: scaleX(0.3) translateY(25px);
-      height: 2px;
-      background: $accent-color;
-    }
+    font-size: 34px;
+    line-height: 45px;
+
   }
 }
 .login-body{
-  max-width: 1200px;
+  width: 90%;
+  max-width: 850px;
   margin: 0 auto;
   display: flex;
   padding-bottom: 50px;
@@ -34,32 +28,41 @@
     width: 48%;
     @include media('xs'){
       width: 100%;
+      margin-bottom: 50px;
     }
     .title-form{
-      text-align: left;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: $black;
-      font-size: 16px;
-      font-weight: normal;
-      margin-bottom: 20px;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: medium;
+      margin-bottom: 34px;
+    }
+    form{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
     }
     .field{
+      width: 100%;
+      &.field-forget-password, &.field-submit{
+        width: calc(50% - 10px);
+      }
       label{
-        font-size: 16px;
+        font-size: 12px;
+        line-height: 16px;
         display: block;
-        //font-weight: 300;
-        margin-bottom: 5px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
       }
       input{
-        height: 37px;
+        height: 45px;
         border: 1px solid $black;
         text-align: left;
-        text-indent: 5px;
+        text-indent: 18px;
         font-style: normal;
         font-size: 16px;
         width: calc(100% - 2px);
-        margin-bottom: 15px;
+        margin-bottom: 20px;
         &:focus{
           outline: none;
         }
@@ -74,6 +77,9 @@
       &.wrapper-form-recover{
         display: none;
       }
+    }
+    .msg-retorno{
+      width: 100%;
     }
     .btn-submit{
       color: $white;
@@ -92,8 +98,7 @@
       color: $black;
       font-size: 14px;
       display: block;
-      margin-bottom: 20px;
-      text-align: center;
+      text-align: left;
     }
     .btn-fb{
       color: $black;
@@ -102,6 +107,7 @@
       margin-bottom: 20px;
       text-align: center;
       margin-top: 20px;
+      display: none;
     }
   }
 }

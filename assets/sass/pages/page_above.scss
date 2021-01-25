@@ -2,54 +2,72 @@
 @import "../base/mixins";
 
 .topo-page{
-  padding: 100px 0;
-  background-color: $mediumgray;
+  background-color: #7B7B7B;
   text-align: center;
-  margin-bottom: 50px;
-
-  h2{
-    text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 60px;
+  @include media('xs'){
+    flex-direction: column;
   }
 
-  .breadcrumbs{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    li{
-      list-style: none;
-      margin-right: 5px;
-      a, span{
-        font-size: .8rem;
-        font-weight: 400;
-        line-height: 1.5rem;
-      }
-    }
+  .title{
+    width: 30%;
+    text-align: left;
+    padding-left: 41px;
     @include media('xs'){
-      display: none;;
+      padding: 50px;
+      text-align: center;
+      width: 100%;
+    }
+    h2{
+      text-transform: uppercase;
+      color: #FFFFFF;
+      line-height: 40px;
+      font-size: 34px;
+    }
+  }
+
+  img{
+    width: 70%;
+    @include media('xs'){
+      width: 100%;
     }
   }
 }
 
 .page-page{
   .content, .depoimentos{
-    margin-bottom: 50px;
+    margin-bottom: 80px;
     h1{
-      font-size: 40px;
-      line-height: 56px;
-      font-weight: 400;
+      font-size: 34px;
+      line-height: 45px;
+      font-weight: bold;
       color: $black;
-      margin-bottom: 50px;
+      margin-bottom: 52px;
+      text-align: center;
+      text-transform: uppercase;
     }
     h2{
-      font-size: 25px;
-      margin-bottom: 30px;
-      font-weight: 400;
+      font-size: 18px;
+      margin-bottom: 24px;
+      font-weight: bold;
       color: $black;
+      margin-bottom: 15px;
+      text-align: center;
+      text-transform: uppercase;
     }
     p{
-      font-size: 16px;
-      margin-bottom: 30px;
+      font-size: 14px;
+      margin-bottom: 23px;
+      line-height: 20px;
       color: $black;
     }
+  }
+  .content{
+    max-width: 820px;
+    margin: 0 auto;
+    margin-bottom: 80px;
   }
 }

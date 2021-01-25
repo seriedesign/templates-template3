@@ -4,34 +4,43 @@
 .page-product {
 
   .tabs{
-    margin-top: 50px;
-    margin-bottom: 50px;
     display: flex;
     align-content: center;
-    justify-content: flex-start;
+    justify-content: center;
+    max-width: 820px;
+    margin: 31px auto;
+    margin-top: 55px;
   
     .titulo{
-      font-size: 1.1rem;
-      color: $mediumgray;
-      padding: 15px 30px;
+      font-size: 14px;
+      color: #BFBFBF;
       display: block;
       cursor: pointer;
+      margin: 0 30px;
+      text-transform: uppercase;
+      @include media('xs'){
+        margin: 0 10px;
+      }
   
       &.active{
-        background: $black;
-        color: $white;
+        color: #363636;
       }
     }
   }
   
   .contents{
-    font-size: 1.1rem;
-    font-weight: 400;
-    line-height: 2rem;
-    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 20px;
+    max-width: 820px;
+    margin: 0px auto;
+    margin-bottom: 56px;
+    
+    p{
+      margin-bottom: 20px;
+    }
   
     ul{
-      margin-top: 20px;
       margin-bottom: 20px;
   
       li{
@@ -145,16 +154,15 @@
     }
   }
   
-  .produtos-relacionados{
-    padding: 50px 0;
-    margin-top: 50px;
-    background: #f9f9f9;
-  
+  .produtos-relacionados{  
+    margin-bottom: 53px;
     .title{
-      font-size: 2.5rem;
-      line-height: 2.5rem;
-      font-weight: 400;
-      margin-bottom: 50px;
+      font-size: 34px;
+      line-height: 45px;
+      font-weight: bold;
+      margin-bottom: 42px;
+      text-align: center;
+      text-transform: uppercase;
     }
   }
 }

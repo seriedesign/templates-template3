@@ -18,7 +18,7 @@
           <li data-cor='{{ cor.value }}' class="{{ class_selected }}">        
             <input type="checkbox" name="property1_values[]" value="{{ cor.value }}" id="cor_{{ forloop.index0 }}" onChange="this.form.submit()" {{ attr_selected }}> 
             <label for="cor_{{ forloop.index0 }}" ata-filter-cor="{{ cor.value }}" class="{{ class_selected }}">
-              <span class="color" style="background-color: {{ cor.value }}"></span> 
+              {% render 'partials/components/check_color', color: cor.value %} 
             </label>
           </li>
         {% endif %}

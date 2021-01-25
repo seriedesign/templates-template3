@@ -58,13 +58,7 @@
 <section class="page-banner-md">
   <div class="container">
     {% load_banners position: i18n_banner_atendimento %}
-    {% for banner in loaded_banners %}
-      {% if banner.file_url and banner.file_url != '' %}
-        <div class="image">
-          <img class="lazy" data-src="{{ banner.file_url | resize:'100x' }}">
-        </div>
-      {% endif %}
-  
+    {% for banner in loaded_banners %}  
       <div class="content">
         {% assign title = banner.subtitle %}              
         {% if title contains '|' %}
@@ -84,7 +78,7 @@
   </div>
 </section>
 
-<div class="container">
+<div class="container accordions">
   <section class="accordion">
     <input type="checkbox" name="collapse" id="handleContato">
     <h2 class="handle">

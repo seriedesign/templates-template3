@@ -63,6 +63,10 @@
 
         {% endif %}
       {% endfor %}
+
+      {% if tag_medidas %}
+        <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
+      {% endif %}
     </div>
   </div>
 {% endif %}

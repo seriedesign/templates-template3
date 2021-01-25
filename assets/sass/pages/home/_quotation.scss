@@ -2,14 +2,12 @@
   background: #F9F9F9;
   padding: 115px 0;
   margin-top: 0;
-  //margin-bottom: $margin-section;
   text-align: center;
   font-size: 18px;
   line-height: 25px;
 
   @include media('xs'){
-    font-size: 1.3rem;
-    line-height: 2.5rem;
+    padding: 50px 0;
   }
 
   p{

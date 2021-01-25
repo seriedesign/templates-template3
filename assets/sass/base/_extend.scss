@@ -9,16 +9,6 @@
     padding-left: $gutter1-mobile;
     padding-right: $gutter1-mobile;
   }
-
-  @include media('lg'){
-    // max-width: 1200px;
-  }
-
-  @include media ('xlg') {
-    max-width: 1600px;
-    padding-left: $margin-section * 2;
-    padding-right: $margin-section * 2;
-  }
 }
 
 %container {
@@ -43,10 +33,6 @@
 
   @include media('lg'){
     max-width: 95%;
-  }
-
-  @include media('xlg'){
-    max-width: 1400px;
   }
 }
 

@@ -22,6 +22,9 @@
       align-items: center;
       padding: 50px;
       padding-left: 100px;
+      @include media('xs'){
+        padding: 50px 50px 50px 50px;
+      }
 
       .text-content {
         right: 0;
@@ -141,6 +144,13 @@
     transform: translateY(-50%);
     height: auto;
     bottom: auto;
+
+    @include media('xs'){
+      top: 95%;
+      flex-direction: row;
+      width: 85%;
+      justify-content: center;
+    }
 
     .swiper-pagination-bullet {
       cursor: pointer;
