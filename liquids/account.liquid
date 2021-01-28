@@ -1,62 +1,36 @@
-{% comment %}
-  Internacionalização: textos estáticos
-{% endcomment %}
-
-{% assign page_title = "Minha Conta" %}
-{% assign link_logout = "Sair" %}
-
-{% if language == "en" %}
-  {% assign page_title = "My Account" %}
-  {% assign link_logout = "Log Out" %}
-{% elsif language == "es" %}
-  {% assign page_title = "Cuenta" %}
-  {% assign link_logout = "Cerrar Sesión" %}
-{% endif %}
-
-{% comment %}
-  Fim da internacionalização.
-{% endcomment %}
-
 {% load_credits %}
-
 {% head %}
   <title>Minha Conta - {{ current_shop.name }}</title>
   <meta name="description" content="Minha Conta - {{ current_shop.name }}"/>
-  <link rel="stylesheet" type="text/css" href="/pages/account_above.css" inline>
-  <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
 {% endhead %}
 
-<div class="container content">
+
+<div class="container content" style="margin-bottom: 50px">
   <section class="account">
     <p class="logout" >
-      <a href="{{ logout_url }}">{{ link_logout }}</a>
+      <a href="{{ logout_url }}">Sair</a>
     </p>
     <div class="boxed">
-      <div id="account-widget-root" style="margin-top: 40px;"></div>
-      <script>
-        document.addEventListener("DOMContentLoaded", function(event) {
-          var widget = new Vnda.AccountWidget({
-            spacing: 0.4,
-            fontFamily: 'Montserrat, monospace',
-            borderRadius: 0,
-            palette: {
-              primary1Color: '#000000',
-              textColor: '#000000',
-              alternateTextColor: '#fff',
-              canvasColor: '#fff',
-              borderColor: '#000000',
-              disabledColor: '#000000',
-              shadowColor: '#000000'
-            }
-          });
-
-          widget.render(document.getElementById('account-widget-root'));
-        });
-      </script>
+      {% account_widget 
+        font_family:"sans-serif" // obrigatório
+        spacing: 0.4 // opcional, valor default
+        border_radius: 0 // opcional, valor default
+        primary1_color: "#E0AF1F" // obrigatório
+        primary2_color: "#E0AF1F" // opcional
+        primary3_color: "#E0AF1F" // opcional
+        accent1_color: "#E0AF1F" // opcional
+        accent2_color: "#E0AF1F" // opcional
+        accent3_color: "#E0AF1F" // opcional
+        text_color: "#121212" // obrigatório
+        secondary_text_color: "#E0AF1F" // opcional
+        alternate_text_color: "#fff" // obrigatório
+        canvas_color: "#fff" // obrigatório
+        border_color: "#B5B5B5" // obrigatório
+        disabled_color: "#B5B5B5" // obrigatório
+        picker_header_color: "#E0AF1F" // opcional
+        clock_circle_color: "#E0AF1F" // opcional
+        shadow_color: "#fff" // obrigatório
+      %}
     </div>
   </section>
 </div>
-
-{% body %}
-  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
-{% endbody %}
