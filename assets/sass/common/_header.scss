@@ -7,13 +7,8 @@
   }
 
   .middle {
-    height: 60px;
     display: flex;
     justify-content: space-between;
-
-    @include media('xlg') {
-      height: 120px;
-    }
     
     .left, .center, .right {
       display: flex;
@@ -28,19 +23,8 @@
 
         img {
           height: 100%;
-          width: auto;
-          max-width: 320px;
-        }
-      }
-
-      @include media ('xs') {
-        .logo-box {
-          max-width: 150px;
-
-          img {
-            display: block;
-            max-width: 100%;
-          }
+          width: 100%;
+          object-fit: contain;
         }
       }
     }
