@@ -1,0 +1,38 @@
+{% comment %}
+  Internacionalização: preço do produto
+{% endcomment %}
+
+{% assign product_price = product.price %}
+{% unless language == "pt-BR" %}
+
+  {% for variant in product.variants %}
+    {% if variant.main %}
+      {% assign product_price = variant.properties.property3.value %}
+    {% endif %}
+  {% endfor %}
+
+{% endunless %}
+
+<h2 class="price">
+  {% if language == "pt-BR" %}
+    {% if product.on_sale %}
+      <del>{{ product.price | money_format }}</del>
+      <ins>{{ product | apply_discount | money_format }}</ins>
+    {% else %}
+      {{ product.price | money_format }}
+    {% endif %}
+  {% else %}
+    {{ product_price | money_format }}
+  {% endif %}
+</h2>
+{% if product.installments.size > 1 %}
+  <p class="installments">
+    {% if product.on_sale %}
+      <span>ou em {{ product.installments.size }}x de</span>
+      <span>{{ product | apply_discount | installments | money_format }}</span>
+    {% else %}
+      <span>ou em {{ product.installments.size }}x de</span>
+      <span>{{ product.price | installments | money_format }}</span>
+    {% endif %}
+  </p>
+{% endif %}

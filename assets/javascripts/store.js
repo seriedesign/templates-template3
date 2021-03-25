@@ -78,6 +78,10 @@ window.store = {
       selector: '[data-cart-count]',
       attr: '[data-cart-count-attr]',
       text: '[data-cart-item-text]'
+    },
+    priceProds: {
+      selector: '[data-update-price]',
+      attr: 'update-price',
     }
   },
   formatMoney: function (value) {
@@ -496,6 +500,32 @@ window.store = {
       .always(function() {
         //console.log("complete");
         _$form.removeClass('sending');
+      });
+    }
+  },
+  getPriceProd: function () {
+    var selector = store.config.priceProds.selector;
+    var attr = store.config.priceProds.attr;
+
+    if ($(selector).length > 0) {
+      $(selector).each(function(index, value) {
+        var $this = $(this);
+        var prodId = $(this).data(attr);
+        var url = '/produto/preco/' + prodId;
+
+        if(prodId != '' && prodId != null) {
+          $.ajax({
+            url: url,
+            type: 'GET',
+          })
+          .done(function(resp) {
+            // console.info(resp);
+            $this.html(resp);
+          })
+          .fail(function(resp) {
+            console.error(resp);
+          });
+        }
       });
     }
   },
@@ -1215,6 +1245,7 @@ window.template_store = {
     
     _this.setMenuMobile();
     store.getCartCount();
+    store.getPriceProd();
     _this.popup.init();
 
     // ENVIO DE FORMULÁRIOS
