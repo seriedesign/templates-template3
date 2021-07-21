@@ -109,6 +109,11 @@
 
   <div class="product-bottom">
     <a href="{{product.url}}"><h1 class="name">{{ product_name }}</h1></a>
-    <span data-update-price='{{ product.id }}'></span>
+    {% component_price
+      version: "v3"
+      product_id: product.id
+      show_installments_without_interest: true
+      show_installments_with_interest: true
+    %}
   </div>
 </article>

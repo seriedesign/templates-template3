@@ -67,7 +67,7 @@
               }
             }
 
-            > a {
+            > a, > span {
               font-weight: normal;
               letter-spacing: 0px;
               position: relative;
@@ -266,7 +266,7 @@
               }
             }
 
-            & > a {
+            & > a, > span {
               transition: color 250ms ease;
 
               &:hover {

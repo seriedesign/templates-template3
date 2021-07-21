@@ -72,8 +72,8 @@ window.store = {
       withoutSku: getText('errorsTxt', 'withoutSku'),
     },
     // configuração de comportamento ao add um produto
-    addToCartOpenCartpopup: false,
-    addToCartOpenCartpopupMobile: false,
+    addToCartOpenCartpopup: true,
+    addToCartOpenCartpopupMobile: true,
     cartCount: {
       selector: '[data-cart-count]',
       attr: '[data-cart-count-attr]',
@@ -858,43 +858,19 @@ window.template_store = {
 
   },
   headerCart: {
-    loadCart: function (_cart) {
-      var _this = this;
-      var $boxCart = $('[data-cart-body]');
-
-      //console.log(_cart.items_count)
-
-      store.updateCartCount(_cart.items_count);
-
-      vnda.loadCartPopup(function (html) {
-        $boxCart.empty();
-        $boxCart.append(html);
-        //console.log(html)
-      });
+    initDrawer: function () {
+      var button = document.getElementById("bt-drawer"); //botão para abrir o cartDrawer no header
+      button.addEventListener("click", window.componentCartDrawer.toggle);
     },
+    
+    loadCart: function (total) {
+      store.updateCartCount(total.items_count);
+      window.componentCartDrawer.open();
+    },
+    
     show: function () {
-      var $cartBody = $('[data-cart-body]');
-      //var $cartHeader = $('.cart');
-
-      $cartBody.addClass('active');
-
-      $('html,body').animate({
-        scrollTop: 0
-      }, {
-        duration: '250'
-      });
-
-      setTimeout(function () {
-        $cartBody.removeClass('active');
-        // $('.overlay-cart').removeClass('active');
-      }, 3500);
+      window.componentCartDrawer.open();
     },
-    hide: function () {
-      var $cartBody = $('[data-cart-body]');
-      //var $cartHeader = $('.cart');
-
-      $cartBody.removeClass('active');
-    }
   },
   home: {
     init: function () {      
@@ -1247,6 +1223,7 @@ window.template_store = {
     store.getCartCount();
     store.getPriceProd();
     _this.popup.init();
+    _this.headerCart.initDrawer();
 
     // ENVIO DE FORMULÁRIOS
     $('[data-webform]').on('submit', function (event) {

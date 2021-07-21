@@ -64,31 +64,15 @@
       {{ product_name }}
     </h1>
 
-    <div class="wrapper-price">
-      {% if language == "pt-BR" %}
-        <h2 class="price" data-update-price>
-          {% if product.on_sale %}
-            <del>{{ product.price | money_format }}</del>
-            <ins>{{ product | apply_discount | money_format }}</ins>
-          {% else %}
-            {{ product.price | money_format }}
-          {% endif %}
-        </h2>
+    <span style="display: none" data-id-product="{{ product.id }}"></span>
 
-        {% if product.installments.size > 1 %}
-          <p class="parcels" data-update-installments>
-            {% if product.on_sale %}
-              ou em {{ product.installments.size }}x de {{ product | apply_discount | installments | money_format }}
-            {% else %}
-              ou em {{ product.installments.size }}x de {{ product.price | installments | money_format }}
-            {% endif %}
-          </p>
-        {% endif %}
-      {% else %}
-        <h2 class="price" data-update-price>
-          {{ product_price | money_format }}
-        </h2>
-      {% endif %}
+    <div class="wrapper-price">
+      {% component_price
+        version: "v3"
+        product_id: product.id
+        show_installments_without_interest: true
+        show_installments_with_interest: true
+      %}
     </div>
 
     <div class="description">

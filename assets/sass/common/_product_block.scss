@@ -88,17 +88,15 @@
       line-height: 21px;
     }
     
-    .price {
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      color: $black;
-    }
-    .installments{
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: normal;
-      opacity: .5;
+    .cmp-price-container{
+      .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+        display: none
+      }
+      .cmp-price-original-price{
+        opacity: .7;
+        font-size: 12px;
+        text-decoration: line-through;
+      }
     }
   }
 }

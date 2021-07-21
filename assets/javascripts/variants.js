@@ -289,15 +289,21 @@ var variants = {
     return objVariant;
 
   },
-  updatePrice: function (sale_price, price, installments) {
-    if (sale_price != price) {
-      var htmlPrice = '<del>' + store.formatMoney(price) + '</del> ' +
-                      '<ins>' + store.formatMoney(sale_price) + '</ins>';
-    } else {
-      var htmlPrice = store.formatMoney(price);
-    }
-    $('[data-section-product] [data-update-price]').html(htmlPrice);
-    $('[data-section-product] [data-update-installments]').html(`ou em ${installments.length}x de ${store.formatMoney(installments[installments.length -1].price)}`);
+  updatePrice: function (sku) {
+    // if (sale_price != price) {
+    //   var htmlPrice = '<del>' + store.formatMoney(price) + '</del> ' +
+    //                   '<ins>' + store.formatMoney(sale_price) + '</ins>';
+    // } else {
+    //   var htmlPrice = store.formatMoney(price);
+    // }
+    // $('[data-section-product] [data-update-price]').html(htmlPrice);
+    // $('[data-section-product] [data-update-installments]').html(`ou em ${installments.length}x de ${store.formatMoney(installments[installments.length -1].price)}`);
+
+    // console.log('AQUI O QUE EU TO ENVIANDO', ' id: ', $('[data-id-product]').data('id-product'), ' sku: ', sku)
+
+    // window.componentPrice.changePrice(sku)
+
+    componentPrice[$('[data-id-product]').data('id-product')].changePrice(sku);
   },
   // COMPORTAMENTO DE QUANDO O USUÁRIO SELECIONA UM ATRIBUTO
   setResultVariants: function () {
@@ -313,7 +319,7 @@ var variants = {
       _this.$wrapperProduct.find('input[name="sku"]').val(objVariant[0].sku);
 
       // atualiza o preço do produto conforme a variante selecionada
-      _this.updatePrice(objVariant[0].sale_price, objVariant[0].price, objVariant[0].installments);
+      _this.updatePrice(objVariant[0].sku);
 
       if ($('[data-form-notify]').length > 0) {
         $('[data-form-notify] input[name="sku"]').val(objVariant[0].sku);

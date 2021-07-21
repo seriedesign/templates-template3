@@ -142,23 +142,15 @@ body {
         text-transform: uppercase;
       }
 
-      .price{
-        font-weight: medium;
-        font-size: 18px;
-        line-height: 24px;
-        margin-bottom: 1px;
-        display: flex;
-        flex-direction: column;
-        del{
-          font-size: 14px;
-          line-height: 19px;
+      .cmp-price-container{
+        .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+          display: none
         }
-      }
-
-      .parcels{
-        font-size: 12px;
-        line-height: 16px;
-        opacity: .6;
+        .cmp-price-original-price{
+          opacity: .7;
+          font-size: 12px;
+          text-decoration: line-through;
+        }
       }
 
       .description{ 
