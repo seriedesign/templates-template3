@@ -11,25 +11,26 @@
       <a href="{{ logout_url }}">Sair</a>
     </p>
     <div class="boxed">
-      {% account_widget 
-        font_family:"sans-serif" // obrigatório
-        spacing: 0.4 // opcional, valor default
-        border_radius: 0 // opcional, valor default
-        primary1_color: "#E0AF1F" // obrigatório
-        primary2_color: "#E0AF1F" // opcional
-        primary3_color: "#E0AF1F" // opcional
-        accent1_color: "#E0AF1F" // opcional
-        accent2_color: "#E0AF1F" // opcional
-        accent3_color: "#E0AF1F" // opcional
-        text_color: "#121212" // obrigatório
-        secondary_text_color: "#E0AF1F" // opcional
-        alternate_text_color: "#fff" // obrigatório
-        canvas_color: "#fff" // obrigatório
-        border_color: "#B5B5B5" // obrigatório
-        disabled_color: "#B5B5B5" // obrigatório
-        picker_header_color: "#E0AF1F" // opcional
-        clock_circle_color: "#E0AF1F" // opcional
-        shadow_color: "#fff" // obrigatório
+      {% component_account
+        version: "v13"
+        font_family: "Roboto, sans-serif" 
+        spacing: 0.1 
+        border_radius: 0 
+        primary1_color: "#07090D" 
+        primary2_color: "#07090D" 
+        primary3_color: "#07090D" 
+        accent1_color: "#07090D" 
+        accent2_color: "#07090D" 
+        accent3_color: "#07090D" 
+        text_color: "#07090D" 
+        secondary_text_color: "#07090D" 
+        alternate_text_color: "#fff" 
+        canvas_color: "#fff" 
+        border_color: "#e6dbe3" 
+        disabled_color: "#585858" 
+        picker_header_color: "#215A60" 
+        clock_circle_color: "#215A60" 
+        shadow_color: "rgb(0 0 0 / 13%)" 
       %}
     </div>
   </section>
