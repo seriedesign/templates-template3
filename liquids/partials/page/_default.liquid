@@ -7,7 +7,7 @@
       </div>
     {% endif %}
     {% if banner.file_url != nil %} 
-      <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+      <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ page.title }}">
     {% endif %}
   </div>
 {% endfor %}

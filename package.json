@@ -16,15 +16,13 @@
     "dev:default": "cd ../build && gulp default --store=$npm_package_name --liquid=$npm_package_config_liquid --debug=$npm_package_config_debug",
     "dev:win32": "cd ../build && gulp default --store=%npm_package_name% --liquid=%npm_package_config_liquid% --debug=%npm_package_config_debug%",
     "update": "git submodule init && git submodule update",
-    "deploy": "run-script-os",
-    "deploy:default": "cd ../build && node deploy.js --stg=$npm_package_name --prod=$npm_package_config_name_prod --liquid=$npm_package_config_liquid --url=$npm_package_config_url",
-    "deploy:win32": "cd ../build && node deploy.js --stg=%npm_package_name% --prod=%npm_package_config_name_prod% --liquid=%npm_package_config_liquid% --url=%npm_package_config_url%",
     "sync": "run-script-os",
     "sync:default": "cd ../build && gulp sync --store=$npm_package_name --liquid=$npm_package_config_liquid --debug=$npm_package_config_debug",
     "sync:win32": "cd ../build && gulp sync --store=%npm_package_name% --liquid=%npm_package_config_liquid --debug=$npm_package_config_debug%",
     "vndajs": "run-script-os",
     "vndajs:default": "cd ../build && gulp getVndaJs --store=$npm_package_name --liquid=$npm_package_config_liquid",
-    "vndajs:win32": "cd ../build && gulp getVndaJs --store=%npm_package_name% --liquid=%npm_package_config_liquid%"
+    "vndajs:win32": "cd ../build && gulp getVndaJs --store=%npm_package_name% --liquid=%npm_package_config_liquid%",
+    "deploy": "echo 'Adicione o script de deploy conforme a loja no package.json'"
   },
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",

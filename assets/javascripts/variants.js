@@ -238,7 +238,7 @@ var variants = {
 
       obj[variants.config.attr1Name] = String(attribute);
       var results = vnda.variants.find(obj);
-      var available = results.filter(el => el.available);
+      var available = results.some(el => el.available);
 
       //console.log('resultssssss', results)
       //console.log('availableeee', available)

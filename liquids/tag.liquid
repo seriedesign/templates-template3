@@ -94,7 +94,7 @@
       </div>
     {% endif %}
     {% if tag.image_url != nil %} 
-      <img src="{{ tag.image_url }}" alt="{{ tag_title }}">
+      <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag_title }}">
     {% endif %}
   </div>
   
