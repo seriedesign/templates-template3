@@ -1,53 +1,86 @@
-{% assign tamanhos = aggregations.properties.property2 | sort:'value' %}
+{% assign tamanhos = aggregations.properties.property2 | sort: 'value' | map: 'value' %}
+
+{% for prop in tamanhos %}
+  {% assign value = prop %}
+  {% assign sort = 0 %}
+
+  {% case value %}
+    {% when 'PP' %}
+      {% assign sort = 1 %}
+    {% when 'P' %}
+      {% assign sort = 2 %}
+    {% when 'M' %}
+      {% assign sort = 3 %}
+    {% when 'G' %}
+      {% assign sort = 4 %}
+    {% when 'GG' %}
+      {% assign sort = 5 %}
+    {% when 'XG' %}
+      {% assign sort = 6 %}
+    {% when 'XGG' %}
+      {% assign sort = 7 %}
+    {% when '1XG' %}
+      {% assign sort = 8 %}
+    {% when '2XG' %}
+      {% assign sort = 9 %}
+    {% when '3XG' %}
+      {% assign sort = 10 %}
+    {% when '4XG' %}
+      {% assign sort = 11 %}
+    {% when '5XG' %}
+      {% assign sort = 12 %}
+    {% when 'U' %}
+      {% assign sort = 13 %}
+    {% when 'UNICO' %}
+      {% assign sort = 14 %}
+  {% endcase %}
+
+  {% capture json_props %}
+    {{ json_props }},{
+      "value": "{{ value }}",
+      "sort": {{ sort }}
+    }
+  {% endcapture %}
+{% endfor %}
+
+{% assign sorted_props = json_props | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
+{% assign tamanhos = sorted_props | sort: 'sort' | map: 'value' %}
+
+{% getparam 'property2_values' as params_tamanhos %}
 
 {% if aggregations.properties.property2.size > 0 %}
   <div class="filtro tamanho">
     <strong>{{ i18n_filter_sizes }}</strong>
     
     <ul data-list-filters-tamanho>
-      {% for tamanho in tamanhos %}
-        {% if tamanho.value != '' %}
-          {% assign class_selected = '' %}
-          {% assign attr_selected = '' %}
+      {% if tamanhos.size > 0 %}
+        {% for tamanho in tamanhos %}
+          {% if tamanho != '' %}
 
-          {% if tamanho.value contains "[idioma]" %}
-            {% assign i18n_variant_values = tamanho.value | split: "[idioma]" %}
-            
-            {% assign attribute_value = i18n_variant_values[0] %}
-            
-            {% if language == "en" %}
-              {% assign attribute_value = i18n_variant_values[1] %}
-            {% elsif language == "es" %}
-              {% assign attribute_value = i18n_variant_values[2] %}
+            {% assign class_selected = '' %}
+            {% assign attr_selected = '' %}
+            {% if params_tamanhos contains tamanho %}
+              {% assign class_selected = 'selected' %}
+              {% assign attr_selected = 'checked' %}
             {% endif %}
-          {% else %}
-            {% assign attribute_value = tamanho.value %}
-          {% endif %}
-          
-          {% if params.tamanho contains tamanho.value %}
-            {% assign class_selected = 'selected' %}
-            {% assign attr_selected = 'checked' %}
-          {% endif %}
+              {{ html_filtro_tamanhos }}
+              <li class="{{ class_selected }}" data-filter-tamanho="{{ tamanho }}">
+                <input
+                  type="checkbox"
+                  name="property2_values[]"
+                  value="{{ tamanho }}"
+                  id="tamanho_{{ forloop.index0 }}"
+                  onChange="this.form.submit()"
+                  {{ attr_selected }}>
 
-          <li 
-            data-tamanho='{{ tamanho.value }}' 
-            class="{{ class_selected }}" 
-            data-filter-tamanho>
-            
-            <input 
-              type="checkbox" 
-              name="property2_values[]" 
-              value="{{ tamanho.value }}" 
-              id="tamanho_{{ forloop.index0 }}" 
-              onChange="this.form.submit()" 
-              {{ attr_selected }}>
-
-            <label for="tamanho_{{ forloop.index0 }}" ata-filter-tamanho="{{ tamanho.value }}" class="{{ class_selected }}">
-              {{ attribute_value }}
-            </label>
-          </li>
-        {% endif %}
-      {% endfor %}
+                <label for="tamanho_{{ forloop.index0 }}" class="label">
+                  <span class="mark"></span>
+                  <span class="text">{{ tamanho }}</span>
+                </label>
+              </li>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
     </ul>
   </div>
 {% endif %}

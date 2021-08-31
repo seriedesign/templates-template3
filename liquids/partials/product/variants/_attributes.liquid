@@ -1,5 +1,54 @@
 {% assign has_attributes = attributes | join: '' %}
 
+{% assign attributes = attributes | sort %}
+
+{% for prop in attributes %}
+  {% assign value = prop %}
+  {% assign sort = 0 %}
+
+  {% case value %}
+    {% when 'PP' %}
+      {% assign sort = 1 %}
+    {% when 'P' %}
+      {% assign sort = 2 %}
+    {% when 'M' %}
+      {% assign sort = 3 %}
+    {% when 'G' %}
+      {% assign sort = 4 %}
+    {% when 'GG' %}
+      {% assign sort = 5 %}
+    {% when 'XG' %}
+      {% assign sort = 6 %}
+    {% when 'XGG' %}
+      {% assign sort = 7 %}
+    {% when '1XG' %}
+      {% assign sort = 8 %}
+    {% when '2XG' %}
+      {% assign sort = 9 %}
+    {% when '3XG' %}
+      {% assign sort = 10 %}
+    {% when '4XG' %}
+      {% assign sort = 11 %}
+    {% when '5XG' %}
+      {% assign sort = 12 %}
+    {% when 'U' %}
+      {% assign sort = 13 %}
+    {% when 'UNICO' %}
+      {% assign sort = 14 %}
+  {% endcase %}
+
+  {% capture json_props %}
+    {{ json_props }},{
+      "value": "{{ value }}",
+      "sort": {{ sort }}
+    }
+  {% endcapture %}
+{% endfor %}
+
+{% assign sorted_props = json_props | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
+{% assign attributes = sorted_props | sort: 'sort' | map: 'value' %}
+
+
 {% if has_attributes and has_attributes != blank %}
   <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}" {% if attributes_index == 3 %} style="display: none" {% endif %}>
       
