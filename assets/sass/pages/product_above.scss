@@ -28,6 +28,7 @@ body {
     .wrapper-thumbs{
       width: calc(18% - 23px);
       margin-right: 23px;
+      height: 100vh;
       @include media('xs'){
         display: none;
       }

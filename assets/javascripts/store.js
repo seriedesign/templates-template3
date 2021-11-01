@@ -1002,6 +1002,7 @@ window.template_store = {
         spaceBetween: 0,
         watchOverflow: true,
         simulateTouch: false,
+        autoHeight: true,
         navigation: {
           nextEl: _this.$sliderProduct.parent().find('.button-next'),
           prevEl: _this.$sliderProduct.parent().find('.button-prev'),
