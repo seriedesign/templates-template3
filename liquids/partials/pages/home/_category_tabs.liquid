@@ -27,12 +27,14 @@
   {% endcapture %}
   {% capture html_produtos %}
     {{ html_produtos }}
-    {% load_products tag:menu.tag_id %}
-    {% for product in products %}
-      <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
-        {% render "partials/common/product_block", language: language, product: product %}
-      </div>
-    {% endfor %}
+    {% if menu.tag_id != blank %}
+      {% load_products tag:menu.tag_id %}
+      {% for product in products %}
+        <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
+          {% render "partials/common/product_block", language: language, product: product %}
+        </div>
+      {% endfor %}
+    {% endif %}
   {% endcapture %}  
 {% endfor %}
 

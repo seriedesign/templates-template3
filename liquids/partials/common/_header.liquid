@@ -5,7 +5,13 @@
         <a href="{{ home_url }}" aria-label="{{ current_shop.name }}">
           {% load_banners position: 'header_logo' %}  
           {% for banner in loaded_banners limit: 1 %}
-            <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+            {% if template == 'home' %}
+              <h1>
+                <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+              </h1>
+            {% else %}
+              <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+            {% endif %}
           {% endfor %}
         </a>
       </div>
