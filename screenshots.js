@@ -15,13 +15,13 @@ const options = {
 };
 
 const items = [
-  ['https://template3.vnda.com.br/', 'layout'],
-  ['https://template3.vnda.com.br/', 'home'],
-  ['https://template3.vnda.com.br/tag-1', 'tag'],
-  ['https://template3.vnda.com.br/produto/transpare-nt-needle-nome-em-ingles-nome-em-espanhol-5', 'produto'],
-  ['https://template3.vnda.com.br/p/default', 'default'],
-  ['https://template3.vnda.com.br/p/sobre', 'sobre'],
-  ['https://template3.vnda.com.br/p/atendimento', 'atendimento']
+  ['https://template3.vnda.dev/', 'layout'],
+  ['https://template3.vnda.dev/', 'home'],
+  ['https://template3.vnda.dev/tag-1', 'tag'],
+  ['https://template3.vnda.dev/produto/transpare-nt-needle-nome-em-ingles-nome-em-espanhol-5', 'produto'],
+  ['https://template3.vnda.dev/p/default', 'default'],
+  ['https://template3.vnda.dev/p/sobre', 'sobre'],
+  ['https://template3.vnda.dev/p/atendimento', 'atendimento']
 ];
 
 (async () => {
