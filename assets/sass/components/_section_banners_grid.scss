@@ -1,0 +1,113 @@
+.section-banners-grid {
+  margin: $margin-section 0;
+  .banners-wrapper {
+    margin-left: -5px;
+    margin-right: -5px;
+    @include media("xs") {
+      margin-left: 0px;
+      margin-right: 0px;
+    }
+  }
+  .banner {
+    width: 100%;
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    @include media("xs") {
+      margin-bottom: 15px;
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .image {
+      background-image: none;
+      width: 100%;
+
+      img {
+        width: 100%;
+      }
+    }
+
+    .content {
+      position: static;
+      width: 100%;
+      padding: 0 15px;
+      margin: 0;
+      @include media("xs") {
+        padding: 15px 0;
+      }
+
+      .title {
+        display: inline-block;
+        text-align: left;
+        position: relative;
+        text-transform: uppercase;
+        font-size: 34px;
+        line-height: 45px;
+        font-weight: 700;
+      }
+      .subtitle {
+        font-size: 14px;
+        line-height: 21px;
+        margin-bottom: 22px;
+        margin-top: 0;
+        letter-spacing: 1.8px;
+      }
+      .btn {
+        border: 1px solid $black;
+        background: $black;
+        color: $white;
+        padding: 13px 24px;
+        font-size: 14px;
+        line-height: 19px;
+        cursor: pointer;
+        width: fit-content;
+        display: block;
+        transition: 0.3s;
+        text-transform: uppercase;
+        &:hover {
+          background: 0 0;
+          color: $black;
+        }
+      }
+    }
+  }
+
+  @include media("xs") {
+    .banner {
+      flex-direction: column;
+    }
+  }
+
+  @include media("sm") {
+    .banner {
+      flex-direction: row;
+
+      &:nth-child(2n) {
+        flex-direction: row-reverse;
+      }
+
+      .image {
+        width: 66.6666666666%;
+      }
+
+      .content {
+        width: calc(33.33% - 100px);
+      }
+    }
+  }
+  @include media("sm-md") {
+    .banner {
+      .image {
+        width: 66.6666666666%;
+      }
+
+      .content {
+        width: calc(33.33% - 30px);
+      }
+    }
+  }
+}

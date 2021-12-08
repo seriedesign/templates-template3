@@ -12,10 +12,16 @@
   </div>
 {% endfor %}
 
-{% assign position = page.slug | prepend: 'page-' %}
-{% load_banners position: position %}
-{% for banner in loaded_banners %}
-  <div class="container content">
-    {{ banner.description }}
+<section class="custom-page">
+  <div class="section-heading container-fluid">
+    <h2 class="title">{{ page.title }}</h2>
   </div>
-{% endfor %}
+  <div class="container-fluid">
+    <div class="page-content">
+      {{ page.body }}
+    </div>
+  </div>
+  
+  {% assign position_grid = 'grid-' | append: page.slug %}
+  {% render 'partials/page/section_banners_grid', position: position_grid %}
+</section>
