@@ -873,7 +873,34 @@ window.template_store = {
     },
   },
   home: {
-    init: function () {      
+    setFullbanner: function () {
+      const fullbannerSections = document.querySelectorAll('[data-fullbanner]');      
+      fullbannerSections.forEach(section => {
+        const carousel = section.querySelector('.swiper');
+        const pagination = section.querySelector('.swiper-pagination');
+        const next = section.querySelector('.swiper-button-next');
+        const prev = section.querySelector('.swiper-button-prev');
+
+        const newFullbanner = new Swiper(carousel, {
+          slidesPerView: 1,
+          spaceBetween: 0,
+          watchOverflow: true,
+          navigation: {
+            nextEl: next,
+            prevEl: prev,
+            disabledClass: '-disabled'
+          },
+          pagination: {
+            el: pagination,
+            type: 'bullets',
+            clickable: true
+          },        
+        });
+      });     
+    },
+    init: function () {     
+      var _this = this;
+      _this.setFullbanner(); 
 
       $('.category-tabs .links a').on('click', function(e){
         e.preventDefault();
@@ -882,24 +909,6 @@ window.template_store = {
         var tag = $(this).attr('href');
         $('.category-tabs .item').removeClass('active');
         $('[data-link="'+ tag + '"]').addClass('active');
-      })
-
-      /* Sliders */
-
-      var fullbannerSwiper = new Swiper("#fullbanner-swiper", {
-        slidesPerView: 1,
-        speed: 0,
-        followFinger: false,
-        allowTouchMove: false,
-        watchOverflow: true,
-        pagination: {
-          el: '.swiper-pagination',
-          type: 'bullets',
-          clickable: true,
-          renderBullet: function (index, className) {
-            return '<span class="' + className + '">' + (index + 1) + '</span>';
-          }
-        }
       })
 
       var sliderSectionHome = new Swiper('#swiper-section', {
@@ -930,19 +939,6 @@ window.template_store = {
           },
         }
       })
-
-      /* Masonry grid */
-        
-      // var $grid = $('.grid').masonry({
-      //   // options
-      //   itemSelector: '.grid-item',
-      //   //columnWidth: '.grid-item',
-      //   percentPosition: true
-      // });
-
-      // $grid.imagesLoaded().progress( function() {
-      //   $grid.masonry('layout');
-      // });
     }
   },
   product: {
@@ -997,19 +993,19 @@ window.template_store = {
     setGallery: function () {
       var _this = this;
 
-      var gallery = new Swiper(_this.$sliderProduct, {
+      var gallery = new Swiper('.swiper[data-main-slider]', {
         slidesPerView: 1,
         spaceBetween: 0,
         watchOverflow: true,
         simulateTouch: false,
         autoHeight: true,
         navigation: {
-          nextEl: _this.$sliderProduct.parent().find('.button-next'),
-          prevEl: _this.$sliderProduct.parent().find('.button-prev'),
+          nextEl: '.wrapper-slider .button-next',
+          prevEl: '.wrapper-slider .button-prev',
         },
       });
 
-      var galleryThumbs = new Swiper(_this.$thumbsProduct, {
+      var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
         spaceBetween: 11,
         slidesPerView: 5,
         freeMode: true,
@@ -1019,8 +1015,8 @@ window.template_store = {
         watchOverflow: true,
         direction: 'vertical',
         navigation: {
-          nextEl: _this.$thumbsProduct.parent().find('.button-next'),
-          prevEl: _this.$thumbsProduct.parent().find('.button-prev'),
+          nextEl: '.wrapper-slider .button-next',
+          prevEl: '.wrapper-slider .button-prev',
         },
       })
 
@@ -1046,7 +1042,7 @@ window.template_store = {
       _this.setGallery();
       _this.submitNotify();
 
-      var galleryRelated = new Swiper('.produtos-relacionados .swiper-container', {
+      var galleryRelated = new Swiper('.produtos-relacionados .swiper', {
         slidesPerView: 2,
         spaceBetween: 20,
         watchOverflow: true,

@@ -124,7 +124,7 @@
         <div class="title">
           {{ tag.title }}
         </div>
-        <div class="content swiper-container">
+        <div class="content swiper">
           <div class="swiper-wrapper">
             {% load_products tag:tag.name %}
             {% for product in products %}

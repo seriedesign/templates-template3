@@ -1,47 +1,42 @@
-{% comment %}
-  Internacionalização.
-{% endcomment %}
-
-{% assign menu_home_products = "produtos-home" %}
-{% assign banner_category_tabs = "category-tabs" %}
-
-{% unless language == "pt-BR" %}
-  {% assign lang_code = language | prepend: "_" %}
-  
-  {% assign menu_home_products = menu_home_products | append: lang_code %}
-  {% assign banner_category_tabs = banner_category_tabs | append: lang_code %}
-{% endunless %}
-
-{% comment %}
-  Fim da Internacionalização.
-{% endcomment %}
-{% load_menus position: menu_home_products %}
-{% for menu in loaded_menus %}
-  {% assign primeiro = false %}
-  {% if forloop.first %}
-    {% assign primeiro = true %}
-  {% endif %}
-  {% capture html_links %}
-    {{ html_links }}
-    <a href="#{{ menu.tag_id }}" {% if primeiro %} class="active" {% endif %}>{{ menu.title }}</a>
-  {% endcapture %}
-  {% capture html_produtos %}
-    {{ html_produtos }}
-    {% if menu.tag_id != blank %}
-      {% load_products tag:menu.tag_id %}
-      {% for product in products %}
-        <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
-          {% render "partials/common/product_block", language: language, product: product %}
-        </div>
-      {% endfor %}
-    {% endif %}
-  {% endcapture %}  
-{% endfor %}
-
-{% assign html_produtos = html_produtos | strip %}
+{% comment %} Internacionalização. {% endcomment %}
+  {% assign menu_home_products = "produtos-home" %}
+  {% assign banner_category_tabs = "category-tabs" %}
+  {% unless language == "pt-BR" %}
+    {% assign lang_code = language | prepend: "_" %}
+    
+    {% assign menu_home_products = menu_home_products | append: lang_code %}
+    {% assign banner_category_tabs = banner_category_tabs | append: lang_code %}
+  {% endunless %}
+{% comment %} Fim da Internacionalização. {% endcomment %}
 
 {% load_banners position: banner_category_tabs %}
 {% for banner in loaded_banners %}
+
+  {% load_menus position: menu_home_products %}
+  {% for menu in loaded_menus %}
+    {% assign primeiro = false %}
+    {% if forloop.first %}
+      {% assign primeiro = true %}
+    {% endif %}
+    {% capture html_links %}
+      {{ html_links }}
+      <a href="#{{ menu.tag_id }}" {% if primeiro %} class="active" {% endif %}>{{ menu.title }}</a>
+    {% endcapture %}
+    {% capture html_produtos %}
+      {{ html_produtos }}
+      {% if menu.tag_id != blank %}
+        {% load_products tag:menu.tag_id %}
+        {% for product in products %}
+          <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
+            {% render "partials/common/product_block", language: language, product: product %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endcapture %}  
+  {% endfor %}
+
+  {% assign html_produtos = html_produtos | strip %}
+
   <section class="category-tabs container-fluid section">
     <div class="section-heading">
       <h2>{{ banner.subtitle }}</h2>

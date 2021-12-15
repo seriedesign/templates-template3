@@ -11,7 +11,8 @@ module.exports = {
     }},
     {'swiper': {
       'files': [
-        `${basePath}/swiper/js/swiper.min.js`
+        `${basePath}/swiper/swiper-bundle.min.js`,
+        `${basePath}/swiper/swiper-bundle.min.css`
       ]
     }},
     {'mmenu': {
