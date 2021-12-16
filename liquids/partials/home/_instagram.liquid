@@ -35,7 +35,7 @@
 {% endif %}
 
 {% comment %} ========== {% endcomment %}
-{% if html_instagram_posts != blank %}
+{% if environment != 'staging' %}
   <div class="instagram">
     {{ html_section_header }}
     <div class="content">
