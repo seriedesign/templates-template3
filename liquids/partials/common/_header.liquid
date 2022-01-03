@@ -1,18 +1,21 @@
+{% assign img_logo = 'https://via.placeholder.com/220x60' %}
+{% load_shop_images position: 'logo' %}
+{% if loaded_shop_images.size > 0 %}
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+{% endif %}
+
 <header class="header" id="header">
   <div class="middle container-fluid">  
     <div class="left">
       <div class="logo-box">
-        <a href="{{ home_url }}" aria-label="{{ current_shop.name }}">
-          {% load_banners position: 'header_logo' %}  
-          {% for banner in loaded_banners limit: 1 %}
-            {% if template == 'home' %}
-              <h1>
-                <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
-              </h1>
-            {% else %}
-              <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
-            {% endif %}
-          {% endfor %}
+        <a href="/" aria-label="{{ current_shop.name }}">
+          {% if template == 'home' %}
+            <h1>
+              <img src="{{ img_logo }}" alt="{{ current_shop.name }}" title="{{ current_shop.name }}" />
+            </h1>
+          {% else %}
+            <img src="{{ img_logo }}" alt="{{ current_shop.name }}" title="{{ current_shop.name }}" />
+          {% endif %}
         </a>
       </div>
     </div>
