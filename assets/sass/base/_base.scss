@@ -1,14 +1,11 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+html {
+  font-size: 16px;
 }
 
 body {
-  font-family: $font-primary;
-  background: $white;
-  overflow-x: hidden;
-  
+  font-family: $font-primary !important;
+  color: $accent-color;
+
   main {
     min-height: 70vh;
   }

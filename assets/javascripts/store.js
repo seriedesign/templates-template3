@@ -888,7 +888,6 @@ window.template_store = {
           navigation: {
             nextEl: next,
             prevEl: prev,
-            disabledClass: '-disabled'
           },
           pagination: {
             el: pagination,

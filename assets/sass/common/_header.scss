@@ -1,6 +1,14 @@
 .header {
   z-index: 10;
-  padding: 20px 0;
+  padding: 1.25rem 0;
+  position: sticky;
+  top: 0;
+  background-color: #ffffffc7;
+  transition: all 300ms ease;
+
+  &:hover {
+    background-color: white;
+  }
 
   .top {
     height: 40px;
@@ -59,11 +67,9 @@
               }
 
               .submenu-container {
-                background: $white;
                 opacity: 1;
                 visibility: visible;
-                transform: translateY(100%);
-
+                transform: translate(-4rem, 100%);
                 transition: visibility 250ms ease, opacity 250ms ease, transform 250ms ease-out;
               }
             }
@@ -77,6 +83,7 @@
               align-items: center;
               white-space: nowrap;
               font-size: 14px;
+              letter-spacing: 0.3px;
 
               &:after {
                 content: "";
@@ -104,15 +111,23 @@
             .submenu-container {
               z-index: 5;
               position: absolute;
-              bottom: 0;
-              transform: translateY(115%);
-              padding: 25px 20px 25px 20px;
-
+              bottom: -1.25rem;
+              transform: translate(-4rem, 105%);
+              padding: 1rem 4rem 3rem;
+              background: #f7f0ec;
               visibility: hidden;
               opacity: 0;
-              box-shadow: 0px 0px 10px 2px rgba(0,0,0,0.05);
-
               transition: visibility 250ms ease, opacity 250ms ease, transform 250ms ease-out;
+
+              &:before {
+                content: ' ';
+                display: block;
+                height: 1.25rem;
+                width: 100%;
+                position: absolute;
+                bottom: 100%;
+                left: 0;
+              }
 
               & > ul {
                 display: flex;
@@ -253,7 +268,7 @@
               position: relative;
               .count{
                 position: absolute;
-                background: $black;
+                background: $accent-color;
                 color: $white;
                 width: 15px;
                 height: 15px;
@@ -261,9 +276,9 @@
                 align-items: center;
                 justify-content: center;
                 border-radius: 50%;
-                font-size: 10px;
-                left: 65%;
-                top: -10px;
+                font-size: 8px;
+                left: 50%;
+                top: -8px;
               }
             }
 
