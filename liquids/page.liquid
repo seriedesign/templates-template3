@@ -3,11 +3,11 @@
   <link rel="stylesheet" type="text/css" href="/pages/page_above.css" inline>
 {% endbody %}
 
-{% if page.slug == 'atendimento' or page.slug == "support" or page.slug == "ayuda" %}
-  {% render 'partials/page/atendimento', page: page, language: language %}
-{% elsif page.slug == "sobre" or page.slug == "about" or page.slug == "acerca" %}
-  {% render "partials/page/sobre", page: page, language: language %}
+{% if page.slug == 'atendimento' %}
+  {% render 'partials/page/atendimento', page: page %}
+{% elsif page.slug == 'sobre' %}
+  {% render 'partials/page/sobre', page: page %}
 {% else %}
-  {% render "partials/page/default", page: page, language: language %}
+  {% render 'partials/page/default', page: page %}
 {% endif %}
 

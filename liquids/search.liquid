@@ -1,9 +1,11 @@
+
+{% getparam 'q' as params_q %}
+
 {% head %}
+  <title>Busca por {{ params_q }} - {{ current_shop.name }}</title>
   <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
-
-{% getparam 'q' as params_q %}
 
 {% assign per_page = 24 %}
 
