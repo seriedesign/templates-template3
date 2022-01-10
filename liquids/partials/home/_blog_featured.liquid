@@ -1,23 +1,5 @@
-{% comment %}
-  Internacionalização.
-{% endcomment %}
-
-{% assign banner_post = "post" %}
-{% assign banner_title_posts = "title-posts" %}
-
-{% unless language == "pt-BR" %}
-  {% assign lang_code = language | prepend: "_" %}
-  
-  {% assign banner_post = banner_post | append: lang_code %}
-  {% assign banner_title_posts = banner_title_posts | append: lang_code %}
-{% endunless %}
-
-{% comment %}
-  Fim da Internacionalização.
-{% endcomment %}
-
 {% capture html_posts %}
-  {% load_banners position: banner_post %}
+  {% load_banners position: 'post' %}
   {% for banner in loaded_banners limit: 3 %}
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
@@ -42,7 +24,7 @@
 {% if html_posts != '' %}
   <div class="posts section">
     <div class="container-fluid">
-      {% load_banners position: banner_title_posts %}        
+      {% load_banners position: 'title-posts' %}        
       {% for banner in loaded_banners  %}
         <div class="section-heading">
           <h2>{{ banner.subtitle }}</h2>

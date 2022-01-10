@@ -7,44 +7,45 @@ body {
   box-sizing: border-box;
 }
 
-.product-wrap{
+.product-wrap {
   display: flex;
   align-content: flex-start;
   justify-content: flex-start;
   padding-top: 21px;
 
-  @include media('xs'){
+  @include media('xs') {
     flex-direction: column;
   }
 
-  .product-images{
+  .product-images {
     width: 53%;
 
-    .wrapper-images{
+    .wrapper-images {
       display: flex;
-      justify-content: flex-start; 
+      justify-content: flex-start;
     }
 
-    .wrapper-thumbs{
+    .wrapper-thumbs {
       width: calc(18% - 23px);
       margin-right: 23px;
       height: 100vh;
-      @include media('xs'){
+
+      @include media('xs') {
         display: none;
       }
 
-      .swiper-vertical{
+      .swiper-vertical {
         height: 100%;
       }
 
-      .image-thumb{
+      .image-thumb {
         position: relative;
 
-        &.inactive{
+        &.inactive {
           display: none;
         }
 
-        img{
+        img {
           position: absolute;
           left: 0;
           width: 100%;
@@ -54,17 +55,18 @@ body {
         }
       }
     }
-    
-    .wrapper-slider{
+
+    .wrapper-slider {
       width: 82%;
       position: relative;
 
-      .video-container{
+      .video-container {
         padding-bottom: 138%;
         height: 0;
         overflow: hidden;
         position: relative;
-        iframe{
+
+        iframe {
           position: absolute;
           width: 100%;
           height: 100%;
@@ -74,29 +76,30 @@ body {
       }
     }
 
-    .button-prev, .button-next{
-      background:transparent;
+    .button-prev,
+    .button-next {
+      background: transparent;
       border: 0;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
       z-index: 9;
 
-      &.swiper-button-disabled{
+      &.swiper-button-disabled {
         display: none;
       }
 
-      svg{
+      svg {
         width: 50px;
         height: 50px;
       }
     }
-    
-    .button-prev{
+
+    .button-prev {
       left: 0;
     }
 
-    .button-next{
+    .button-next {
       right: 0;
     }
 
@@ -109,31 +112,32 @@ body {
     }
   }
 
-  .product-infos{
+  .product-infos {
     width: 48%;
 
-    @include media('xs'){
+    @include media('xs') {
       width: 100%;
     }
 
-    .infos-block{
+    .infos-block {
       padding: 0 50px;
 
-      @include media('xs'){
+      @include media('xs') {
         padding: 0;
         padding-top: 50px;
       }
 
-      .main-infos{
+      .main-infos {
         max-width: 375px;
         margin: 0 auto;
         padding: 75px 0;
-        @include media('xs'){
+
+        @include media('xs') {
           padding: 0;
         }
       }
 
-      .product-name{
+      .product-name {
         font-size: 34px;
         line-height: 45px;
         font-weight: bold;
@@ -143,36 +147,41 @@ body {
         text-transform: uppercase;
       }
 
-      .cmp-price-container{
-        .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+      .cmp-price-container {
+        .cmp-price-sold-out + .cmp-price-price,
+        .cmp-price-original-price-prefix,
+        .cmp-price-sale-price-prefix,
+        .cmp-price-slip-discount {
           display: none
         }
-        .cmp-price-original-price{
+  
+        .cmp-price-original-price {
           opacity: .7;
           font-size: 12px;
           text-decoration: line-through;
+          margin-right: 5px;
         }
       }
 
-      .description{ 
+      .description {
         font-size: 14px;
         font-weight: normal;
         line-height: 20px;
         margin-top: 22px;
         color: #363636;
 
-        ul{
+        ul {
           margin-top: 20px;
 
-          li{
+          li {
             list-style-position: inside;
             list-style-type: disc;
           }
         }
       }
 
-      .prod-option{
-        .inner{
+      .prod-option {
+        .inner {
           display: flex;
           align-items: center;
           justify-content: flex-start;
@@ -180,7 +189,7 @@ body {
           margin-bottom: 10px;
         }
 
-        .option-title{
+        .option-title {
           margin-top: 20px;
           font-size: 14px;
           line-height: 19px;
@@ -189,13 +198,13 @@ body {
           margin-bottom: 6px;
         }
 
-        input{
+        input {
           display: none;
 
-          &:checked + .label{
+          &:checked+.label {
             border: 2px solid $black;
 
-            .color{
+            .color {
               width: 29px !important;
               height: 29px !important;
               left: 1px;
@@ -204,7 +213,7 @@ body {
           }
         }
 
-        .label{
+        .label {
           width: 35px;
           height: 35px;
           display: flex;
@@ -215,7 +224,7 @@ body {
           margin-bottom: 10px;
           font-size: 12px;
           position: relative;
-          
+
           .color {
             position: absolute;
             left: 0;
@@ -225,8 +234,8 @@ body {
             display: flex;
             align-items: stretch;
             justify-content: flex-start;
-  
-            & > span {
+
+            &>span {
               display: block;
               height: 100%;
               width: 100%;
@@ -246,14 +255,14 @@ body {
         text-decoration: none;
       }
 
-      .actions{
+      .actions {
         display: flex;
         align-content: center;
         justify-content: flex-start;
         margin-bottom: 20px;
         margin-top: 35px;
 
-        .quantity{
+        .quantity {
           font-weight: bold;
           font-size: 15px;
           line-height: 50px;
@@ -263,19 +272,20 @@ body {
           justify-content: space-around;
           width: calc(50% - 7.5px);
           border-bottom: 1px solid $black;
-          @include media('xs'){
+
+          @include media('xs') {
             width: calc(30% - 7.5px);
           }
 
-          span{
+          span {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 10px;
             cursor: pointer;
           }
-          
-          input{
+
+          input {
             background: transparent;
             border: 0;
             text-align: center;
@@ -283,10 +293,10 @@ body {
           }
         }
 
-        .add-to-cart-button{
+        .add-to-cart-button {
           border: 1px solid $black;
-          background:$black;
-          color:$white;
+          background: $black;
+          color: $white;
           padding: 16px 0px;
           font-size: 14px;
           line-height: 19px;
@@ -294,17 +304,19 @@ body {
           transition: .3s;
           width: calc(50% - 7.5px);
           text-transform: uppercase;
-          @include media('xs'){
+
+          @include media('xs') {
             width: calc(70% - 7.5px);
           }
 
-          &:hover{
+          &:hover {
             background: transparent;
             color: $black;
           }
         }
       }
-      .ref{
+
+      .ref {
         font-size: 11px;
         line-height: 15px;
         text-transform: uppercase;

@@ -22,32 +22,6 @@ texts['pt-BR'] = {
   }
 };
 
-texts['en'] = {
-  quantity: 'quantity',
-  price: 'price',
-  cart_empty: 'Your cart is empty',
-  go_product: 'Go to the product page',
-  btn_edit_cart: 'Edit order',
-  btn_checkout: 'Checkout',
-  btn_success: 'Added!',
-  errorsTxt: {
-    withoutSku: 'Select an attribute.'
-  }
-};
-
-texts['es'] = {
-  quantity: 'cantidad',
-  price: 'precio',
-  cart_empty: 'Su carrito esta vacio',
-  go_product: 'Ir a la página del producto',
-  btn_edit_cart: 'Editar orden',
-  btn_checkout: 'Pagar',
-  btn_success: 'Agregado',
-  errorsTxt: {
-    withoutSku: 'Selecciona un atributo'
-  }
-};
-
 function getText (key, subKey) {
   if (typeof subKey == 'undefined') {
     return texts[language][key];
@@ -186,40 +160,6 @@ window.store = {
       }
     }
   },
-  addItemResultDefaultAssinatura: function (_$form, _typeResult, _result, _$boxResponse) {
-    var _this = this;
-    if (_typeResult == 'produto-adicionado') {
-      var $btnComprar = _$form.find(_this.config.selectorBtnBuyAssinatura);
-
-      $btnComprar.addClass('success').html('Adicionado!');
-
-      setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
-        $btnComprar.removeClass('success').html($btnComprar.data('text-available'));
-      }, 3500);
-
-      setTimeout(function () {
-        window.location.href = urlAssinaturaCart;
-      }, 150);
-
-    } else if (_typeResult == 'erro-adicionar') {
-      if (typeof _result == 'object') {
-        var errorText = _result;
-      } else {
-        var errorText = JSON.parse(_result);
-      }
-
-      if (typeof (_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        //console.info(errorText);
-
-        _$boxResponse.addClass('error');
-        _$boxResponse.removeClass('success');
-
-        _$boxResponse.find('span').html(errorText.error);
-        _$boxResponse.slideDown(350);
-      }
-    }
-  },
   addItem: function (_$form, _$parent, addItemResult) {
     var _this = this;
     var $btnComprar = _$parent.find('[data-action="add-cart"]');
@@ -268,70 +208,6 @@ window.store = {
         //console.log("complete");
         $btnComprar.removeClass('adding');
       });
-    }
-  },
-  addItemAssinatura: function (_$form, _$parent, addItemResult) {
-    var _this = this;
-    var $btnComprar = _$parent.find(store.config.selectorBtnBuyAssinatura);
-    var url = urlAssinaturaCartAdd;
-    var form = _$form.serialize();
-    var $boxResponse = _$parent.find(store.config.selectorFormProductAssinatura + ' .msg-response:not(.resp-validate)');
-    var data = {};
-
-    data.subscription_item = {
-      quantity: _$form.find('[name="quantity"]').val(),
-      sku: _$form.find('[name="sku"]').val(),
-      extra: {
-        vindi_plan_id: _$form.find('[name="extra[vindi_plan_id]"]').val()
-      }
-    }
-
-    //console.info('addItemAssinatura');
-    //console.info('addItemAssinatura', data);
-    //console.info('addItemAssinatura', JSON.stringify(data));
-
-    if (!$btnComprar.hasClass('adding')) {
-      $.ajax({
-        url: url,
-        type: 'POST',
-        // dataType: 'json',
-        contentType: 'application/json',
-        data: JSON.stringify(data),
-        xhrFields: { withCredentials: true },
-        beforeSend: function () {
-          $btnComprar.addClass('adding');
-        }
-      })
-        .done(function (resp) {
-          //console.log("success");
-          //console.info(resp);
-
-          if (typeof template_store.addItemResult == 'function') {
-            template_store.addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
-          } else {
-            template_store.addItemResultDefaultAssinatura(_$form, 'produto-adicionado', resp, $boxResponse);
-          }
-        })
-        .fail(function (xhr, status, error) {
-          //console.log("error");
-          //console.error(xhr);
-          //console.error(status);
-          //console.error(error);
-
-          var resp = {
-            error: 'Houve um problema ao adicionar. Tente mais tarde ou entre em contato.',
-          }
-
-          if (typeof template_store.addItemResult == 'function') {
-            template_store.addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
-          } else {
-            template_store.addItemResultDefaultAssinatura(_$form, 'erro-adicionar', resp, $boxResponse);
-          }
-        })
-        .always(function () {
-          //console.log("complete");
-          $btnComprar.removeClass('adding');
-        });
     }
   },
   deleteItem: function (_itemId, _$item, removeItemResult) {
@@ -897,19 +773,7 @@ window.template_store = {
         });
       });     
     },
-    init: function () {     
-      var _this = this;
-      _this.setFullbanner(); 
-
-      $('.category-tabs .links a').on('click', function(e){
-        e.preventDefault();
-        $('.category-tabs .links a').removeClass('active');
-        $(this).addClass('active');
-        var tag = $(this).attr('href');
-        $('.category-tabs .item').removeClass('active');
-        $('[data-link="'+ tag + '"]').addClass('active');
-      })
-
+    setSliderHome: function () {
       var sliderSectionHome = new Swiper('#swiper-section', {
         loop: false,
         slidesPerView: 1.7,
@@ -937,6 +801,20 @@ window.template_store = {
             spaceBetween: 40,
           },
         }
+      })
+    },
+    init: function () {     
+      var _this = this;
+      _this.setFullbanner();
+      window.addEventListener('load', _this.setSliderHome);
+
+      $('.category-tabs .links a').on('click', function(e){
+        e.preventDefault();
+        $('.category-tabs .links a').removeClass('active');
+        $(this).addClass('active');
+        var tag = $(this).attr('href');
+        $('.category-tabs .item').removeClass('active');
+        $('[data-link="'+ tag + '"]').addClass('active');
       })
     }
   },
@@ -1034,13 +912,7 @@ window.template_store = {
         template_store.submitFormNotify($(this));
       });
     },
-    init: function () {
-      var _this = this;
-
-      _this.showFirstImages();
-      _this.setGallery();
-      _this.submitNotify();
-
+    setRelateds: function () {
       var galleryRelated = new Swiper('.produtos-relacionados .swiper', {
         slidesPerView: 2,
         spaceBetween: 20,
@@ -1060,11 +932,18 @@ window.template_store = {
             slidesPerView: 3
           },
           1024: {
-            slidesPerView: 3
+            slidesPerView: 4
           },
         }
       })
+    },
+    init: function () {
+      var _this = this;
 
+      _this.showFirstImages();
+      _this.setGallery();
+      _this.submitNotify();
+      _this.setRelateds();
 
       $('.tabs .titulo').on('click', function(){
         var id = $(this).data('content');
@@ -1260,6 +1139,5 @@ $(function (){
     template_store.login.init();
   }
 });
-
 
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');

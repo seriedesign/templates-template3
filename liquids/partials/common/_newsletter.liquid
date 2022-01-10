@@ -57,10 +57,7 @@
   {% endcapture %}
 {% endfor %}
 
-{% comment %} ========== {% endcomment %}
-
 {% if html_inner_popup %}
-
   <div class="popup-newsletter hide" id="popup-newsletter" data-popup-newsletter data-updated-at="{{ banner_updated }}">
     <div class="overlay-popup close"></div>
     
@@ -82,8 +79,6 @@
   </div>
 {% endif %}
 
-{% comment %} ========== {% endcomment %}
-
 <script>
   function showPromoCode() {
     {% if promo_code != '' %}
@@ -97,9 +92,10 @@
     {% endif %}
   }
 
-  $(window).on('load', function() {
+  window.addEventListener('load', function(){
     var $boxPopupStore = $('[data-popup-newsletter]');
     var dateUpdated = $boxPopupStore.data('updated-at');
+    console.log('teste');
 
     function showPopupNewsletter () {
       $boxPopupStore.removeClass('hide');
@@ -123,5 +119,5 @@
         closePopupNewsletter();
       }
     });
-  });
+  })
 </script>

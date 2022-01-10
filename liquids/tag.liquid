@@ -17,110 +17,43 @@
   {% assign min = params_price | split:'-'| first %}
 {% endif %}
 
-
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort min_price:min max_price:max %}
-
-{% capture html_products %}
-  {% for product in products %}
-    {% render "partials/common/product_block", language: language, product: product %}
-  {% endfor %}
-{% endcapture %}
-
-{% comment %}
-  Internacionalização: textos estáticos
-{% endcomment %}
-
-{% assign text_home = "Home" %}
-{% assign text_filter_trigger = "+ Filtrar" %}
-{% assign text_products_found = "produtos encontrados" %}
-{% assign text_no_products_found = "Não encontramos nenhum produto :/" %}
-
-{% if language == "en" %}
-  {% assign text_home = "Home" %}
-  {% assign text_filter_trigger = "+ Filter" %}
-  {% assign text_products_found = "products found" %}
-  {% assign text_no_products_found = "No products found :/" %}
-{% elsif language == "es" %}
-  {% assign text_home = "Inicio" %}
-  {% assign text_filter_trigger = "+ Filtro" %}
-  {% assign text_products_found = "productos encontrados" %}
-  {% assign text_no_products_found = "No encontramos ningún producto. :/" %}
-{% endif %}
-
-{% comment %}
-  Internacionalização: nome de tags
-{% endcomment %}
-
-{% assign tag_title = tag.title %}
-
-{% if tag.title contains "|" %}
-  {% assign i18n_tag_titles = tag.title | split: "|" %}
-  
-  {% assign tag_title = i18n_tag_titles[0] %}
-  
-  {% if language == "en" %}
-    {% assign tag_title = i18n_tag_titles[1] %}
-  {% elsif language == "es" %}
-    {% assign tag_title = i18_tag_titles[2] %}
-  {% endif %}
-{% endif %}
-
-{% if parent_tag %}
-  {% assign parent_tag_title = parent_tag.title %}
-  
-  {% if parent_tag.title contains "|" %}
-    {% assign i18n_parent_tag_titles = parent_tag.title | split: "|" %}
-    
-    {% assign parent_tag_title = i18n_parent_tag_titles[0] %}
-    
-    {% if language == "en" %}
-      {% assign parent_tag_title = i18n_parent_tag_titles[1] %}
-    {% elsif language == "en" %}
-      {% assign parent_tag_title = i18n_parent_tag_titles[2] %}
-    {% endif %}
-    
-  {% endif %}
-{% endif %}
-
-{% comment %}
-  Fim da Internacionalização
-{% endcomment %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort min_price: min max_price: max %}
 
 <div class="section-list-products">
   <div class="topo-tag">
-    {% if tag_title != blank %}
+    {% if tag.title != blank %}
       <div class="title">
-        <h2>{{ tag_title }}</h2>
+        <h2>{{ tag.title }}</h2>
       </div>
     {% endif %}
     {% if tag.image_url != nil %} 
-      <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag_title }}">
+      <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}" />
     {% endif %}
   </div>
-  
+
   <div class="filter">
     <div class="container-fluid">
       <p class="product-count">
-        <span>{{ pagination.count }}</span> {{ text_products_found }}
+        <span>{{ pagination.count }}</span> produtos encontrados
       </p>
       <div class="open-filter">
-        {{ text_filter_trigger }}
+        Filtrar +
       </div>
     </div>
   </div>
-  
-  {% render 'partials/tag/filter', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, language
-  : language %}
-  
+
+  {% render 'partials/tag/filter', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
+
   <div class="container-fluid product-list-content">
     <div class="products-wrapper">
       <div class="list-products">
-        {{ html_products }}
+        {% render 'partials/common/product_block' for products as product %}
         {% if products.size < 1 %}
-          <p class="without-products">{{ text_no_products_found }}</p>
+          <p class="without-products">Não encontramos nenhum produto.</p>
         {% endif %}
       </div>
     </div>
   </div>
-  {% render 'partials/tag/pagination', pagination: pagination, language: language %}
+
+  {% render 'partials/tag/pagination', pagination: pagination %}
 </div>

@@ -1,28 +1,6 @@
 {% for tag in product.tags %}
   {% if tag.type contains "flag" %}
 
-  {% comment %}
-    Internacionalização: título da flag
-  {% endcomment %}
-
-  {% assign tag_title = tag.title %}
-
-  {% if tag.title contains "|" %}
-    {% assign i18n_tag_titles = tag.title | split: "|" %}
-
-    {% if language == "en" %}
-      {% assign tag_title = i18n_tag_titles[1] %}
-    {% elsif language == "es" %}
-      {% assign tag_title = i18n_tag_titles[2] %}
-    {% else %}
-      {% assign tag_title = i18n_tag_titles[0] %}
-    {% endif %}
-  {% endif %}
-
-  {% comment %}
-    Fim da internacionalização.
-  {% endcomment %}
-
     {% assign text_color = '' %}
     {% assign background_color = '' %}
     {% assign position = 'topo direita' %}
@@ -51,9 +29,9 @@
 
     <div class="flag {{ position }} {{ is_img }}" {% unless tag.image_url %}{{ style }}{% endunless %}>
       {% if tag.image_url and tag.image_url != '' %}
-        <img class="lazy" data-src="{{ tag.image_url | resize: '80x' }}" alt="{{ tag_title }}">
+        <img class="lazy" data-src="{{ tag.image_url | resize: '80x' }}" alt="{{ tag_title }}" />
       {% else %}
-        <span>{{ tag_title }}</span>
+        <span>{{ tag.title }}</span>
       {% endif %}
     </div>
     {% break %}

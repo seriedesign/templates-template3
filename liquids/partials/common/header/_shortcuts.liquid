@@ -1,28 +1,3 @@
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign text_search = "Buscar" %}
-{% assign text_account = "Conta" %}
-{% assign text_cart = "Carrinho de Compras" %}
-{% assign text_menu = "Menu" %}
-
-{% if language == "en" %}
-  {% assign text_search = "Search" %}
-  {% assign text_account = "Account" %}
-  {% assign text_cart = "Cart" %}
-  {% assign text_menu = "Menu" %}
-{% elsif language == "es" %}
-  {% assign text_search = "Buscar" %}
-  {% assign text_account = "Cuenta" %}
-  {% assign text_cart = "Carrito de compras" %}
-  {% assign text_menu = "Menú" %}
-{% endif %}
-
-{% comment %}
-  Fim da internacionalização
-{% endcomment %}
-
 <nav class="shortcuts">
   <ul class="menu">
     <li class="item">
@@ -33,7 +8,7 @@
       </a>
     </li>
     <li class="item account">
-      <a href="{{ account_url }}" id="toggle-side-menu" aria-label="{{ text_account }}">
+      <a href="{{ account_url }}" id="toggle-side-menu" aria-label="Conta">
         <svg>
           <use href="#icon-account" />
         </svg>
@@ -44,11 +19,11 @@
         <svg viewBox="0 0 20 20">
           <use href="#icon-cart" />
         </svg>
-        <span class="count" data-cart-count data-cart-item-text data-cart-count-attr>0</span>
+        <span class="count" data-cart-count data-cart-count-attr>0</span>
       </span>
     </li>
     <li class="item abre-menu">
-      <a href="#" id="toggle-side-menu" aria-label="{{ text_menu }}" data-action="open-menu-mobile">
+      <a href="#" id="toggle-side-menu" aria-label="Abrir Menu" data-action="open-menu-mobile">
         <svg viewBox="0 0 20 20">
           <use href="#icon-side-menu" />
         </svg>

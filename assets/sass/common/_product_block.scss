@@ -3,17 +3,17 @@
   display: flex;
   flex-direction: column;
 
-  &:hover{
-    .product-top{
+  &:hover {
+    .product-top {
       filter: brightness(.9);
 
-      .buy{
+      .buy {
         bottom: 30px;
       }
 
-      .img-container{
-        img{
-          &:nth-child(2){
+      .img-container {
+        img {
+          &:nth-child(2) {
             opacity: 1;
           }
         }
@@ -26,7 +26,7 @@
     overflow: hidden;
     transition: .3s;
 
-    .buy{
+    .buy {
       position: absolute;
       bottom: -60px;
       text-align: center;
@@ -43,7 +43,7 @@
       left: 50%;
       transform: translateX(-50%);
     }
-    
+
 
     .images {
       position: relative;
@@ -59,16 +59,16 @@
         height: 100%;
         margin: 0;
         transition: opacity 100ms ease;
-  
+
         &:nth-child(2) {
           opacity: 0;
         }
-  
+
         .lazyload-container {
           height: 100%;
           width: 100%;
         }
-  
+
         img {
           display: block;
           width: 100%;
@@ -81,21 +81,27 @@
 
   .product-bottom {
     padding-top: 10px;
+
     .name {
-      font-weight: medium;
       margin-bottom: 12px;
-      font-size: 16px;
-      line-height: 21px;
+      font-size: 1rem;
+      min-height: 2.6rem;
+      line-height: 1.3rem;
     }
-    
-    .cmp-price-container{
-      .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+
+    .cmp-price-container {
+      .cmp-price-sold-out + .cmp-price-price,
+      .cmp-price-original-price-prefix,
+      .cmp-price-sale-price-prefix,
+      .cmp-price-slip-discount {
         display: none
       }
-      .cmp-price-original-price{
+
+      .cmp-price-original-price {
         opacity: .7;
         font-size: 12px;
         text-decoration: line-through;
+        margin-right: 5px;
       }
     }
   }

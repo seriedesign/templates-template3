@@ -50,14 +50,15 @@
   
   <div class="wrapper" id="wrapper">
     {% render "partials/common/icons" %}
-    {% render "partials/common/header", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop, language: language %}
-    {% render "partials/common/search_container", language: language, search_url: search_url %}
+    {% render "partials/common/header", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop %}
+    {% render "partials/common/search_container", search_url: search_url %}
 
     <main>
       {{ yield }}
     </main>
-    {% render "partials/common/footer", current_shop: current_shop, language: language %}
+    {% render "partials/common/footer", current_shop: current_shop %}
   </div>
+  {% render "partials/common/newsletter", current_shop: current_shop %}
 
   {% load_banners position: 'frete-gratis' %}
 
@@ -90,6 +91,7 @@
   <script src="{{ 'swiper-bundle.min.js' | javascript_path }}"></script>
   <script src="{{ 'mmenu.js' | javascript_path }}"></script>  
   <script src="{{ 'store.js' | javascript_path }}"></script>
+  <script async src="{{ 'price.v4.js' | component_path }}"></script>
   
   {{ content_for_body }}
 
@@ -120,7 +122,7 @@
   </script>
   <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
 
-  {% render "partials/common/newsletter", language: language, current_shop: current_shop %}
+  
 
 </body>
 </html>

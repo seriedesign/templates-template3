@@ -1,54 +1,13 @@
 {% gtm product_impression: product %}
 
-{% comment %}
-  Internacionalização: Textos estáticos
-{% endcomment %}
-{% assign i18n_text_buy = "Comprar" %}
-{% assign i18n_text_unavailable = "Produto indisponível" %}
-
-{% if language == "en" %}
-  {% assign i18n_text_buy = "Add to cart" %}
-  {% assign i18n_text_unavailable = "Out of stock" %}
-{% elsif language == "es" %}
-  {% assign i18n_text_buy = "Comprar" %}
-  {% assign i18n_text_unavailable = "Agotado" %}
-{% endif %}
-
-{% comment %}
-  Internacionalização: Nome do produto
-{% endcomment %}
-{% assign product_name = product.name %}
-
-{% if product.name contains "|" %}
-  {% assign i18n_product_names = product.name | split: "|" %}
-
-  {% if language == "en" %}
-    {% assign product_name = i18n_product_names[1] %}
-  {% elsif language == "es" %}
-    {% assign product_name = i18n_product_names[2] %}
-  {% else %}
-    {% assign product_name = i18n_product_names[0] %}
-  {% endif %}
-{% endif %}
-
-{% comment %}
-  Fim da internacionalização.
-{% endcomment %}
-
 {% assign class_sold_out = '' %}
 {% unless product.available %}
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-{% assign has_img = false %}
-{% assign img_quantity = 0 %}
-
-{% assign html_images_product = '' %}
 {% assign image_urls = product.images | map: 'url' | uniq %}
 
 {% capture html_images_product %}
-  {{ html_images_product }}
-  
   {% for image in image_urls limit: 1 %}
     {% capture srcset_image %}
       {{ image | resize: '700x' }} 800w,
@@ -99,21 +58,25 @@
 
       <div class="buy">
         {% if product.available %}
-          {{ i18n_text_buy }}
+          Comprar
         {% else %}
-          {{ i18n_text_unavailable }}
+          Esgotado
         {% endif %}
       </div>
     </a>
   </div>
 
   <div class="product-bottom">
-    <a href="{{product.url}}"><h1 class="name">{{ product_name }}</h1></a>
-    {% component_price
-      version: "v3"
-      product_id: product.id
-      show_installments_without_interest: true
-      show_installments_with_interest: true
-    %}
+    <a href="{{product.url}}"><h1 class="name">{{ product.name }}</h1></a>
+    <div data-was-processed="false" 
+      data-sku="" data-init-price=
+      '{ 
+        "productId": {{ product.id }}, 
+        "showInstallmentsWithoutInterest": true, 
+        "showInstallmentsWithInterest": true, 
+        "percentDiscountOnSlip": 15, 
+        "mode": "short" 
+      }'
+    ></div>
   </div>
 </article>

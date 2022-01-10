@@ -1,20 +1,4 @@
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign banner_quote = "quote" %}
-
-{% unless language == "pt-BR" %}
-  {% assign lang_code = language | prepend: "_" %}
-  
-  {% assign banner_quote = banner_quote | append: lang_code %}
-{% endunless %}
-
-{% comment %}
-  Fim da internacionalização.
-{% endcomment %}
-
-{% load_banners position: banner_quote %}
+{% load_banners position: 'quote' %}
 {% for banner in loaded_banners %}
   <div class="quote">
     <div class="container-fluid">

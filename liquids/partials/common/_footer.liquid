@@ -1,34 +1,16 @@
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign banner_logo_branco = "logo-branco" %}
-{% assign banner_infos_footer = "infos-footer" %}
-{% assign menu_footer = "footer" %}
-
-{% unless language == "pt-BR" %}
-  {% assign banner_logo_branco = banner_logo_branco | append: "_" | append: language %}
-  {% assign banner_infos_footer = banner_infos_footer | append: "_" | append: language %}
-  {% assign menu_footer = menu_footer | append: "_" | append: language %}
-{% endunless %}
-
-{% comment %}
-  Fim da internacionalização.
-{% endcomment %}
-
 <footer class="footer" id="footer">
   <div class="container-fluid">
     <div class="column">
-      {% load_banners position: banner_logo_branco %}
+      {% load_banners position: 'logo-branco' %}
       {% for banner in loaded_banners limit: 1 %}
         <div class="logo">
           <a href="{{ home_url }}">
-            <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}">
+            <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
           </a>
         </div>      
       {% endfor %}
 
-      {% load_banners position: banner_infos_footer %}
+      {% load_banners position: 'infos-footer' %}
       {% for banner in loaded_banners limit: 1 %}
         <div class="info">
           {{ banner.description }}
@@ -37,7 +19,7 @@
 
       {% render 'partials/components/social' %}
     </div>
-    {% load_menus position: menu_footer %}
+    {% load_menus position: 'footer' %}
     {% for menu in loaded_menus %}
       <div class="column">
         <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
@@ -50,6 +32,6 @@
     {% endfor %}
   </div>
   <div class="ass-vnda">
-    <a href="https://www.vnda.com.br/" target="_blank">Vnda - Tecnologia em Ecommerce</a>
+    <a href="//www.vnda.com.br" target="_blank" rel="noopener">Vnda - Tecnologia em E-commerce</a>
   </div>
 </footer>

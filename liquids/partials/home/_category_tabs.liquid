@@ -1,18 +1,7 @@
-{% comment %} Internacionalização. {% endcomment %}
-  {% assign menu_home_products = "produtos-home" %}
-  {% assign banner_category_tabs = "category-tabs" %}
-  {% unless language == "pt-BR" %}
-    {% assign lang_code = language | prepend: "_" %}
-    
-    {% assign menu_home_products = menu_home_products | append: lang_code %}
-    {% assign banner_category_tabs = banner_category_tabs | append: lang_code %}
-  {% endunless %}
-{% comment %} Fim da Internacionalização. {% endcomment %}
-
-{% load_banners position: banner_category_tabs %}
+{% load_banners position: 'category-tabs' %}
 {% for banner in loaded_banners %}
 
-  {% load_menus position: menu_home_products %}
+  {% load_menus position: 'produtos-home' %}
   {% for menu in loaded_menus %}
     {% assign primeiro = false %}
     {% if forloop.first %}
@@ -28,7 +17,7 @@
         {% load_products tag:menu.tag_id %}
         {% for product in products %}
           <div class="item {% if primeiro %}active{% endif %}" data-link="#{{ menu.tag_id }}">
-            {% render "partials/common/product_block", language: language, product: product %}
+            {% render "partials/common/product_block", product: product %}
           </div>
         {% endfor %}
       {% endif %}

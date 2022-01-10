@@ -1,9 +1,3 @@
-{% assign html_fullbanner = '' %}
-
-{% if language == "en" %}
-  {% assign position = position | append: "_en" %}
-{% endif %}
-
 {% load_banners position: position %}
 {% for banner in loaded_banners %}
   {% assign target = '' %}

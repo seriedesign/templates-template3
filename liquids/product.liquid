@@ -26,12 +26,10 @@
       textClickZoomHint: 'Dois toques para o zoom'
     };
   </script>
-  <script src="{{ 'zoom.js' | javascript_path }}"></script>
+  <script async src="{{ 'zoom.js' | javascript_path }}"></script>
 {% endbody %}
 
 {% assign current_product = product %}
-
-{% comment %} Pega as tags principais do produto {% endcomment %}
 {% assign tag_medidas = false %}
 
 {% for tag in product.tags %}
@@ -40,23 +38,7 @@
   {% endif %}
 {% endfor %}
 
-{% comment %}
-  i18n: Descrição do Produto
-{% endcomment %}
-
 {% assign product_description = product.description %}
-
-{% if product.description contains "[idioma]" %}
-  {% assign i18n_product_descriptions = product.description | split: "[idioma]" %}
-
-  {% assign product_description = i18n_product_descriptions[0] %}
-
-  {% if language == "en" %}
-    {% assign product_description = i18n_product_descriptions[1] %}
-  {% elsif language == "es" %}
-    {% assign product_description = i18n_product_descriptions[2] %}
-  {% endif %}
-{% endif %}
 
 {% assign tabs = '' %}
 {% assign content = '' %}
@@ -97,11 +79,11 @@
   <div class="product-wrap">
 
     <div class="product-images" data-product-images>
-      {% render 'partials/product/images/images', product: product, language: language %}
+      {% render 'partials/product/images/images', product: product %}
     </div>
 
     <div class="product-infos">
-      {% render 'partials/product/infos/infos', product: product, descricao: descricao, language: language, tag_medidas: tag_medidas %}
+      {% render 'partials/product/infos/infos', product: product, descricao: descricao, tag_medidas: tag_medidas %}
     </div>
 
   </div>
@@ -117,6 +99,7 @@
     </div>
   {% endif %}
 </div>
+
 {% for tag in product.tags %}
   {% if tag.type == "relacionado" %}
     <div class="produtos-relacionados">
@@ -129,7 +112,7 @@
             {% load_products tag:tag.name %}
             {% for product in products %}
               <div class="swiper-slide">
-                {% render "partials/common/product_block", language: language, product: product %}
+                {% render "partials/common/product_block", product: product %}
               </div>
             {% endfor %}
           </div>
@@ -139,5 +122,4 @@
   {% endif %}  
 {% endfor %}
 
-{% render 'partials/product/popup_guia_medidas', language: language, product: product, tag_medidas: tag_medidas %}
-
+{% render 'partials/product/popup_guia_medidas', product: product, tag_medidas: tag_medidas %}

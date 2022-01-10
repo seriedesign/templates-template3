@@ -9,63 +9,23 @@
 
 {% assign per_page = 24 %}
 
-{% load_products q:params_q per_page: per_page %}
-
-{% capture html_products %}
-  {% for product in products %}
-    {% render "partials/common/product_block", language: language, product: product %}
-  {% endfor %}
-{% endcapture %}
-
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign text_home = "Home" %}
-{% assign text_products_found = "produtos encontrados" %}
-{% assign text_no_products_found = "Não encontramos nenhum produto :/" %}
-{% assign text_search = "Busca por:" %}
-
-{% if language == "en" %}
-  {% assign text_home = "Home" %}
-  {% assign text_products_found = "products found" %}
-  {% assign text_no_products_found = "No products found :/" %}
-  {% assign text_search = "Search Results for:" %}
-{% elsif language == "es" %}
-  {% assign text_home = "Inicio" %}
-  {% assign text_products_found = "productos encontrados" %}
-  {% assign text_no_products_found = "No encontramos ningún producto. :/" %}
-  {% assign text_search = "Resultados de búsqueda para:" %}
-{% endif %}
-
-{% comment %}
-  Fim da Internacionalização
-{% endcomment %}
+{% load_products q: params_q per_page: per_page %}
 
 <div class="section-list-products">
-  <div class="topo-tag">
-    {% if params_q != blank %}
-      <div class="title">
-        <h2>{{ text_search }} {{ params_q }}</h2>
-      </div>
-    {% endif %}
-  </div>
-  <div class="filter">
-    <div class="container">
-      <p class="product-count">
-        {{ pagination.count }} {{ text_products_found }}
-      </p>
+  <div class="topo-tag container">
+    <div class="title">
+      <h2>Busca por: {{ params_q }}</h2>
     </div>
   </div>
   <div class="container product-list-content">
     <div class="products-wrapper">
       <div class="list-products">
-        {{ html_products }}
+        {% render 'partials/common/product_block' for products as product %}
         {% if products.size < 1 %}
-          <p class="without-products">{{ text_no_products_found }}</p>
+          <p class="without-products">Não encontramos nenhum produto.</p>
         {% endif %}
       </div>
     </div>
   </div>
-  {% render 'partials/tag/pagination', pagination: pagination, language: language %}
+  {% render 'partials/tag/pagination', pagination: pagination %}
 </div>

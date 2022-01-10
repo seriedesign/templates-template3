@@ -1,78 +1,22 @@
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign text_buy = "Comprar" %}
-{% assign text_unavailable = "Produto indisponível" %}
-{% assign link_facebook = "Compartilhar no Facebook" %}
-{% assign link_twitter = "Compartilhar no Twitter" %}
-{% assign link_whatsapp = "Compartilhar no WhatsApp" %}
-
-{% if language == "en" %}
-  {% assign text_buy = "Add to Cart" %}
-  {% assign text_unavailable = "Out of stock" %}
-  {% assign link_facebook = "Share on Facebook" %}
-  {% assign link_twitter = "Share on Twitter" %}
-  {% assign link_whatsapp = "Share via WhatsApp" %}
-{% elsif language == "es" %}
-  {% assign text_buy = "Comprar" %}
-  {% assign text_unavailable = "Producto no disponible" %}
-  {% assign link_facebook = "Comparte en Facebook" %}
-  {% assign link_twitter = "Comparte en Twitter" %}
-  {% assign link_whatsapp = "Comparte en WhatsApp" %}
-{% endif %}
-
-{% comment %}
-  i18n: Nome do Produto
-{% endcomment %}
-
-{% assign product_name = product.name %}
-
-{% if product.name contains "|" %}
-  {% assign i18n_product_names = product.name | split: "|" %}
-
-  {% assign product_name = i18n_product_names[0] %}
-
-  {% if language == "en" %}
-    {% assign product_name = i18n_product_names[1] %}
-  {% elsif language == "es" %}
-    {% assign product_name = i18n_product_names[2] %}
-  {% endif %}
-{% endif %}
-
-{% comment %}
-  i18n: Preço do Produto
-{% endcomment %}
-
-{% assign product_price = product.price %}
-
-{% unless language == "pt-BR" %}
-  {% for variant in product.variants %}
-    {% if variant.main %}
-      {% assign product_price = variant.properties.property3.value %}
-    {% endif %}
-  {% endfor %}
-{% endunless %}
-
-{% comment %}
-  Fim da Internacionalização
-{% endcomment %}
-
 <div class="infos-block">
   <div class="main-infos">
     <h1 class="product-name">
-      {{ product_name }}
+      {{ product.name }}
     </h1>
 
     <span style="display: none" data-id-product="{{ product.id }}"></span>
 
     <div class="wrapper-price">
-      {% component_price
-        version: "v3"
-        product_id: product.id
-        show_installments_without_interest: true
-        show_installments_with_interest: true
-      %}
+      <div data-was-processed="false" 
+        data-sku="" data-init-price=
+        '{ 
+          "productId": {{ product.id }}, 
+          "showInstallmentsWithoutInterest": true, 
+          "showInstallmentsWithInterest": true, 
+          "percentDiscountOnSlip": 15, 
+          "mode": "short" 
+        }'
+      ></div>
     </div>
 
     <div class="description">
@@ -92,7 +36,7 @@
         data-form-product>
 
         <div class="attributes" data-product-attributes>
-          {% render 'partials/product/variants/variants', product: product, language: language, tag_medidas: tag_medidas %}
+          {% render 'partials/product/variants/variants', product: product, tag_medidas: tag_medidas %}
         </div>
 
         <div class="msg-response resp-validate" data-msg-retorno>
@@ -110,26 +54,26 @@
             <button
               type="submit"
               class="add-to-cart-button"
-              data-text-available="<span>{{ text_buy }}</span>"
-              data-text-unavailable="<span>{{ text_unavailable }}</span>"
+              data-text-available="<span>Comprar</span>"
+              data-text-unavailable="<span>Produto indisponível</span>"
               data-action="add-cart"
               data-event="addToCart"
               data-event-json='{% gtm item: product %}'>
-              <span>{{ text_buy }}</span>
+              <span>Comprar</span>
             </button>
           </div>
 
           {% assign classNotify = ""  %}
         {% else %}
           <p class="produto-indisponivel">
-            {{ text_unavailable }}
+            Produto indisponível
           </p>
 
           {% assign classNotify = "active"  %}
         {% endif %}
       </form>
 
-      {% render 'partials/product/form_notify', classNotify: classNotify, language: language, product: product %}
+      {% render 'partials/product/form_notify', classNotify: classNotify, product: product %}
 
       <div class="ref">
         <p>Ref: {{ product.reference }}</p>

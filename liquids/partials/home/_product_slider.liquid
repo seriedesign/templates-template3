@@ -1,35 +1,12 @@
 {% assign loaded_tag = nil %}
 
-{% load_tag type:"slider-home" %}
+{% load_tag type: 'slider-home' %}
 
 {% if loaded_tag.subtitle and loaded_tag.subtitle != '' %}
   {% assign slider_bg_color = loaded_tag.subtitle %}
 {% endif %}
 
 {% if loaded_tag and loaded_tag != nil %}
-
-  {% comment %}
-    Internacionalização: título do slider.
-  {% endcomment %}
-  
-  {% assign slider_title = loaded_tag.title %}
-
-  {% if loaded_tag.title contains "|" %}
-    {% assign i18n_tag_titles = loaded_tag.title | split: "|" %}
-
-    {% if language == "en" %}
-      {% assign slider_title = i18n_tag_titles[1] %}
-    {% elsif language == "es" %}
-      {% assign slider_title = i18n_tag_titles[2] %}
-    {% else %}
-      {% assign slider_title = i18n_tag_titles[0] %}
-    {% endif %}
-  {% endif %}
-
-  {% comment %}
-    Fim da internacionalização.
-  {% endcomment %}
-
   <section class="product-slider section">
     <div class="img-wrapper lazyload-container">
       <img class="lazy" data-src="{{ loaded_tag.image_url | resize:'1000x' }}" alt="{{ slider_title }}">
@@ -37,7 +14,7 @@
     <div class="slider-wrapper" style="background: {{ slider_bg_color }}">
       <div class="inner">
         <div class="heading">
-          <h2>{{ slider_title }}</h2>
+          <h2>{{ loaded_tag.title }}</h2>
         </div>
         <div class="slides swiper" id="swiper-section">
           <div class="swiper-wrapper">
@@ -45,7 +22,7 @@
 
             {% for product in products %}
               <div class="swiper-slide">
-                {% render "partials/common/product_block", language: language, product: product %}
+                {% render "partials/common/product_block", product: product %}
               </div>
             {% endfor %}
           </div>

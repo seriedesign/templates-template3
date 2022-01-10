@@ -9,17 +9,17 @@
     <title>{{ tag.title }}</title>
   {% endif %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
+  <link rel="stylesheet" type="text/css" href="pages/home_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
-{% render "partials/pages/home/fullbanner" position: "fullbanner" resolution: "desktop" %}
-{% render "partials/pages/home/fullbanner" position: "fullbanner-mobile" resolution: "mobile" %}
+{% render "partials/home/fullbanner" position: "fullbanner" resolution: "desktop" %}
+{% render "partials/home/fullbanner" position: "fullbanner-mobile" resolution: "mobile" %}
 
-{% render 'partials/pages/home/product_grid', language: language %}
-{% render 'partials/pages/home/product_slider', language: language %}
-{% render 'partials/pages/home/category_tabs', language: language %}
-{% render 'partials/pages/home/quotation', language: language %}
-{% render 'partials/pages/home/blog_featured', language: language %}
+{% render 'partials/home/product_grid' %}
+{% render 'partials/home/product_slider' %}
+{% render 'partials/home/category_tabs' %}
+{% render 'partials/home/quotation' %}
+{% render 'partials/home/blog_featured' %}
 {% render 'partials/home/instagram', environment: environment %}
-{% render 'partials/pages/home/newsletter', language: language %}
+{% render 'partials/home/newsletter' %}

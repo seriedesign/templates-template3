@@ -6,55 +6,66 @@
   padding-top: 80px;
   padding-bottom: 39px;
 
-  h2 {
+  h1 {
     display: inline-block;
     position: relative;
     font-size: 34px;
     line-height: 45px;
-
   }
 }
-.login-body{
+
+.login-body {
   width: 90%;
   max-width: 850px;
   margin: 0 auto;
   display: flex;
   padding-bottom: 50px;
   justify-content: space-between;
-  @include media('xs'){
+
+  @include media('xs') {
     flex-direction: column;
   }
-  .box-login, .box-register{
+
+  .box-login,
+  .box-register {
     width: 48%;
-    @include media('xs'){
+
+    @include media('xs') {
       width: 100%;
       margin-bottom: 50px;
     }
-    .title-form{
+
+    .title-form {
       font-size: 18px;
       line-height: 24px;
       font-weight: medium;
       margin-bottom: 34px;
     }
-    form{
+
+    form {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
     }
-    .field{
+
+    .field {
       width: 100%;
-      &.field-forget-password, &.field-submit{
+
+      &.field-forget-password,
+      &.field-submit {
         width: calc(50% - 10px);
       }
-      label{
+
+      label {
         font-size: 12px;
         line-height: 16px;
         display: block;
         margin-bottom: 10px;
         text-transform: uppercase;
       }
-      input{
+
+      input {
         height: 45px;
         border: 1px solid $black;
         text-align: left;
@@ -63,25 +74,31 @@
         font-size: 16px;
         width: calc(100% - 2px);
         margin-bottom: 20px;
-        &:focus{
+
+        &:focus {
           outline: none;
         }
       }
-      .fa{
+
+      .fa {
         margin-right: 10px;
       }
     }
-    .form{
+
+    .form {
       width: 100%;
       margin: 0 auto;
-      &.wrapper-form-recover{
+
+      &.wrapper-form-recover {
         display: none;
       }
     }
-    .msg-retorno{
+
+    .msg-retorno {
       width: 100%;
     }
-    .btn-submit{
+
+    .btn-submit {
       color: $white;
       padding: 15px 25px;
       display: inline-block;
@@ -94,13 +111,15 @@
       font-size: 16px;
       text-transform: uppercase;
     }
-    .forget-password{
+
+    .forget-password {
       color: $black;
       font-size: 14px;
       display: block;
       text-align: left;
     }
-    .btn-fb{
+
+    .btn-fb {
       color: $black;
       font-size: 14px;
       display: block;

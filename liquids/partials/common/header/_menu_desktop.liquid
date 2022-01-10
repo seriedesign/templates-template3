@@ -1,19 +1,5 @@
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign i18n_main_menu = "principal" %}
-
-{% unless language == "pt-BR" %}
-  {% assign i18n_main_menu = i18n_main_menu | append: "_" | append: language %}
-{% endunless %}
-
-{% comment %}
-  Fim da Internacionalização
-{% endcomment %}
-
 {% capture html_menu_desk %}
-  {% load_menus position: i18n_main_menu %}
+  {% load_menus position: 'principal' %}
   {% for menu in loaded_menus %}
     {% comment %} Checa se é externo {% endcomment %}
     {% if menu.external %}
@@ -39,7 +25,7 @@
     {% endif %}
 
     {% comment %} Monta o menu principal {% endcomment %}
-    <li class="item {{has_children_class}}">
+    <li class="item {{ has_children_class }}">
       <a href="{{menu.url}}" {{target}}>
         {{menu.title}}
         {% if has_children %}
