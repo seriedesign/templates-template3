@@ -27,7 +27,10 @@
       </div>
     {% endif %}
     {% if tag.image_url != nil %} 
-      <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}" />
+      <figure>
+        <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}" />
+        <div class="skeleton"></div>
+      </figure>
     {% endif %}
   </div>
 

@@ -3,7 +3,10 @@
   {% for banner in loaded_banners limit: 3 %}
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
-        <img class="lazy" data-src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
+        <figure>
+          <img class="lazy" data-src="{{ banner.file_url | resize:'500x' }}" alt="{{ banner.title }}">
+          <div class="skeleton"></div>
+        </figure>
           {% assign desc = '' %}
         {% if banner.subtitle contains '|' %}
           {% assign desc = banner.subtitle | split: '|' %}

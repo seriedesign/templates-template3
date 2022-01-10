@@ -870,6 +870,17 @@ window.template_store = {
     setGallery: function () {
       var _this = this;
 
+      var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
+        direction: 'vertical', 
+        slidesPerView: 'auto',
+        spaceBetween: 11,
+        freemode: true,
+        watchSlidesVisibility: true,
+        watchSlidesProgress: true,
+        simulateTouch: true,
+        watchOverflow: true,
+      });
+
       var gallery = new Swiper('.swiper[data-main-slider]', {
         slidesPerView: 1,
         spaceBetween: 0,
@@ -877,33 +888,15 @@ window.template_store = {
         simulateTouch: false,
         autoHeight: true,
         navigation: {
-          nextEl: '.wrapper-slider .button-next',
-          prevEl: '.wrapper-slider .button-prev',
-        },
+          nextEl: '.wrapper-slider .swiper-button-next',
+          prevEl: '.wrapper-slider .swiper-button-prev',
+        }
       });
 
-      var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
-        spaceBetween: 11,
-        slidesPerView: 5,
-        freeMode: true,
-        watchSlidesVisibility: true,
-        watchSlidesProgress: true,
-        simulateTouch: true,
-        watchOverflow: true,
-        direction: 'vertical',
-        navigation: {
-          nextEl: '.wrapper-slider .button-next',
-          prevEl: '.wrapper-slider .button-prev',
-        },
-      })
-
       this.sliderProduct.push(gallery);
-      this.sliderProduct.push(galleryThumbs);
 
-      $('[data-image-thumb]').on('click', function () {
-        //console.log('oie');
-        //console.log($(this).data('index'));
-        gallery.slideTo($(this).data('index'));
+      $(document).on('click', '[data-image-thumb]:visible', function () {
+        gallery.slideTo($(this).index('[data-image-thumb]:visible'));
       });
     },
     submitNotify: function () {
@@ -941,9 +934,12 @@ window.template_store = {
       var _this = this;
 
       _this.showFirstImages();
-      _this.setGallery();
-      _this.submitNotify();
-      _this.setRelateds();
+
+      window.addEventListener('load', () => {
+        _this.setGallery();
+        _this.setRelateds();
+        _this.submitNotify();
+      });
 
       $('.tabs .titulo').on('click', function(){
         var id = $(this).data('content');

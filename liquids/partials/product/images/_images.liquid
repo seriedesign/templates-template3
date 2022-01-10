@@ -13,17 +13,17 @@
   {% endfor %}
 {% endcapture %}
 
+{% load_videos %}
+
 {% capture html_product_videos %}
-  {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/product/images/item_main_video', video: video, qnt_images: qnt_images %}
+    {% render 'partials/product/images/item_main_video', video: video, qnt_images: qnt_images, product: product %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_thumb_videos %}
-  {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/product/images/item_video_thumb', video: video, qnt_images: qnt_images %}
+    {% render 'partials/product/images/item_video_thumb', video: video, qnt_images: qnt_images, product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -45,16 +45,9 @@
       </div>
       {% render 'partials/common/flag', product: product %}
     </div>
-    <button type="button" aria-label="Ir para a próxima imagem" class="button-prev">
-      <svg class="icon">
-        <use href="#icon-prev" />
-      </svg>
-    </button>
-    <button type="button" aria-label="Ir para a imagem anterior" class="button-next">
-      <svg class="icon">
-        <use href="#icon-next" />
-      </svg>
-    </button>
+
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
   </div>
 </div>
 

@@ -9,7 +9,8 @@
 {% if loaded_tag and loaded_tag != nil %}
   <section class="product-slider section">
     <div class="img-wrapper lazyload-container">
-      <img class="lazy" data-src="{{ loaded_tag.image_url | resize:'1000x' }}" alt="{{ slider_title }}">
+      <img class="lazy" data-src="{{ loaded_tag.image_url | resize:'1000x' }}" alt="{{ slider_title }}" />
+      <div class="skeleton"></div>
     </div>
     <div class="slider-wrapper" style="background: {{ slider_bg_color }}">
       <div class="inner">

@@ -1,0 +1,40 @@
+@import '../base/extend';
+
+.top-bar {
+  @extend %container-fluid;
+  text-align: center;
+  padding-bottom: 0.357rem;
+  padding-top: 0.357rem;
+  position: relative;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: $accent-color;
+  color: white;
+
+  a,
+  p {
+    margin-left: 0.179rem;
+    margin-right: 0.179rem;
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .close {
+    position: absolute;
+    top: 0;
+    bottom: 0.143rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1rem;
+    right: $margin-section;
+
+    @include media('xs') {
+      right: $gutter1-mobile;
+    }
+  }
+}

@@ -67,7 +67,10 @@
         <button class="close">x</button>
 
         {% if html_image and html_image != blank %}
-          {{ html_image }}
+          <figure>
+            {{ html_image }}
+            <div class="skeleton"></div>
+          </figure>
         {% endif %}
 
         <div class="box-form" id="box_content">
@@ -95,7 +98,6 @@
   window.addEventListener('load', function(){
     var $boxPopupStore = $('[data-popup-newsletter]');
     var dateUpdated = $boxPopupStore.data('updated-at');
-    console.log('teste');
 
     function showPopupNewsletter () {
       $boxPopupStore.removeClass('hide');

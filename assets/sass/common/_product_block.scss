@@ -90,7 +90,7 @@
     }
 
     .cmp-price-container {
-      .cmp-price-sold-out + .cmp-price-price,
+      .cmp-price-sold-out ~ *,
       .cmp-price-original-price-prefix,
       .cmp-price-sale-price-prefix,
       .cmp-price-slip-discount {

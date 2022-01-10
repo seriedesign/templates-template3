@@ -24,6 +24,7 @@ input {
   // para remover as bordas arredondadas do safari mob
   border-radius: 0;
   -webkit-appearance: none;
+
   &:focus {
     // configurar
   }
@@ -32,6 +33,7 @@ input {
 ul {
   margin: 0;
   padding: 0;
+
   li {
     list-style: none;
   }
@@ -39,6 +41,7 @@ ul {
 
 figure {
   margin: 0;
+  position: relative;
 }
 
 img {
@@ -56,6 +59,7 @@ img {
     opacity: 0.6;
     font-size: 10px;
   }
+
   ins {
     text-decoration: none;
   }
@@ -67,11 +71,11 @@ img {
 .lazyload-container {
   position: relative;
   overflow: hidden;
-  
+
   &--square {
     padding-bottom: 100%;
   }
-  
+
   &--product {
     padding-bottom: 146.09929078014184%;
   }
@@ -96,8 +100,13 @@ img {
 .lazy {
   opacity: 0;
   transition: all 200ms ease;
+
   &.loaded {
     opacity: 1;
+
+    &+.skeleton {
+      opacity: 0;
+    }
   }
 }
 
@@ -161,4 +170,8 @@ img {
 
 .popup {
   display: none;
+}
+
+.skeleton {
+  @extend %skeleton;
 }

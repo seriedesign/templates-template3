@@ -1,5 +1,5 @@
 .header {
-  z-index: 10;
+  z-index: 40;
   padding: 1.25rem 0;
   position: sticky;
   top: 0;
@@ -17,8 +17,10 @@
   .middle {
     display: flex;
     justify-content: space-between;
-    
-    .left, .center, .right {
+
+    .left,
+    .center,
+    .right {
       display: flex;
       flex: 1;
     }
@@ -28,7 +30,7 @@
 
       .logo-box {
         height: 100%;
-        
+
         img {
           height: 100%;
           width: 100%;
@@ -37,12 +39,12 @@
         }
       }
     }
-    
+
     .center {
       justify-content: flex-start;
       flex: 3;
 
-      @include media('xs'){
+      @include media('xs') {
         display: none;
       }
 
@@ -60,7 +62,7 @@
             margin: 0 20px;
 
             &:hover {
-              & > a:after {
+              &>a:after {
                 opacity: 1;
                 transform: scaleX(1);
                 transition: transform 250ms ease, opacity 250ms ease;
@@ -74,7 +76,8 @@
               }
             }
 
-            > a, > span {
+            >a,
+            >span {
               font-weight: normal;
               letter-spacing: 0px;
               position: relative;
@@ -99,7 +102,7 @@
 
                 transition: transform 250ms ease, opacity 250ms ease;
               }
-              
+
               svg {
                 width: 8px;
                 height: 8px;
@@ -129,7 +132,7 @@
                 left: 0;
               }
 
-              & > ul {
+              &>ul {
                 display: flex;
                 flex-direction: column;
                 letter-spacing: 1px;
@@ -138,10 +141,10 @@
                 &.has-children {
                   flex-direction: row;
 
-                  & > li {
+                  &>li {
                     width: 200px;
 
-                    & > a {
+                    &>a {
                       font-size: 14px;
                       text-transform: capitalize;
                       display: inline-block;
@@ -163,7 +166,7 @@
                       }
                     }
 
-                    & > ul {
+                    &>ul {
                       li {
                         font-weight: normal;
                         font-size: 14px;
@@ -172,9 +175,9 @@
                           margin-bottom: 15px;
                         }
 
-                        & > a {
+                        &>a {
                           position: relative;
-                          
+
                           &:after {
                             content: "";
                             position: absolute;
@@ -187,7 +190,7 @@
                             opacity: 0;
                             transition: opacity 150ms ease;
                           }
-                          
+
                           &:hover:after {
                             opacity: 1;
                             transition: opacity 150ms ease;
@@ -201,14 +204,14 @@
                 &:not(.has-children) {
                   width: 200px;
 
-                  & > li {
+                  &>li {
                     &:not(:last-child) {
                       margin-bottom: 20px;
                     }
 
                     a {
                       position: relative;
-                      
+
                       &:after {
                         content: "";
                         position: absolute;
@@ -221,7 +224,7 @@
                         opacity: 0;
                         transition: opacity 150ms ease;
                       }
-                      
+
                       &:hover:after {
                         opacity: 1;
                         transition: opacity 150ms ease;
@@ -248,25 +251,29 @@
             margin-left: 40px;
             display: flex;
             align-items: center;
-            @include media('xs'){
+
+            @include media('xs') {
               margin: 0 5px;
             }
 
-            &.account{
-              @include media('xs'){
+            &.account {
+              @include media('xs') {
                 display: none;
               }
             }
-            &.abre-menu{
+
+            &.abre-menu {
               display: none;
-              @include media('xs'){
+
+              @include media('xs') {
                 display: flex;
               }
             }
 
-            .cart{
+            .cart {
               position: relative;
-              .count{
+
+              .count {
                 position: absolute;
                 background: $accent-color;
                 color: $white;
@@ -282,7 +289,9 @@
               }
             }
 
-            & > a, > span {
+            &>a,
+            >span,
+            >button {
               transition: color 250ms ease;
 
               &:hover {

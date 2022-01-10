@@ -12,15 +12,14 @@
   Componentes da loja
 ========================================================================== */
 
-// @import "components/menu";
 // @import "components/menu_mobile";
 // @import "components/banners";
 
 /* ==========================================================================
-  Códigos Communs para todas as páginas
+Códigos Communs para todas as páginas
 ========================================================================== */
 
 @import "components/menu_mobile";
-
 @import "common/header";
-@import "common/search_container"
+@import "common/search_container";
+@import "common/top_bar";

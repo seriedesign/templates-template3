@@ -50,7 +50,7 @@
 
 
 {% if has_attributes and has_attributes != blank %}
-  <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}" {% if attributes_index == 3 %} style="display: none" {% endif %}>
+  <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
       
     <input type="hidden" name="attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
 

@@ -3,7 +3,10 @@
   <div class="quote">
     <div class="container-fluid">
       {{ banner.description }}
-      <img class="lazy" data-src="{{ banner.file_url | resize: '100x' }}" alt="{{ banner.title }}">
+      <figure>
+        <img class="lazy" data-src="{{ banner.file_url | resize: '100x' }}" alt="{{ banner.title }}">
+        <div class="skeleton"></div>
+      </figure>
       <span class="subtitle">{{ banner.subtitle | split: '-' | first }}</span>
       <span class="desc">{{ banner.subtitle | split: '-' | last }}</span>
     </div>
