@@ -6,7 +6,7 @@
 - No diretório do repositório execute o comando:
 
 ```bash
-git pull git@gitlab.com:vnda/setup/template3.git
+git pull git@gitlab.com:vnda/setup/template3.git --allow-unrelated-histories
 ```
 - Altere o *name* do package.json com o nome do projeto
 - Crie uma página na Wiki do repositório do projeto no GitLab
