@@ -1,5 +1,4 @@
 const captureWebsite = require('../cadastros/node_modules/capture-website');
-// import captureWebsite from '../cadastros/node_modules/capture-website/index.js';
 
 const options = {
   fullPage: true,
