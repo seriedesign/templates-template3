@@ -44,7 +44,7 @@
       justify-content: flex-start;
       flex: 3;
 
-      @include media('xs') {
+      @include media("xs") {
         display: none;
       }
 
@@ -63,7 +63,7 @@
             margin: 0 1.25rem;
 
             &:hover {
-              &>a:after {
+              & > a:after {
                 opacity: 1;
                 transform: scaleX(1);
                 transition: transform 250ms ease, opacity 250ms ease;
@@ -73,12 +73,13 @@
                 opacity: 1;
                 visibility: visible;
                 transform: translate(-4rem, 100%);
-                transition: visibility 250ms ease, opacity 250ms ease, transform 250ms ease-out;
+                transition: visibility 250ms ease, opacity 250ms ease,
+                  transform 250ms ease-out;
               }
             }
 
-            >a,
-            >span {
+            > a,
+            > span {
               position: relative;
               line-height: 2.5rem;
               display: flex;
@@ -117,10 +118,11 @@
               background: #f7f0ec;
               visibility: hidden;
               opacity: 0;
-              transition: visibility 250ms ease, opacity 250ms ease, transform 250ms ease-out;
+              transition: visibility 250ms ease, opacity 250ms ease,
+                transform 250ms ease-out;
 
               &:before {
-                content: ' ';
+                content: " ";
                 display: block;
                 height: 1.25rem;
                 width: 100%;
@@ -129,24 +131,24 @@
                 left: 0;
               }
 
-              &>ul {
+              & > ul {
                 display: flex;
                 flex-direction: column;
 
                 &.has-children {
                   flex-direction: row;
 
-                  &>li {
+                  & > li {
                     width: 12.5rem;
 
-                    &>a {
+                    & > a {
                       display: inline-block;
                       margin-bottom: 1rem;
                       line-height: 2rem;
                       font-weight: bold;
                     }
 
-                    &>ul {
+                    & > ul {
                       li {
                         &:not(:last-child) {
                           margin-bottom: 1rem;
@@ -159,7 +161,7 @@
                 &:not(.has-children) {
                   width: 12.5rem;
 
-                  &>li {
+                  & > li {
                     &:not(:last-child) {
                       margin-bottom: 1.25rem;
                     }
@@ -185,12 +187,12 @@
             display: flex;
             align-items: center;
 
-            @include media('xs') {
+            @include media("xs") {
               margin: 0 0.313rem;
             }
 
             &.account {
-              @include media('xs') {
+              @include media("xs") {
                 display: none;
               }
             }
@@ -198,7 +200,7 @@
             &.abre-menu {
               display: none;
 
-              @include media('xs') {
+              @include media("xs") {
                 display: flex;
               }
             }
@@ -222,9 +224,9 @@
               }
             }
 
-            &>a,
-            >span,
-            >button {
+            & > a,
+            > span,
+            > button {
               transition: color 250ms ease;
 
               &:hover {

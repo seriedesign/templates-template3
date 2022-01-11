@@ -1,45 +1,45 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.content-sobre{
-  .sobre-1{
+.content-sobre {
+  .sobre-1 {
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 60px;
-    @include media('xs'){
+    @include media("xs") {
       flex-direction: column;
     }
-    > div{
+    > div {
       width: 100%;
-      &.left{
-        @include media('xs'){
+      &.left {
+        @include media("xs") {
           margin-bottom: 30px;
         }
       }
-      img{
+      img {
         width: 100%;
       }
-      h1{
+      h1 {
         width: 80%;
         font-size: 34px;
         line-height: 45px;
         margin-bottom: 25px;
-        @include media('xs'){
+        @include media("xs") {
           width: 100%;
         }
       }
-      p{
+      p {
         width: 80%;
         font-size: 14px;
         line-height: 20px;
-        @include media('xs'){
+        @include media("xs") {
           width: 100%;
         }
       }
     }
   }
-  .sobre-2{
+  .sobre-2 {
     margin-bottom: 75px;
   }
 }

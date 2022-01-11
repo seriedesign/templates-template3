@@ -48,11 +48,10 @@ $font-color: $accent-color;
   }
 }
 
-
 /*
  CSS for the main interaction
 */
-.accordion>input[type="checkbox"] {
+.accordion > input[type="checkbox"] {
   position: absolute;
   left: -100vw;
 }
@@ -70,16 +69,16 @@ $font-color: $accent-color;
   }
 }
 
-.accordion>input[type="checkbox"]:checked~.content {
+.accordion > input[type="checkbox"]:checked ~ .content {
   height: auto;
   max-height: unset;
   overflow: visible;
   padding: 20px 0;
 }
 
-.accordion>input[type="checkbox"]:checked~.handle {
+.accordion > input[type="checkbox"]:checked ~ .handle {
   &::after {
-    content: '-';
+    content: "-";
   }
 }
 
@@ -114,7 +113,7 @@ $font-color: $accent-color;
   cursor: pointer;
 
   &::after {
-    content: '+';
+    content: "+";
     position: absolute;
     color: $main-color;
     right: 0;
@@ -131,7 +130,7 @@ $font-color: $accent-color;
 .msg-retorno {
   clear: both;
 
-  &>div {
+  & > div {
     &:not(:empty) {
       display: block;
       float: left;
@@ -279,18 +278,17 @@ $font-color: $accent-color;
         z-index: 11;
         font-size: 12px;
         background-color: white;
-        transition: all .3s cubic-bezier(.45, 0, .14, 1.03);
+        transition: all 0.3s cubic-bezier(0.45, 0, 0.14, 1.03);
       }
 
       label {
-
         &.not-empty,
         &.on-focus {
           .label {
             top: -1.5em;
             left: 15px;
             font-size: 12px;
-            transition: all .3s cubic-bezier(.45, 0, .14, 1.03);
+            transition: all 0.3s cubic-bezier(0.45, 0, 0.14, 1.03);
           }
         }
       }

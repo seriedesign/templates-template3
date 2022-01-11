@@ -3,7 +3,7 @@ section.product-slider {
   flex-wrap: nowrap;
   padding-top: 21px;
 
-  @include media('xs') {
+  @include media("xs") {
     flex-direction: column;
     padding-top: 0px;
   }
@@ -15,7 +15,7 @@ section.product-slider {
     justify-content: center;
     align-items: center;
 
-    @include media('xs') {
+    @include media("xs") {
       width: 100%;
     }
 
@@ -29,7 +29,7 @@ section.product-slider {
     width: 70%;
     padding: 50px 0 50px 50px;
 
-    @include media('xs') {
+    @include media("xs") {
       width: 100%;
       padding: 30px;
       padding-right: 0;
@@ -60,7 +60,7 @@ section.product-slider {
       .swiper-pagination-section {
         padding-top: 58px;
 
-        @include media('xs') {
+        @include media("xs") {
           margin-top: 0;
         }
 

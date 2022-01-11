@@ -1,4 +1,4 @@
-@import '../base/extend';
+@import "../base/extend";
 
 .top-bar {
   @extend %container-fluid;
@@ -33,7 +33,7 @@
     line-height: 1rem;
     right: $margin-section;
 
-    @include media('xs') {
+    @include media("xs") {
       right: $gutter1-mobile;
     }
   }

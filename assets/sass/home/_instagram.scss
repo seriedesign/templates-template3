@@ -2,7 +2,10 @@
   .instagram-title {
     text-align: center;
 
-    h1, h2, h3, h4 {
+    h1,
+    h2,
+    h3,
+    h4 {
       text-transform: uppercase;
       font-size: 34px;
       line-height: 45px;
@@ -21,20 +24,20 @@
     align-items: center;
     justify-content: center;
 
-    @include media('xs') {
+    @include media("xs") {
       flex-wrap: wrap;
     }
 
     .image {
       flex: 1;
 
-      @include media('xs') {
+      @include media("xs") {
         flex: auto;
         width: 33.33%;
       }
 
       a {
-        transition: .3s;
+        transition: 0.3s;
         position: relative;
         width: 100%;
         display: block;
@@ -52,7 +55,7 @@
         }
 
         &:hover {
-          opacity: .7;
+          opacity: 0.7;
         }
       }
     }

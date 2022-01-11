@@ -33,7 +33,7 @@
     display: flex;
     justify-content: space-between;
 
-    @include media('xs') {
+    @include media("xs") {
       flex-direction: column;
     }
   }
@@ -48,7 +48,7 @@
   }
 
   .column {
-    @include media('xs') {
+    @include media("xs") {
       margin-bottom: 2.5rem;
     }
   }
@@ -63,7 +63,7 @@
     justify-content: flex-start;
     margin-top: 2.375rem;
 
-    @include media('xs') {
+    @include media("xs") {
       margin-top: 1.25rem;
     }
 
@@ -72,7 +72,7 @@
       align-items: center;
       justify-content: center;
       margin-right: 1.875rem;
-      transition: .3s;
+      transition: 0.3s;
 
       &:hover {
         .icon {
@@ -86,6 +86,6 @@
     color: $white;
     width: 1rem;
     height: 1rem;
-    transition: .3s;
+    transition: 0.3s;
   }
 }

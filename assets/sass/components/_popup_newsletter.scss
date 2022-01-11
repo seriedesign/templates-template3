@@ -15,7 +15,7 @@
     transition: opacity 0.4s;
     opacity: 0;
     visibility: hidden;
-    
+
     * {
       opacity: 0;
       visibility: hidden;
@@ -42,7 +42,7 @@
   padding: 34px;
   border: 1px solid #000;
 
-  @include media ('xs') {
+  @include media("xs") {
     min-width: 250px;
   }
 
@@ -58,7 +58,7 @@
     font-weight: 200;
     color: #000;
     cursor: pointer;
-    
+
     border: none;
     background-color: transparent;
     transition: 0.5s;
@@ -97,7 +97,12 @@
       opacity: 0;
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
       font-family: $font-primary;
       letter-spacing: 2.95px;
       font-size: 52px;
@@ -112,7 +117,7 @@
       margin-bottom: 10px;
       margin-top: 0;
 
-    font-weight: 600;
+      font-weight: 600;
     }
   }
 
@@ -124,19 +129,19 @@
     align-items: center;
   }
 
-  > .box-form .newsletter{
-    form{
+  > .box-form .newsletter {
+    form {
       width: 100%;
       border-bottom: 1px solid #000000;
       padding-bottom: 10.5px;
-      .field{
+      .field {
         display: flex;
         align-items: center;
         justify-content: space-between;
       }
     }
 
-    label{
+    label {
       font-size: 10px;
       line-height: 15px;
       text-transform: uppercase;
@@ -146,7 +151,7 @@
       display: block;
     }
 
-    input{
+    input {
       width: 90%;
       font-size: 10px;
       line-height: 15px;
@@ -158,7 +163,7 @@
       margin: 0;
     }
 
-    button{
+    button {
       padding: 0;
       margin: 0;
       background: transparent;

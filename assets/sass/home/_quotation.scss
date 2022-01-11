@@ -5,7 +5,7 @@
   text-align: center;
   line-height: 2rem;
 
-  @include media('xs'){
+  @include media("xs") {
     padding: 3rem 0;
   }
 

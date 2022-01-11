@@ -16,7 +16,7 @@ section.product-grid {
     }
   }
 
-  .grid{
+  .grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr;
@@ -25,18 +25,25 @@ section.product-grid {
       "one two four"
       "one three four";
 
-      @include media('xs'){
-        gap: 5px 5px;
-      }
+    @include media("xs") {
+      gap: 5px 5px;
+    }
 
-    .item-1 { grid-area: one; }
-    .item-2 { grid-area: two; }
-    .item-3 { grid-area: three; }
-    .item-4 { grid-area: four; }
+    .item-1 {
+      grid-area: one;
+    }
+    .item-2 {
+      grid-area: two;
+    }
+    .item-3 {
+      grid-area: three;
+    }
+    .item-4 {
+      grid-area: four;
+    }
   }
 
   .grid-item {
-
     a {
       display: flex;
       align-items: center;
@@ -72,7 +79,7 @@ section.product-grid {
       width: 100%;
       height: 100%;
       position: absolute;
-      background: rgba(0,0,0,0.3);
+      background: rgba(0, 0, 0, 0.3);
       opacity: 0;
       visibility: hidden;
       display: flex;

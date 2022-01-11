@@ -21,7 +21,7 @@
     justify-content: flex-start;
     margin: -12.5px;
 
-    @include media('xs') {
+    @include media("xs") {
       flex-direction: column;
       margin: 0;
     }
@@ -32,7 +32,7 @@
       text-align: left;
       position: relative;
 
-      @include media('xs') {
+      @include media("xs") {
         width: calc(100% - 25px);
       }
 
@@ -55,10 +55,10 @@
         bottom: 0;
         width: 100%;
         opacity: 0;
-        transition: .3s;
+        transition: 0.3s;
         background-color: #ffffff8a;
 
-        @include media('xs') {
+        @include media("xs") {
           opacity: 1;
         }
       }
@@ -92,7 +92,7 @@
         position: relative;
 
         &:after {
-          content: '';
+          content: "";
           left: 0;
           top: calc(100% + 7.5px);
           height: 1px;

@@ -7,14 +7,14 @@
     align-items: center;
     justify-content: center;
 
-    @include media('xs') {
+    @include media("xs") {
       flex-direction: column;
     }
 
     .left {
       width: 40%;
 
-      @include media('xs') {
+      @include media("xs") {
         width: 100%;
         margin-bottom: 20px;
       }
@@ -24,7 +24,7 @@
         line-height: 32px;
         color: $white;
 
-        @include media('xs') {
+        @include media("xs") {
           font-size: 20px;
         }
       }
@@ -33,7 +33,7 @@
     .right {
       width: 60%;
 
-      @include media('xs') {
+      @include media("xs") {
         width: 100%;
       }
 
@@ -61,8 +61,8 @@
           background: transparent;
           border: transparent;
           color: $black;
-          background: #CCCCCC;
-          transition: .3s;
+          background: #cccccc;
+          transition: 0.3s;
           cursor: pointer;
 
           &:hover {

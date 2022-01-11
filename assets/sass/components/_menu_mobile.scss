@@ -79,19 +79,20 @@ body.mm-wrapper_opened {
   .hamburger {
     .hamburger-inner {
       transform: rotate(225deg);
-      transition-delay: .12s;
-      transition-timing-function: cubic-bezier(.215, .61, .355, 1);
+      transition-delay: 0.12s;
+      transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
 
       &::before {
         top: 0;
         opacity: 0;
-        transition: top .1s ease-out, opacity .1s .12s ease-out;
+        transition: top 0.1s ease-out, opacity 0.1s 0.12s ease-out;
       }
 
       &::after {
         transform: rotate(-90deg);
         bottom: 0;
-        transition: bottom .1s ease-out, transform .22s .12s cubic-bezier(.215, .61, .355, 1);
+        transition: bottom 0.1s ease-out,
+          transform 0.22s 0.12s cubic-bezier(0.215, 0.61, 0.355, 1);
       }
     }
   }
@@ -107,13 +108,13 @@ body.mm-wrapper_opened {
   color: inherit;
   background-color: transparent;
   cursor: pointer;
-  transition-duration: .15s;
+  transition-duration: 0.15s;
   transition-timing-function: linear;
   transition-property: opacity, filter;
   text-transform: none;
 
   &:hover {
-    opacity: .7;
+    opacity: 0.7;
   }
 
   .hamburger-box {
@@ -127,8 +128,8 @@ body.mm-wrapper_opened {
     top: 50%;
     display: block;
     margin-top: 2px / -2;
-    transition-duration: .22s;
-    transition-timing-function: cubic-bezier(.55, .055, .675, .19);
+    transition-duration: 0.22s;
+    transition-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
 
     &,
     &::before,
@@ -136,26 +137,27 @@ body.mm-wrapper_opened {
       position: absolute;
       width: 30px;
       height: 2px;
-      background-color: #F58432;
-      transition-duration: .15s;
+      background-color: #f58432;
+      transition-duration: 0.15s;
       transition-timing-function: ease;
       transition-property: transform;
     }
 
     &::before,
     &::after {
-      content: '';
+      content: "";
       display: block;
     }
 
     &::before {
       top: (6px + 2px) * -1;
-      transition: top .1s .25s ease-in, opacity .1s ease-in;
+      transition: top 0.1s 0.25s ease-in, opacity 0.1s ease-in;
     }
 
     &::after {
       bottom: (6px + 2px) * -1;
-      transition: bottom .1s .25s ease-in, transform .22s cubic-bezier(.55, .055, .675, .19);
+      transition: bottom 0.1s 0.25s ease-in,
+        transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
     }
   }
 }

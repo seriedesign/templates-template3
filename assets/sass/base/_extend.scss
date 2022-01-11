@@ -5,7 +5,7 @@
   margin-right: auto;
   width: 100%;
 
-  @include media ('xs') {
+  @include media("xs") {
     padding-left: $gutter1-mobile;
     padding-right: $gutter1-mobile;
   }
@@ -18,20 +18,20 @@
   padding-right: $margin-section;
   width: 100%;
 
-  @include media ('xs') {
+  @include media("xs") {
     padding-left: $gutter1-mobile;
     padding-right: $gutter1-mobile;
   }
 
-  @include media('sm'){
+  @include media("sm") {
     max-width: 750px;
   }
 
-  @include media('md'){
+  @include media("md") {
     max-width: 980px;
   }
 
-  @include media('lg'){
+  @include media("lg") {
     max-width: 95%;
   }
 }
@@ -42,7 +42,7 @@
 
   .section-heading {
     text-align: center;
-    
+
     .section-subtitle {
       font-weight: $font-weight;
       margin: 0;
@@ -54,7 +54,7 @@
     }
 
     .section-title {
-      margin: 0 0 .67em;
+      margin: 0 0 0.67em;
       font-family: $font-primary;
       font-size: $font-size-title;
       font-weight: $font-weight-title;
@@ -62,7 +62,7 @@
     }
   }
 
-  @include media ('xs') {
+  @include media("xs") {
     // padding-top: $margin-section;
     // padding-bottom: $margin-section;
 
@@ -113,5 +113,4 @@
 }
 
 %btn {
-  
 }

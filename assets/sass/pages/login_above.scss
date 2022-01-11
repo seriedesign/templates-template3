@@ -22,7 +22,7 @@
   padding-bottom: 50px;
   justify-content: space-between;
 
-  @include media('xs') {
+  @include media("xs") {
     flex-direction: column;
   }
 
@@ -30,7 +30,7 @@
   .box-register {
     width: 48%;
 
-    @include media('xs') {
+    @include media("xs") {
       width: 100%;
       margin-bottom: 50px;
     }

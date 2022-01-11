@@ -18,11 +18,11 @@ texts['pt-BR'] = {
   btn_checkout: 'Finalizar pedido',
   btn_success: 'Adicionado!',
   errorsTxt: {
-    withoutSku: 'Selecione um atributo para o produto'
-  }
+    withoutSku: 'Selecione um atributo para o produto',
+  },
 };
 
-function getText (key, subKey) {
+function getText(key, subKey) {
   if (typeof subKey == 'undefined') {
     return texts[language][key];
   } else {
@@ -51,16 +51,22 @@ window.store = {
     cartCount: {
       selector: '[data-cart-count]',
       attr: '[data-cart-count-attr]',
-      text: '[data-cart-item-text]'
+      text: '[data-cart-item-text]',
     },
     priceProds: {
       selector: '[data-update-price]',
       attr: 'update-price',
-    }
+    },
   },
   formatMoney: function (value) {
     // FORMATA UM VALOR
-    return "R$ " + value.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+\,)/g, "$1.");
+    return (
+      'R$ ' +
+      value
+        .toFixed(2)
+        .replace('.', ',')
+        .replace(/(\d)(?=(\d{3})+\,)/g, '$1.')
+    );
   },
   validateQuantity: function (_val) {
     // VALIDA SE A QUANTIDADE INFORMADA É UM NÚMERO
@@ -108,7 +114,7 @@ window.store = {
       }
     }
 
-    return {validated: validated, errors: errorsTxt};
+    return { validated: validated, errors: errorsTxt };
   },
   setRespValidateProduct: function (_resp, _$form, _$boxResponse) {
     // var $boxResult = _$form.find('.resp-validate');
@@ -117,7 +123,6 @@ window.store = {
 
     if (_resp.validated) {
       $boxResult.empty();
-
     } else {
       for (var i = _resp.errors.length - 1; i >= 0; i--) {
         htmlErrors += '<span class="msg error">' + _resp.errors[i] + '</span>';
@@ -135,17 +140,18 @@ window.store = {
 
       setTimeout(function () {
         // _$form.find('.msg-response').slideUp(350);
-        $btnComprar.removeClass('success').html($btnComprar.data('text-available'));
+        $btnComprar
+          .removeClass('success')
+          .html($btnComprar.data('text-available'));
       }, 3500);
 
       setTimeout(function () {
         window.location.href = urlCart;
       }, 150);
-
     } else if (_typeResult == 'erro-adicionar') {
       var errorText = JSON.parse(_result.responseText);
 
-      if (typeof(_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
+      if (typeof _$boxResponse != 'undefined' && _$boxResponse.length > 0) {
         //console.info(errorText);
 
         _$boxResponse.addClass('error');
@@ -167,7 +173,9 @@ window.store = {
     var urlUpdate = '/carrinho';
     var url = urlAdd;
     var form = _$form.serialize();
-    var $boxResponse = _$parent.find('[data-form-product] .msg-response:not(.resp-validate)');
+    var $boxResponse = _$parent.find(
+      '[data-form-product] .msg-response:not(.resp-validate)'
+    );
 
     //console.info('addItem');
     //console.info('addItem', _$form.serializeArray());
@@ -180,34 +188,54 @@ window.store = {
         data: form,
         beforeSend: function () {
           $btnComprar.addClass('adding');
-        }
+        },
       })
-      .done(function(resp) {
-        //console.log("success");
-        //console.info(resp);
+        .done(function (resp) {
+          //console.log("success");
+          //console.info(resp);
 
-        if (typeof template_store.addItemResult == 'function') {
-          template_store.addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
-        } else {
-          template_store.addItemResultDefault(_$form, 'produto-adicionado', resp, $boxResponse);
-        }
-      })
-      .fail(function(resp) {
-        //console.log("error");
-        //console.error(resp);
-        //console.error(resp.responseText);
-        //console.error(resp.responseText.error);
+          if (typeof template_store.addItemResult == 'function') {
+            template_store.addItemResult(
+              _$form,
+              'produto-adicionado',
+              resp,
+              $boxResponse
+            );
+          } else {
+            template_store.addItemResultDefault(
+              _$form,
+              'produto-adicionado',
+              resp,
+              $boxResponse
+            );
+          }
+        })
+        .fail(function (resp) {
+          //console.log("error");
+          //console.error(resp);
+          //console.error(resp.responseText);
+          //console.error(resp.responseText.error);
 
-        if (typeof template_store.addItemResult == 'function') {
-          template_store.addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
-        } else {
-          template_store.addItemResultDefault(_$form, 'erro-adicionar', resp, $boxResponse);
-        }
-      })
-      .always(function() {
-        //console.log("complete");
-        $btnComprar.removeClass('adding');
-      });
+          if (typeof template_store.addItemResult == 'function') {
+            template_store.addItemResult(
+              _$form,
+              'erro-adicionar',
+              resp,
+              $boxResponse
+            );
+          } else {
+            template_store.addItemResultDefault(
+              _$form,
+              'erro-adicionar',
+              resp,
+              $boxResponse
+            );
+          }
+        })
+        .always(function () {
+          //console.log("complete");
+          $btnComprar.removeClass('adding');
+        });
     }
   },
   deleteItem: function (_itemId, _$item, removeItemResult) {
@@ -219,38 +247,38 @@ window.store = {
         type: 'POST',
         dataType: 'json',
         data: {
-          '_method': 'delete',
-          'item_id': _itemId
+          _method: 'delete',
+          item_id: _itemId,
         },
         beforeSend: function () {
           _$item.addClass('removing');
-        }
+        },
       })
-      .done(function(_cart) {
-        //console.log("success");
+        .done(function (_cart) {
+          //console.log("success");
 
-        if ($body.width() > 768) {
-          if (store.config.addToCartOpenCartpopup) {
-            template_store.headerCart.loadCart(_cart);
-            template_store.headerCart.hide();
+          if ($body.width() > 768) {
+            if (store.config.addToCartOpenCartpopup) {
+              template_store.headerCart.loadCart(_cart);
+              template_store.headerCart.hide();
+            }
+          } else {
+            if (store.config.addToCartOpenCartpopupMobile) {
+              template_store.headerCart.loadCart(_cart);
+              template_store.headerCart.hide();
+            }
           }
-        } else {
-          if (store.config.addToCartOpenCartpopupMobile) {
-            template_store.headerCart.loadCart(_cart);
-            template_store.headerCart.hide();
-          }
-        }
 
-        if (typeof removeItemResult == 'function') {
-          removeItemResult(_$item, _cart);
-        }
-      })
-      .fail(function(error) {
-        //console.log("erro ao remover", error.responseText);
-      })
-      .always(function() {
-        _$item.removeClass('removing');
-      });
+          if (typeof removeItemResult == 'function') {
+            removeItemResult(_$item, _cart);
+          }
+        })
+        .fail(function (error) {
+          //console.log("erro ao remover", error.responseText);
+        })
+        .always(function () {
+          _$item.removeClass('removing');
+        });
     }
   },
   setMsgResponse: function (_msg, _type, _$parent) {
@@ -271,9 +299,9 @@ window.store = {
 
     _$parent
       .find('[data-msg-retorno]')
-        .removeClass('success')
-        .removeClass('warning')
-        .removeClass('error');
+      .removeClass('success')
+      .removeClass('warning')
+      .removeClass('error');
 
     _$parent.find('[data-msg-retorno] [data-msg]').empty();
 
@@ -292,24 +320,25 @@ window.store = {
 
     $(_this.config.cartCount.attr).html(_itemsCount);
     $(_this.config.cartCount.text).html(_itemsCount);
-    $(_this.config.cartCount.textLabel).html(_itemsCount > 1 ? 'itens' : 'item');
+    $(_this.config.cartCount.textLabel).html(
+      _itemsCount > 1 ? 'itens' : 'item'
+    );
 
     if (_itemsCount > 0) {
       $('[data-cart-body]').parent().addClass('active');
     } else {
       $('[data-cart-body]').parent().removeClass('active');
     }
-
   },
   getCartCount: function () {
-    async function getCartItens () {
+    async function getCartItens() {
       let itens;
 
       try {
         itens = await $.ajax({
-          url: '/carrinho/itens', 
-          type: 'GET', 
-          dataType: 'text'
+          url: '/carrinho/itens',
+          type: 'GET',
+          dataType: 'text',
         });
 
         return itens;
@@ -324,22 +353,23 @@ window.store = {
         if (itens) {
           $(store.config.cartCount.attr).attr('data-cart-count-attr', total);
           $(store.config.cartCount.selector).html(total);
-  
+
           var $boxCart = $('[data-cart-body]');
-  
+
           if ($boxCart.length > 0) {
             if (total > 0) {
               template_store.headerCart.loadCart();
             } else {
-              $boxCart.html('<div class="empty"><p>Seu carrinho está vazio...</p></div>');
+              $boxCart.html(
+                '<div class="empty"><p>Seu carrinho está vazio...</p></div>'
+              );
             }
           }
         }
       });
-    };
+    }
   },
   submitForm: function (_$form) {
-
     _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
 
     if (!_$form.hasClass('sending')) {
@@ -349,34 +379,42 @@ window.store = {
         data: _$form.serialize(),
         beforeSend: function () {
           _$form.addClass('sending');
-        }
+        },
       })
-      .done(function() {
-        // console.info('foi');
-        // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
-        _$form.find('[data-msg-retorno] [data-msg-success]').addClass('visible');
-        _$form.find('[data-msg-retorno] [data-msg-error]').removeClass('visible');
-        _$form.find("button[type=submit]").text('Enviado');
+        .done(function () {
+          // console.info('foi');
+          // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
+          _$form
+            .find('[data-msg-retorno] [data-msg-success]')
+            .addClass('visible');
+          _$form
+            .find('[data-msg-retorno] [data-msg-error]')
+            .removeClass('visible');
+          _$form.find('button[type=submit]').text('Enviado');
 
-        setTimeout(function() {
-          _$form.find("button[type=submit]").text('Enviar');
-        }, 3500);
-        _$form[0].reset();
-      })
-      .fail(function() {
-        // console.info('foi, mas deu ruim');
-        _$form.find('[data-msg-retorno] [data-msg-success]').removeClass('visible');
-        _$form.find('[data-msg-retorno] [data-msg-error]').addClass('visible');
-        _$form.find("button[type=submit]").text('Falha ao enviar');
-        setTimeout(function() {
-          _$form.find("button[type=submit]").text('Enviar');
-        }, 3500);
-        // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
-      })
-      .always(function() {
-        //console.log("complete");
-        _$form.removeClass('sending');
-      });
+          setTimeout(function () {
+            _$form.find('button[type=submit]').text('Enviar');
+          }, 3500);
+          _$form[0].reset();
+        })
+        .fail(function () {
+          // console.info('foi, mas deu ruim');
+          _$form
+            .find('[data-msg-retorno] [data-msg-success]')
+            .removeClass('visible');
+          _$form
+            .find('[data-msg-retorno] [data-msg-error]')
+            .addClass('visible');
+          _$form.find('button[type=submit]').text('Falha ao enviar');
+          setTimeout(function () {
+            _$form.find('button[type=submit]').text('Enviar');
+          }, 3500);
+          // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
+        })
+        .always(function () {
+          //console.log("complete");
+          _$form.removeClass('sending');
+        });
     }
   },
   getPriceProd: function () {
@@ -384,23 +422,23 @@ window.store = {
     var attr = store.config.priceProds.attr;
 
     if ($(selector).length > 0) {
-      $(selector).each(function(index, value) {
+      $(selector).each(function (index, value) {
         var $this = $(this);
         var prodId = $(this).data(attr);
         var url = '/produto/preco/' + prodId;
 
-        if(prodId != '' && prodId != null) {
+        if (prodId != '' && prodId != null) {
           $.ajax({
             url: url,
             type: 'GET',
           })
-          .done(function(resp) {
-            // console.info(resp);
-            $this.html(resp);
-          })
-          .fail(function(resp) {
-            console.error(resp);
-          });
+            .done(function (resp) {
+              // console.info(resp);
+              $this.html(resp);
+            })
+            .fail(function (resp) {
+              console.error(resp);
+            });
         }
       });
     }
@@ -420,7 +458,7 @@ window.store = {
         errorsTxt.push('Informe a senha!');
       }
 
-      return {validated: validated, errors: errorsTxt};
+      return { validated: validated, errors: errorsTxt };
     },
     validateRegister: function (_$form) {
       var validated = true;
@@ -438,7 +476,9 @@ window.store = {
 
       if (_$form.find('[name="password"]').val() != '') {
         var pass = _$form.find('[name="password"]').val();
-        var confirmationPass = _$form.find('[name="password_confirmation"]').val();
+        var confirmationPass = _$form
+          .find('[name="password_confirmation"]')
+          .val();
 
         if (pass != confirmationPass) {
           validated = false;
@@ -446,7 +486,7 @@ window.store = {
         }
       }
 
-      return {validated: validated, errors: errorsTxt};
+      return { validated: validated, errors: errorsTxt };
     },
     validateRecover: function (_$form) {
       var validated = true;
@@ -457,37 +497,37 @@ window.store = {
         errorsTxt.push('Informe seu email!');
       }
 
-      return {validated: validated, errors: errorsTxt};
+      return { validated: validated, errors: errorsTxt };
     },
     logar: function (_$form) {
       if (!_$form.hasClass('sending')) {
         $.ajax({
           url: '/entrar',
           type: 'POST',
-          dataType: "json",
+          dataType: 'json',
           data: _$form.serialize(),
           beforeSend: function () {
             _$form.addClass('sending');
-          }
+          },
         })
-        .done(function(resp) {
-          //console.log("success", resp);
+          .done(function (resp) {
+            //console.log("success", resp);
 
-          if (resp.error) {
-            store.setMsgResponse(resp.error, 'error', _$form);
-          }
+            if (resp.error) {
+              store.setMsgResponse(resp.error, 'error', _$form);
+            }
 
-          if (resp.client) {
-            window.location.href = resp.redirect_to;
-          }
-        })
-        .fail(function(resp) {
-          //console.error("error", error.responseText);
-        })
-        .always(function() {
-          //console.log("complete");
-          _$form.removeClass('sending');
-        });
+            if (resp.client) {
+              window.location.href = resp.redirect_to;
+            }
+          })
+          .fail(function (resp) {
+            //console.error("error", error.responseText);
+          })
+          .always(function () {
+            //console.log("complete");
+            _$form.removeClass('sending');
+          });
       }
     },
     recoverPassord: function (_$form) {
@@ -495,64 +535,63 @@ window.store = {
         $.ajax({
           url: '/recuperar_senha',
           type: 'POST',
-          dataType: "json",
+          dataType: 'json',
           data: _$form.serialize(),
           beforeSend: function () {
             _$form.addClass('sending');
-          }
+          },
         })
-        .done(function(resp) {
-          //console.log("success", resp);
+          .done(function (resp) {
+            //console.log("success", resp);
 
-          if (resp.error) {
-            store.setMsgResponse(resp.error, 'error', _$form);
-          }
+            if (resp.error) {
+              store.setMsgResponse(resp.error, 'error', _$form);
+            }
 
-          if (resp.ok) {
-            store.setMsgResponse(resp.ok, 'success', _$form);
-          }
+            if (resp.ok) {
+              store.setMsgResponse(resp.ok, 'success', _$form);
+            }
 
-          /*if (resp.client) {
+            /*if (resp.client) {
             window.location.href = resp.redirect_to;
           }*/
-        })
-        .fail(function(resp) {
-          //console.error("error", error.responseText);
-        })
-        .always(function() {
-          //console.log("complete");
-          _$form.removeClass('sending');
-        });
+          })
+          .fail(function (resp) {
+            //console.error("error", error.responseText);
+          })
+          .always(function () {
+            //console.log("complete");
+            _$form.removeClass('sending');
+          });
       }
     },
   },
-}
+};
 
 window.template_store = {
   setMenuMobile: function () {
-    $("#menu-mobile").mmenu(
-    {
-      // slidingSubmenus: false,
-      extensions: [
-        "pagedim-black"
-      ],
-      navbar: {
-        add: true
+    $('#menu-mobile').mmenu(
+      {
+        // slidingSubmenus: false,
+        extensions: ['pagedim-black'],
+        navbar: {
+          add: true,
+        },
+      },
+      {
+        // configuration
+        offCanvas: {
+          pageSelector: '#wrapper',
+        },
       }
-    },
-    {
-      // configuration
-      offCanvas: {
-        pageSelector: "#wrapper"
-      }
-    });
+    );
 
-    mmenu = $("#menu-mobile").data('mmenu');
+    mmenu = $('#menu-mobile').data('mmenu');
 
-    $('[data-action="open-menu-mobile"]').on('click', function(event) {
+    $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
 
-      if ($("#menu-mobile").hasClass('mm-opened')) {
+      if ($('#menu-mobile').hasClass('mm-opened')) {
         mmenu.close();
       } else {
         mmenu.open();
@@ -573,13 +612,14 @@ window.template_store = {
         data: formData,
         beforeSend: function () {
           _$form.addClass('sending');
-        }
+        },
       })
         .done(function (resp) {
           //console.log("success");
           //console.info(resp);
 
-          var msgSuccess = 'Você receberá um e-mail quando o produto estiver disponível';
+          var msgSuccess =
+            'Você receberá um e-mail quando o produto estiver disponível';
 
           // Envia um email para o cliente saber que o usuário solicitou o avise-me
           $.ajax({
@@ -594,21 +634,20 @@ window.template_store = {
               sku: _$form.find('[name="sku"]').val(),
             },
           })
-          .done(function (resp) {
-            _$form.find("button[type=submit]").text("Enviado");
-            setTimeout(function () {
-              _$form.find("button[type=submit]").text("Enviar");
-            }, 3500);
-            _$form[0].reset();
-          })
-          .fail(function (error) {
-            _$form.find("button[type=submit]").text("Falha ao enviar");
-            setTimeout(function () {
-              _$form.find("button[type=submit]").text("Enviar");
-            }, 3500);
-          })
-          .always(function () {
-          })
+            .done(function (resp) {
+              _$form.find('button[type=submit]').text('Enviado');
+              setTimeout(function () {
+                _$form.find('button[type=submit]').text('Enviar');
+              }, 3500);
+              _$form[0].reset();
+            })
+            .fail(function (error) {
+              _$form.find('button[type=submit]').text('Falha ao enviar');
+              setTimeout(function () {
+                _$form.find('button[type=submit]').text('Enviar');
+              }, 3500);
+            })
+            .always(function () {});
 
           if (resp.error) {
             _$form.find('.msg-response').removeClass('happy').addClass('error');
@@ -616,19 +655,23 @@ window.template_store = {
             _$form.find('.msg-response').slideDown(350);
 
             setTimeout(function () {
-              _$form.find('.msg-response').removeClass('happy').removeClass('error');
+              _$form
+                .find('.msg-response')
+                .removeClass('happy')
+                .removeClass('error');
               _$form.find('.msg-response span').empty();
             }, 3500);
-
           } else {
             _$form.find('.msg-response').addClass('happy').removeClass('error');
             _$form.find('.msg-response span').html(msgSuccess);
 
             setTimeout(function () {
-              _$form.find('.msg-response').removeClass('happy').removeClass('error');
+              _$form
+                .find('.msg-response')
+                .removeClass('happy')
+                .removeClass('error');
               _$form.find('.msg-response span').empty();
             }, 3500);
-
           }
         })
         .fail(function (resp) {
@@ -666,7 +709,9 @@ window.template_store = {
 
       setTimeout(function () {
         // _$form.find('.msg-response').slideUp(350);
-        $btnComprar.removeClass('success').html($btnComprar.data('text-available'));
+        $btnComprar
+          .removeClass('success')
+          .html($btnComprar.data('text-available'));
       }, 3500);
 
       if ($body.width() > 768) {
@@ -688,14 +733,16 @@ window.template_store = {
           }, 150);
         }
       }
-
     } else if (_typeResult == 'erro-adicionar') {
       var errorText = JSON.parse(_result.responseText);
 
-      if (typeof (_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        $('html,body').animate({
-          scrollTop: _$boxResponse.offset().top
-        }, '250');
+      if (typeof _$boxResponse != 'undefined' && _$boxResponse.length > 0) {
+        $('html,body').animate(
+          {
+            scrollTop: _$boxResponse.offset().top,
+          },
+          '250'
+        );
 
         //console.info(errorText);
 
@@ -714,44 +761,42 @@ window.template_store = {
   /*
     Abre busca
   */
-  toggleSearch: function() {
+  toggleSearch: function () {
     $openSearch = $('#open-search');
     $closeSearch = $('#close-search');
     $searchContainer = $('.search-container');
 
-
-    $openSearch.click(function(e) {
+    $openSearch.click(function (e) {
       e.preventDefault();
 
       $searchContainer.addClass('active');
-    })
+    });
 
-    $closeSearch.click(function(e) {
+    $closeSearch.click(function (e) {
       e.preventDefault();
 
       $searchContainer.removeClass('active');
-    })
-
+    });
   },
   headerCart: {
     initDrawer: function () {
-      var button = document.getElementById("bt-drawer"); //botão para abrir o cartDrawer no header
-      button.addEventListener("click", window.componentCartDrawer.toggle);
+      var button = document.getElementById('bt-drawer'); //botão para abrir o cartDrawer no header
+      button.addEventListener('click', window.componentCartDrawer.toggle);
     },
-    
+
     loadCart: function (total) {
       store.updateCartCount(total.items_count);
       window.componentCartDrawer.open();
     },
-    
+
     show: function () {
       window.componentCartDrawer.open();
     },
   },
   home: {
     setFullbanner: function () {
-      const fullbannerSections = document.querySelectorAll('[data-fullbanner]');      
-      fullbannerSections.forEach(section => {
+      const fullbannerSections = document.querySelectorAll('[data-fullbanner]');
+      fullbannerSections.forEach((section) => {
         const carousel = section.querySelector('.swiper');
         const pagination = section.querySelector('.swiper-pagination');
         const next = section.querySelector('.swiper-button-next');
@@ -768,10 +813,10 @@ window.template_store = {
           pagination: {
             el: pagination,
             type: 'bullets',
-            clickable: true
-          },        
+            clickable: true,
+          },
         });
-      });     
+      });
     },
     setSliderHome: function () {
       var sliderSectionHome = new Swiper('#swiper-section', {
@@ -785,7 +830,7 @@ window.template_store = {
           clickable: true,
           renderBullet: function (index, className) {
             return '<span class="' + className + '"></span>';
-          }
+          },
         },
         breakpoints: {
           640: {
@@ -800,29 +845,33 @@ window.template_store = {
             slidesPerView: 3.3,
             spaceBetween: 40,
           },
-        }
-      })
+        },
+      });
     },
-    init: function () {     
+    init: function () {
       var _this = this;
       _this.setFullbanner();
       window.addEventListener('load', _this.setSliderHome);
 
-      $('.category-tabs .links a').on('click', function(e){
+      $('.category-tabs .links a').on('click', function (e) {
         e.preventDefault();
         $('.category-tabs .links a').removeClass('active');
         $(this).addClass('active');
         var tag = $(this).attr('href');
         $('.category-tabs .item').removeClass('active');
-        $('[data-link="'+ tag + '"]').addClass('active');
-      })
-    }
+        $('[data-link="' + tag + '"]').addClass('active');
+      });
+    },
   },
   product: {
     $sectionProduct: $('[data-section-product]'),
     $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
-    $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
-    $thumbsProduct: $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]'),
+    $sliderProduct: $('[data-section-product]').find(
+      '[data-product-images] [data-main-slider]'
+    ),
+    $thumbsProduct: $('[data-section-product]').find(
+      '[data-product-images] [data-slider-thumbs]'
+    ),
     sliderProduct: [],
     /*
       Exibe as primeiras imagens do produto
@@ -835,18 +884,13 @@ window.template_store = {
       var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
 
       if ($imagesWithoutSkus.length > 0) {
-
         /*
           Todas as imagens sem skus são exibidas sempre
         */
 
-        $imagesWithoutSkus
-          .removeClass('inactive')
-          .addClass('active');
+        $imagesWithoutSkus.removeClass('inactive').addClass('active');
 
-        $thumbsWithoutSkus
-          .removeClass('inactive')
-          .addClass('active');
+        $thumbsWithoutSkus.removeClass('inactive').addClass('active');
       } else {
         /*
           Percorre todas as variantes
@@ -856,11 +900,15 @@ window.template_store = {
             //console.info(variants[i]);
 
             // Procura a imagem que contém o sku e a exibe
-            _this.$sliderProduct.find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
+            _this.$sliderProduct
+              .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
               .addClass('active')
               .removeClass('inactive');
 
-            _this.$thumbsProduct.find('[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]')
+            _this.$thumbsProduct
+              .find(
+                '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
+              )
               .addClass('active')
               .removeClass('inactive');
           }
@@ -871,7 +919,7 @@ window.template_store = {
       var _this = this;
 
       var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
-        direction: 'vertical', 
+        direction: 'vertical',
         slidesPerView: 'auto',
         spaceBetween: 11,
         freemode: true,
@@ -890,7 +938,7 @@ window.template_store = {
         navigation: {
           nextEl: '.wrapper-slider .swiper-button-next',
           prevEl: '.wrapper-slider .swiper-button-prev',
-        }
+        },
       });
 
       this.sliderProduct.push(gallery);
@@ -916,19 +964,19 @@ window.template_store = {
         },
         breakpoints: {
           400: {
-            slidesPerView: 2
+            slidesPerView: 2,
           },
           640: {
-            slidesPerView: 2
+            slidesPerView: 2,
           },
           768: {
-            slidesPerView: 3
+            slidesPerView: 3,
           },
           1024: {
-            slidesPerView: 4
+            slidesPerView: 4,
           },
-        }
-      })
+        },
+      });
     },
     init: function () {
       var _this = this;
@@ -941,59 +989,69 @@ window.template_store = {
         _this.submitNotify();
       });
 
-      $('.tabs .titulo').on('click', function(){
+      $('.tabs .titulo').on('click', function () {
         var id = $(this).data('content');
 
         $('.tabs .titulo').removeClass('active');
         $(this).addClass('active');
 
         $('.contents .content').removeClass('active');
-        $(id).addClass('active')
-      })
+        $(id).addClass('active');
+      });
 
-      $('.infos-compra .minus').on('click', function(e){
+      $('.infos-compra .minus').on('click', function (e) {
         e.preventDefault();
-        if ($('.infos-compra [name="quantity"]').val() > 1){
-          $('.infos-compra [name="quantity"]').val(parseInt($('.infos-compra [name="quantity"]').val(), 10) - 1)
+        if ($('.infos-compra [name="quantity"]').val() > 1) {
+          $('.infos-compra [name="quantity"]').val(
+            parseInt($('.infos-compra [name="quantity"]').val(), 10) - 1
+          );
         }
       });
 
-      $('.infos-compra .plus').on('click', function(e){
+      $('.infos-compra .plus').on('click', function (e) {
         e.preventDefault();
-        $('.infos-compra [name="quantity"]').val(parseInt($('.infos-compra [name="quantity"]').val(), 10) + 1)
+        $('.infos-compra [name="quantity"]').val(
+          parseInt($('.infos-compra [name="quantity"]').val(), 10) + 1
+        );
       });
 
+      $(document).on(
+        'submit',
+        store.config.selectorFormProduct,
+        function (event) {
+          event.preventDefault();
 
-      $(document).on('submit', store.config.selectorFormProduct, function (event) {
-        event.preventDefault();
+          var $form = $(this);
+          var $parent = $form.closest(store.config.selectorWrapperProduct);
 
-        var $form = $(this);
-        var $parent = $form.closest(store.config.selectorWrapperProduct);
+          var $btnComprar = $parent.find(store.config.selectorBtnBuy);
 
-        var $btnComprar = $parent.find(store.config.selectorBtnBuy);
+          var respValidated = store.validateFormProduct($form);
+          var $boxResponse = $parent.find('.resp-validate');
 
-        var respValidated = store.validateFormProduct($form);
-        var $boxResponse = $parent.find('.resp-validate');
-
-        if (respValidated.validated) {
-          store.addItem($form, $parent);
-        } else {
-          //console.info('não foi');
-          store.setRespValidateProduct(respValidated, $form, $boxResponse);
+          if (respValidated.validated) {
+            store.addItem($form, $parent);
+          } else {
+            //console.info('não foi');
+            store.setRespValidateProduct(respValidated, $form, $boxResponse);
+          }
         }
-      });
-    }
+      );
+    },
   },
   tag: {
     init: function () {
-      $('.open-filter').on('click', function(){
-        if ($('#filtros').innerHeight() > 0){
-          $('#filtros').css('height', 0)
+      $('.open-filter').on('click', function () {
+        if ($('#filtros').innerHeight() > 0) {
+          $('#filtros').css('height', 0);
         } else {
-          $('#filtros').css('height', $('#filtros').find('.container-fluid').innerHeight() + 50)
+          $('#filtros').css(
+            'height',
+            $('#filtros').find('.container-fluid').innerHeight() + 50
+          );
         }
-      })
-    }
+      });
+    },
   },
   login: {
     init: function () {
@@ -1002,13 +1060,17 @@ window.template_store = {
         $(el).on('click', '[data-forget-password]', function (event) {
           event.preventDefault();
           $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-          $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+          $(el)
+            .find('.wrapper-form-recover')
+            .animate({ height: 'toggle' }, 500);
         });
 
         $(el).on('click', '[data-forget-password-back]', function (event) {
           event.preventDefault();
           $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-          $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+          $(el)
+            .find('.wrapper-form-recover')
+            .animate({ height: 'toggle' }, 500);
         });
 
         $(el).on('submit', '[data-form-login]', function (event) {
@@ -1050,7 +1112,7 @@ window.template_store = {
           }
         });
       });
-    }
+    },
   },
   popup: {
     closePopup: function (_popup) {
@@ -1078,18 +1140,17 @@ window.template_store = {
         _this.togglePopup(popup);
       });
 
-
       $(document).on('click', '[data-action="close-popup"]', function (event) {
         event.preventDefault();
         //console.info('event close-opopup');
         var popup = $(this).data('popup');
         _this.closePopup(popup);
       });
-    }
+    },
   },
   init: function () {
     var _this = this;
-    
+
     _this.setMenuMobile();
     store.getCartCount();
     store.getPriceProd();
@@ -1114,9 +1175,9 @@ window.template_store = {
     });
 
     this.toggleSearch();
-  }
-}
-$(function (){
+  },
+};
+$(function () {
   template_store.init();
 
   if (page == 'home') {
@@ -1136,4 +1197,7 @@ $(function (){
   }
 });
 
-console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
+console.log(
+  '%cVnda - Tecnologia em Ecommerce',
+  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
+);

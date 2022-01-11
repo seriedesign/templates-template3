@@ -65,7 +65,6 @@ img {
   }
 }
 
-
 /* Lazy load */
 
 .lazyload-container {
@@ -104,7 +103,7 @@ img {
   &.loaded {
     opacity: 1;
 
-    &+.skeleton {
+    & + .skeleton {
       opacity: 0;
     }
   }
@@ -115,23 +114,23 @@ img {
 /* Espaçamento da page */
 
 .page-bleed {
-  @include media('xxs') {
+  @include media("xxs") {
     padding: 0 1rem;
   }
 
-  @include media('xs') {
+  @include media("xs") {
     padding: 0 2rem;
   }
 
-  @include media('sm-md') {
+  @include media("sm-md") {
     padding: 0 5rem;
   }
 
-  @include media('md') {
+  @include media("md") {
     padding: 0 2.8rem;
   }
 
-  @include media('xlg') {
+  @include media("xlg") {
     padding: 0 5rem;
   }
 }
@@ -151,7 +150,7 @@ img {
 /* Responsive hiding */
 
 .hide-phone {
-  @include media('xxs') {
+  @include media("xxs") {
     display: none;
   }
 }
@@ -163,7 +162,7 @@ img {
 }
 
 .hide-desktop {
-  @include media('md') {
+  @include media("md") {
     display: none;
   }
 }

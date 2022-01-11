@@ -1,7 +1,6 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-
 .section-list-products {
   .topo-tag {
     text-align: center;
@@ -51,7 +50,7 @@
       font-size: 14px;
       text-transform: uppercase;
 
-      >span {
+      > span {
         font-weight: bold;
         padding-right: 5px;
       }
@@ -78,11 +77,11 @@
           margin-left: 15px;
           margin-bottom: 50px;
 
-          @include media ('sm-md') {
+          @include media("sm-md") {
             width: calc(25% - 30px);
           }
 
-          @include media ('xs') {
+          @include media("xs") {
             width: calc(50% - 30px);
           }
         }
@@ -98,7 +97,7 @@
 #filtros {
   height: 0;
   overflow: hidden;
-  transition: .3s;
+  transition: 0.3s;
   position: relative;
 
   .limpar-filtros {
@@ -116,14 +115,14 @@
     justify-content: flex-start;
     padding-bottom: 50px;
 
-    @include media('xs') {
+    @include media("xs") {
       flex-wrap: wrap;
     }
-    
+
     .filtro {
       width: 25%;
-      
-      @include media('xs') {
+
+      @include media("xs") {
         width: 50%;
         margin-bottom: 30px;
       }
