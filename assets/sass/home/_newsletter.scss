@@ -1,47 +1,50 @@
-.newsletter{
-  padding-top: 55px; 
-  background-color: #363636; 
+.newsletter {
+  padding-top: 55px;
+  background-color: $accent-color;
+
   .container-fluid {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    @include media('xs'){
+    @include media('xs') {
       flex-direction: column;
     }
 
-    .left{
+    .left {
       width: 40%;
-      @include media('xs'){
+
+      @include media('xs') {
         width: 100%;
         margin-bottom: 20px;
       }
 
-      h4{
+      h4 {
         font-size: 24px;
         line-height: 32px;
         color: $white;
-        @include media('xs'){
+
+        @include media('xs') {
           font-size: 20px;
         }
       }
     }
 
-    .right{
+    .right {
       width: 60%;
 
-      @include media('xs'){
+      @include media('xs') {
         width: 100%;
       }
 
-      form{
+      form {
         display: flex;
         align-items: center;
         justify-content: center;
         background-color: $white;
         padding: 7px;
 
-        input{
+        input {
           background: transparent;
           border: 0px;
           font-size: 13px;
@@ -51,7 +54,7 @@
           padding: 0 22px;
         }
 
-        button{
+        button {
           font-size: 14px;
           line-height: 19px;
           padding: 13px 36px;
@@ -61,8 +64,9 @@
           background: #CCCCCC;
           transition: .3s;
           cursor: pointer;
-          &:hover{
-            background-color: $accent-color;
+
+          &:hover {
+            background-color: $black;
             color: $white;
           }
         }

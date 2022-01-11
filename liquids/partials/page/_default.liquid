@@ -1,4 +1,6 @@
-{% load_banners position: 'fullbanner-page' %}
+
+{% assign position = page.slug | append: '-banner-principal' %%}
+{% load_banners position: position %}
 {% for banner in loaded_banners %}
   <div class="topo-page">
     {% if page.title != blank %}
@@ -7,10 +9,8 @@
       </div>
     {% endif %}
     {% if banner.file_url != nil %} 
-      <figure>
-        <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ page.title }}">
-        <div class="skeleton"></div>
-      </figure>
+      <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ page.title }}">
+      <div class="skeleton"></div>
     {% endif %}
   </div>
 {% endfor %}
@@ -25,6 +25,6 @@
     </div>
   </div>
   
-  {% assign position_grid = 'grid-' | append: page.slug %}
+  {% assign position_grid = page.slug | append: '-grid' %}
   {% render 'partials/page/section_banners_grid', position: position_grid %}
 </section>

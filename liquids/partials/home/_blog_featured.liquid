@@ -1,5 +1,5 @@
 {% capture html_posts %}
-  {% load_banners position: 'post' %}
+  {% load_banners position: 'home-post' %}
   {% for banner in loaded_banners limit: 3 %}
     <div class="post">
       <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
@@ -27,7 +27,7 @@
 {% if html_posts != '' %}
   <div class="posts section">
     <div class="container-fluid">
-      {% load_banners position: 'title-posts' %}        
+      {% load_banners position: 'home-titulo-posts' %}        
       {% for banner in loaded_banners  %}
         <div class="section-heading">
           <h2>{{ banner.subtitle }}</h2>

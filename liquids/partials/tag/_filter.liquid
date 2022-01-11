@@ -2,10 +2,10 @@
   <form action="" class="container-fluid">
 
     {% comment %}Filtro de cores - property1{% endcomment %}
-    {% render 'partials/tag/filtros/cor', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, i18n_filter_colors: 'Cor' %}
+    {% render 'partials/tag/filtros/cor', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
 
     {% comment %}Filtro de tamanhos - property2{% endcomment %}
-    {% render 'partials/tag/filtros/tamanho', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, i18n_filter_sizes: 'Tamanho' %}
+    {% render 'partials/tag/filtros/tamanho', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop %}
 
     <div class="filtro ordenacao">
       <strong>Ordenar</strong>
@@ -43,7 +43,7 @@
 
     {% comment %}Filtro de preços - banner{% endcomment %}
 
-    {% render 'partials/tag/filtros/preco', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, banner_filter_price: 'filter-price', i18n_filter_price: 'Preço' %}
+    {% render 'partials/tag/filtros/preco', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, banner_filter_price: 'filter-price' %}
     
     <a href="{{ home_url }}{{ tag.name }}" class="limpar-filtros">Limpar filtros</a>
   </form> 

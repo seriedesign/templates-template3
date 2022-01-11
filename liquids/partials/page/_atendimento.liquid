@@ -1,21 +1,6 @@
 {% body %}
-  <link rel="stylesheet" type="text/css" href="/pages/atendimento.css" inline>
+  <link rel="stylesheet" type="text/css" href="pages/atendimento.css" inline>
 {% endbody %}
-
-{% comment %}
-  Internacionalização
-{% endcomment %}
-
-{% assign lang_code = false %}
-
-{% if page.slug == "support" %}
-  {% assign lang_code = "_en" %}
-{% elsif page.slug == "ayuda" %}
-  {% assign lang_code = "_es" %}
-{% endif %}
-
-{% assign i18n_banner_atendimento = "page-banner-atendimento" %}
-{% assign i18n_banner_atendimento_item = "atendimento-item" %}
 
 {% assign form_title = "Formuláro de Contato" %}
 {% assign form_label_name = "Nome" %}
@@ -26,38 +11,9 @@
 {% assign form_message_success = "Obrigado!" %}
 {% assign form_message_error = "Ocorreu um erro ao enviar, tente novamente." %}
 
-{% if lang_code %}
-  {% assign i18n_banner_atendimento = i18n_banner_atendimento | append: lang_code %}
-  {% assign i18n_banner_atendimento_item = i18n_banner_atendimento_item | append: lang_code %}
-  
-  {% if lang_code contains "en" %}
-    {% assign form_title = "Contact Form" %}
-    {% assign form_label_name = "Name" %}
-    {% assign form_label_email = "E-mail" %}
-    {% assign form_label_subject = "Subject" %}
-    {% assign form_label_message = "Message" %}
-    {% assign form_submit = "Send" %}
-    {% assign form_message_success = "Thanks!" %}
-    {% assign form_message_error = "An error occurred while sending your message. Please, try again." %}
-  {% else %}
-    {% assign form_title = "Formulario de contacto" %}
-    {% assign form_label_name = "Nombre" %}
-    {% assign form_label_email = "Email" %}
-    {% assign form_label_subject = "Asunto" %}
-    {% assign form_label_message = "Mensaje" %}
-    {% assign form_submit = "Enviar" %}
-    {% assign form_message_success = "Tu mensaje ha sido enviado con éxito." %}
-    {% assign form_message_error = "Ocurrió un error." %}
-  {% endif %}
-{% endif %}
-
-{% comment %}
-  Fim da Internacionalização
-{% endcomment %}
-
 <section class="page-banner-md">
   <div class="container">
-    {% load_banners position: i18n_banner_atendimento %}
+    {% load_banners position: 'atendimento-banner' %}
     {% for banner in loaded_banners %}  
       <div class="content">
         {% assign title = banner.subtitle %}              
@@ -66,11 +22,11 @@
           {% assign title = titleParts[0] %}
           {% assign subtitle = titleParts[1] %}
         {% endif %}
-        <h2 data-aos="fade-up" data-aos-duration="500">{{ title }}</h2>
+        <h2>{{ title }}</h2>
         {% if subtitle %}
-          <h3 data-aos="fade-up" data-aos-duration="500">{{ subtitle }}</h3> 
+          <h3>{{ subtitle }}</h3> 
         {% endif %}
-        <div data-aos="fade-up" data-aos-duration="500">
+        <div>
           {{banner.description}}
         </div>
       </div>
@@ -126,7 +82,7 @@
 
     </div>
   </section>
-  {% load_banners position: i18n_banner_atendimento_item %}
+  {% load_banners position: 'atendimento-item' %}
   {% for banner in loaded_banners %}
     <section class="accordion">
       <input type="checkbox" name="collapse" id="handle{{forloop.index}}">

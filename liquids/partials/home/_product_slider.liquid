@@ -1,6 +1,6 @@
 {% assign loaded_tag = nil %}
 
-{% load_tag type: 'slider-home' %}
+{% load_tag name: 'home-slider' %}
 
 {% if loaded_tag.subtitle and loaded_tag.subtitle != '' %}
   {% assign slider_bg_color = loaded_tag.subtitle %}
@@ -19,7 +19,7 @@
         </div>
         <div class="slides swiper" id="swiper-section">
           <div class="swiper-wrapper">
-            {% load_products tag: "slider-home" %}
+            {% load_products tag: 'home-slider' %}
 
             {% for product in products %}
               <div class="swiper-slide">

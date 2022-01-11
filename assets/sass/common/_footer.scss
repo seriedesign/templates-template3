@@ -1,121 +1,88 @@
-.footer{
-  background: $black;
+.footer {
+  background: $accent-color;
   color: $white;
   padding: 50px 0;
 
-  a{
+  a {
     font-size: 13px;
     display: block;
     line-height: 23px;
     font-weight: normal;
-    &:hover{
-      color: $accent-color;
+
+    &:hover {
+      color: $black;
     }
   }
-  p{
+
+  p {
     line-height: 17px;
     font-size: 12px;
     font-weight: normal;
     display: block;
   }
 
-  h4{
+  h4 {
     text-transform: uppercase;
     font-weight: bold;
     font-size: 14px;
     line-height: 19px;
     margin-bottom: 17px;
   }
+
   .container-fluid {
     display: flex;
     justify-content: space-between;
 
-    @include media('xs'){
+    @include media('xs') {
       flex-direction: column;
     }
   }
 
-  .ass-vnda{
+  .ass-vnda {
     text-align: center;
     margin-top: 20px;
 
-    a{
+    a {
       margin-bottom: 0;
     }
   }
-  .column{
-    @include media('xs'){
+
+  .column {
+    @include media('xs') {
       margin-bottom: 40px;
     }
   }
 
-  .logo{
+  .logo {
     margin-bottom: 35px;
   }
 
-  .instagram{
-    width: 35%;
-    @include media('xs'){
-      width: 100%;
-    }
-    .content{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin: -10px;
-      margin-top: 20px;
-    }
-    .image{
-      height: 0;
-      width: calc(25% - 20px);
-      padding-bottom: calc(25% - 20px);
-      overflow: hidden;
-      position: relative;
-      margin: 10px;
-      
-      @include media('xs'){
-        width: calc(50% - 20px);
-        padding-bottom: calc(50% - 20px);
-      }
-      
-      img{
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-  }
-
-  .social{
+  .social {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     margin-top: 38px;
 
-    @include media('xs'){
+    @include media('xs') {
       margin-top: 20px;
     }
 
-    a{
+    a {
       display: flex;
       align-items: center;
       justify-content: center;
       margin-right: 30px;
       transition: .3s;
 
-      &:hover{
-        .icon{
-          color: $accent-color;
+      &:hover {
+        .icon {
+          color: $black;
         }
       }
     }
   }
 
-  .icon{
+  .icon {
     color: $white;
     width: 15px;
     height: 15px;

@@ -1,7 +1,5 @@
 {% load_posts from: 'instagram' %}
 
-<script>console.log({{ loaded_posts | json }})</script>
-
 {% capture html_instagram_posts %}
   {% assign count_posts = 0 %}
   {% for post in loaded_posts %}    
@@ -21,71 +19,45 @@
   {% endfor %}
 {% endcapture %}
 
-{% if html_instagram_posts != blank %}
-  {% capture html_section_header %}
-    {% load_banners position: 'instagram-titulo' %}
-    {% for banner in loaded_banners %}   
-      <div class="instagram-title">
-        {% if banner.subtitle != '' %}
-          <h3 class="title">{{ banner.subtitle }}</h3>
-          <p class="subtitle">{{ banner.description | strip_html }}</p>
-        {% endif %} 
-      </div>
-    {% endfor %}
-  {% endcapture %}
-{% endif %}
+{% load_banners position: 'home-texto-instagram' %}
 
-{% comment %} ========== {% endcomment %}
-{% if environment != 'staging' %}
-  <div class="instagram">
+{% capture html_section_header %}
+  {% for banner in loaded_banners %}
+    <div class="instagram-title container-fluid">
+      {{ banner.description }}
+    </div>
+  {% endfor %}
+{% endcapture %}
+
+{% capture instagram_placeholders %}
+  https://images.pexels.com/photos/3785803/pexels-photo-3785803.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940,
+  https://images.pexels.com/photos/3754253/pexels-photo-3754253.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940,
+  https://images.pexels.com/photos/3958948/pexels-photo-3958948.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940,
+  https://images.pexels.com/photos/7089075/pexels-photo-7089075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940,
+  https://images.pexels.com/photos/7089169/pexels-photo-7089169.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260,
+  https://images.pexels.com/photos/7089521/pexels-photo-7089521.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+{% endcapture %}
+{% assign instagram_placeholders = instagram_placeholders | replace: ' ', '' | split: ',' %}
+
+{% if environment != 'staging' and html_instagram_posts != blank %}
+  <div class="section instagram">
     {{ html_section_header }}
     <div class="content">
       {{ html_instagram_posts }}
     </div>
   </div>
 {% else %}
-    <div class="instagram">
-    <div class="instagram-title">
-      <h3 class="title">Instagram</h3>
-      <p class="subtitle">@seuinstagram</p>
-    </div>
+  <div class="section instagram">
+    {{ html_section_header }}
     <div class="content">
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
-      <div class="image">
-        <a href="" rel="external" target="_blank">
-          <img class="lazy" data-src="http://via.placeholder.com/320" alt="">
-          <div class="skeleton"></div>
-        </a>
-      </div>
+      {% for image in (1..6) %}
+        <div class="image">
+          <a>
+            <img class="lazy" data-src="{{ instagram_placeholders[forloop.index0] }}" alt="Placeholder Instagram" />
+            <div class="skeleton"></div>
+          </a>
+        </div>
+      {% endfor %}
     </div>
   </div>
 {% endif %}

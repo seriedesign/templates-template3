@@ -1,12 +1,8 @@
 {% body %}
-  <link rel="stylesheet" type="text/css" href="/pages/sobre.css" inline>
+  <link rel="stylesheet" type="text/css" href="pages/sobre.css" inline>
 {% endbody %}
 
-{% assign i18n_banner_fullbanner = "fullbanner-page" %}
-{% assign i18n_banner_sobre1 = "sobre1" %}
-{% assign i18n_banner_sobre2 = "sobre2" %}
-
-{% load_banners position: i18n_banner_fullbanner %}
+{% load_banners position: 'sobre-banner-principal' %}
 {% for banner in loaded_banners %}
   <div class="topo-page">
     {% if page.title != blank %}
@@ -15,16 +11,14 @@
       </div>
     {% endif %}
     {% if banner.file_url != nil %} 
-      <figure>
-        <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ page.title }}" />
-        <div class="skeleton"></div>
-      </figure>
+      <img class="lazy" data-src="{{ banner.file_url }}" alt="{{ page.title }}" />
+      <div class="skeleton"></div>
     {% endif %}
   </div>
 {% endfor %}
 
 <div class="container-fluid content-sobre">
-  {% load_banners position: i18n_banner_sobre1 %} 
+  {% load_banners position: 'sobre1' %} 
   {% for banner in loaded_banners %}
     <div class="sobre-1">
       <div class="left">
@@ -37,7 +31,7 @@
     </div>
   {% endfor %}
   
-  {% load_banners position: i18n_banner_sobre2 %}
+  {% load_banners position: 'sobre2' %}
   {% for banner in loaded_banners %}
     <div class="sobre-2">
       <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
