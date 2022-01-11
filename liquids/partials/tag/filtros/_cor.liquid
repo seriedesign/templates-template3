@@ -1,5 +1,7 @@
 {% assign cores = aggregations.properties.property1 | sort:'value' %}
 
+{% getparam 'property1_values' as params_color %}
+
 {% if aggregations.properties.property1.size > 0 %}
   <div class="filtro cor">
     <strong>Cor</strong>
@@ -7,17 +9,18 @@
     <ul>
       {% for cor in cores %}
         {% if cor.value != '' %}
-          {{ html_filtro_cor }}
+
           {% assign class_selected = '' %}
           {% assign attr_selected = '' %}
-          {% if params.cor contains cor.value %}
+
+          {% if params_color contains cor.value %}
             {% assign class_selected = 'selected' %}
             {% assign attr_selected = 'checked' %}
           {% endif %}
           
-          <li data-cor='{{ cor.value }}' class="{{ class_selected }}">        
+          <li class="{{ class_selected }}">        
             <input type="checkbox" name="property1_values[]" value="{{ cor.value }}" id="cor_{{ forloop.index0 }}" onChange="this.form.submit()" {{ attr_selected }}> 
-            <label for="cor_{{ forloop.index0 }}" ata-filter-cor="{{ cor.value }}" class="{{ class_selected }}">
+            <label for="cor_{{ forloop.index0 }}" data-filter-cor="{{ cor.value }}" class="label {{ class_selected }}">
               {% render 'partials/components/check_color', color: cor.value %} 
             </label>
           </li>

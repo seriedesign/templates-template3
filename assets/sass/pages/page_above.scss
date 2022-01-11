@@ -2,17 +2,19 @@
 @import "../base/mixins";
 @import "../components/section_banners_grid";
 
-.topo-page{
+.topo-page {
   text-align: center;
   position: relative;
   margin-bottom: 50px;
-  .title{
+
+  .title {
     width: 100%;
     text-align: left;
     padding: 100px 40px;
     position: relative;
     z-index: 1;
-    h2{
+
+    h2 {
       text-transform: uppercase;
       color: #FFFFFF;
       line-height: 40px;
@@ -20,7 +22,7 @@
     }
   }
 
-  img{
+  img {
     width: 100%;
     position: absolute;
     left: 0;
@@ -31,48 +33,53 @@
   }
 }
 
-.page-page{
-  .content, .depoimentos{
+.page-page {
+
+  .content,
+  .depoimentos {
     margin-bottom: 80px;
-    h1{
+
+    h1 {
       font-size: 34px;
       line-height: 45px;
       font-weight: bold;
-      color: $black;
       margin-bottom: 52px;
       text-align: center;
       text-transform: uppercase;
     }
-    h2{
+
+    h2 {
       font-size: 18px;
       margin-bottom: 24px;
       font-weight: bold;
-      color: $black;
       margin-bottom: 15px;
       text-align: center;
       text-transform: uppercase;
     }
-    p{
+
+    p {
       font-size: 14px;
       margin-bottom: 23px;
       line-height: 20px;
-      color: $black;
     }
   }
-  .content{
+
+  .content {
     max-width: 820px;
     margin: 0 auto;
     margin-bottom: 80px;
   }
 }
 
-.custom-page{
+.custom-page {
   margin-top: $margin-section;
   margin-bottom: 20px;
-  .section-heading{
+
+  .section-heading {
     text-align: center;
     padding: 0 0 37px;
-    .title{
+
+    .title {
       display: inline-block;
       position: relative;
       text-transform: uppercase;
@@ -81,11 +88,13 @@
       font-weight: 700;
     }
   }
-  .page-content{
+
+  .page-content {
     max-width: 820px;
     margin-left: auto;
     margin-right: auto;
-    p{
+
+    p {
       font-weight: 400;
       margin-bottom: 16px;
       font-size: 14px;

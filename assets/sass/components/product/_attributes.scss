@@ -2,7 +2,8 @@
   margin-top: 2rem;
 }
 
-.prod-option {
+.prod-option,
+.filtro {
   .option-title {
     font-weight: 400;
     display: flex;
@@ -24,6 +25,7 @@
     align-items: center;
     justify-content: flex-start;
     flex-wrap: wrap;
+    color: $black;
 
     @include media("xxs") {
       justify-content: center;
@@ -52,6 +54,8 @@
 
   input:checked + .label,
   .label:hover {
+    color: $accent-color;
+
     .color,
     .text {
       color: $accent-color;

@@ -1,29 +1,33 @@
-// .window-loading{
-//   .fullbanner{
-//     height: 100vh;
-//     background: $white;
-//   }
-// }
-
-.fullbanner{
+.fullbanner {
   margin-bottom: 60px;
-  @include media('xs'){
+
+  @include media('xs') {
     margin-bottom: 15px;
   }
-  img{
+
+  img {
     width: 100%;
   }
-  &.mobile{
+
+  &.mobile {
     display: none;
-    @include media('xs'){
+
+    @include media('xs') {
       display: block;
     }
   }
-  &.desktop{
-    @include media('xs'){
+
+  &.desktop {
+    @include media('xs') {
       display: none;
     }
+
+    img {
+      min-height: 100vh;
+      object-fit: cover;
+    }
   }
+
   .video-wrapper {
     padding: 41.65% 0 0;
     position: relative;
@@ -36,7 +40,8 @@
       height: 100%;
     }
   }
-  .content{
+
+  .content {
     position: absolute;
     left: 0%;
     top: 0%;
@@ -46,12 +51,14 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    @include media('xs'){
+
+    @include media('xs') {
       padding: 10%;
       opacity: 1;
       transform: translateY(0px);
     }
-    .title{
+
+    .title {
       display: inline-block;
       position: relative;
       text-transform: uppercase;
@@ -59,8 +66,8 @@
       line-height: 45px;
       font-weight: 700;
     }
-    
-    .subtitle{
+
+    .subtitle {
       font-weight: 400;
       margin-bottom: 16px;
       font-size: 14px;
@@ -68,7 +75,7 @@
       max-width: 324px;
       margin-top: 0;
     }
-    
+
     .btn {
       text-align: center;
       width: max-content;
@@ -80,37 +87,43 @@
       font-size: 14px;
       line-height: 19px;
     }
+
     &.left-center,
     &.left-top,
-    &.left-bottom{
+    &.left-bottom {
       text-align: left;
       align-items: flex-start;
     }
+
     &.right-center,
     &.right-top,
-    &.right-bottom{
+    &.right-bottom {
       text-align: right;
       align-items: flex-end;
     }
+
     &.center-center,
     &.center-top,
-    &.center-bottom{
+    &.center-bottom {
       text-align: center;
       align-items: center;
     }
+
     &.right-top,
     &.left-top,
-    &.center-top{
+    &.center-top {
       justify-content: flex-start;
     }
+
     &.right-bottom,
     &.left-bottom,
-    &.center-bottom{
+    &.center-bottom {
       justify-content: flex-end;
     }
+
     &.right-center,
     &.left-center,
-    &.center-center{
+    &.center-center {
       justify-content: center;
     }
   }

@@ -1,9 +1,10 @@
-.posts{
+.posts {
   padding: 45px 0;
+
   .section-heading {
     text-align: center;
     padding: 0 0 37px 0;
-    
+
     h2 {
       display: inline-block;
       position: relative;
@@ -13,68 +14,84 @@
       font-weight: bold;
     }
   }
-  .content{
+
+  .content {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
     margin: -12.5px;
-    @include media('xs'){
+
+    @include media('xs') {
       flex-direction: column;
       margin: 0;
     }
-    .post{
+
+    .post {
       width: 33.33%;
       margin: 12.5px;
       text-align: left;
       position: relative;
-      @include media('xs'){
+
+      @include media('xs') {
         width: calc(100% - 25px);
       }
-      &:hover{
-        .text{
+
+      &:hover {
+        .text {
           opacity: 1;
         }
       }
-      img{
+
+      img {
+        width: 100%;
         max-width: 100%;
       }
-      .text{
+
+      .text {
         padding: 48px 30px;
         position: absolute;
         left: 0;
+        top: 0;
         bottom: 0;
         width: 100%;
         opacity: 0;
         transition: .3s;
-        @include media('xs'){
+        background-color: #ffffff8a;
+
+        @include media('xs') {
           opacity: 1;
         }
       }
-      h3{
+
+      h3 {
         font-weight: bold;
         margin-bottom: 4px;
         font-size: 18px;
         line-height: 24px;
         text-transform: uppercase;
       }
-      h6{
+
+      h6 {
         font-weight: normal;
         margin-bottom: 16px;
         font-size: 14px;
         line-height: 19px;
         text-transform: uppercase;
       }
-      p{
+
+      p {
         font-size: 14px;
         font-weight: normal;
         line-height: 20px;
         margin-bottom: 16px;
       }
-      .cta{
+
+      .cta {
         font-size: 14px;
         line-height: 19px;
         position: relative;
-        &:after{
+
+        &:after {
           content: '';
           left: 0;
           top: calc(100% + 7.5px);

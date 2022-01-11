@@ -1,5 +1,5 @@
 
-{% assign position = page.slug | append: '-banner-principal' %%}
+{% assign position = page.slug | append: '-banner-principal' %}
 {% load_banners position: position %}
 {% for banner in loaded_banners %}
   <div class="topo-page">

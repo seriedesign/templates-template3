@@ -1,0 +1,16 @@
+@import "base/variables";
+@import "fonts";
+
+#wrapper {
+  --font-sans: "Bitter", serif;
+  --color-highlight: #65462F;
+}
+
+#wrapper .cta-button {
+  @extend .btn-primary !optional;
+}
+
+#wrapper .logo {
+  max-width: 150px;
+  object-fit: contain;
+}

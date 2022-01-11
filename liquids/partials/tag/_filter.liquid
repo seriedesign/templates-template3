@@ -11,21 +11,21 @@
       <strong>Ordenar</strong>
       <ul>
         {% for option in sort_options %}
+
           {% assign class_selected = '' %}
           {% assign attr_selected = '' %}
-          {% if option.value != '' %}
-            {% if params.sort contains option.value %}
-              {% assign class_selected = 'selected' %}
-              {% assign attr_selected = 'checked' %}
-            {% endif %}
+
+          {% if params_sort contains option.value %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
           {% endif %}
-          {% if params.sort == nil or params.sort == '' %}
-            {% if option.value == '' %}
-              {% assign class_selected = 'selected' %}
-              {% assign attr_selected = 'checked' %}
-            {% endif %}
+
+          {% if option.value == '' and params_sort == nil %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
           {% endif %}
-          <li class="{{ class_selected }}" data-test='{{ params }}'>
+
+          <li class="{{ class_selected }}">
             <input
               type="radio"
               name="sort"
@@ -33,7 +33,7 @@
               id="sort_{{ forloop.index0 }}"
               onChange="this.form.submit()"
               {{ attr_selected }} >
-            <label for="sort_{{ forloop.index0 }}">
+            <label class="label" for="sort_{{ forloop.index0 }}">
               {{ option.label }}
             </label>
           </li>
@@ -45,6 +45,6 @@
 
     {% render 'partials/tag/filtros/preco', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, banner_filter_price: 'filter-price' %}
     
-    <a href="{{ home_url }}{{ tag.name }}" class="limpar-filtros">Limpar filtros</a>
+    <a href="/{{ tag.name }}" class="limpar-filtros">Limpar filtros</a>
   </form> 
 </section>

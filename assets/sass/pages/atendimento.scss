@@ -1,17 +1,15 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-$main-color: #000;
-$main-bg-color: #fff;
-$font-color: #000;
-
-// ##############################
-// .page-banner-md
-// ##############################
+$main-color: $accent-color;
+$main-bg-color: transparent;
+$font-color: $accent-color;
 
 .page-banner-md {
   position: relative;
   width: 100%;
+  padding-top: 3rem;
+
   .container {
     padding-right: 0;
     padding-left: 0;
@@ -24,6 +22,7 @@ $font-color: #000;
     flex-direction: column;
     width: 90%;
   }
+
   .content {
     h2 {
       font-weight: bold;
@@ -32,22 +31,19 @@ $font-color: #000;
       line-height: 45px;
       text-align: center;
       margin-bottom: 52px;
-      text-transform: uppercase;
     }
+
     h3 {
       font-size: 18px;
       line-height: 24px;
       font-weight: bold;
       margin-bottom: 15px;
-      text-transform: uppercase;
-      color: #363636;
       text-align: center;
     }
-    p{
-      font-size: 14px;
-      line-height: 20px;
+
+    p {
+      line-height: 1.5;
       margin-bottom: 70px;
-      color: #363636;
     }
   }
 }
@@ -56,7 +52,7 @@ $font-color: #000;
 /*
  CSS for the main interaction
 */
-.accordion > input[type="checkbox"] {
+.accordion>input[type="checkbox"] {
   position: absolute;
   left: -100vw;
 }
@@ -67,22 +63,21 @@ $font-color: #000;
   transition: all 0.3s ease;
   padding: 0;
   margin-bottom: 0;
+
   p {
-    font-size: 14px;
-    line-height: 19px;
-    font-weight: normal;
-    margin-bottom: 10px;
+    line-height: 1.5;
+    margin-bottom: 1rem;
   }
 }
 
-.accordion > input[type="checkbox"]:checked ~ .content {
+.accordion>input[type="checkbox"]:checked~.content {
   height: auto;
   max-height: unset;
   overflow: visible;
   padding: 20px 0;
 }
 
-.accordion > input[type="checkbox"]:checked ~ .handle {
+.accordion>input[type="checkbox"]:checked~.handle {
   &::after {
     content: '-';
   }
@@ -92,8 +87,8 @@ $font-color: #000;
   display: block;
 }
 
-.accordions.container{
-  border-top: 1px solid black;
+.accordions.container {
+  border-top: 1px solid $accent-color;
   margin-right: auto;
   margin-left: auto;
   width: 90%;
@@ -106,6 +101,7 @@ $font-color: #000;
 .accordion {
   color: $font-color;
 }
+
 .handle {
   border-bottom: 1px solid $main-color;
   padding: 16px 0;
@@ -116,6 +112,7 @@ $font-color: #000;
   text-transform: uppercase;
   font-weight: normal;
   cursor: pointer;
+
   &::after {
     content: '+';
     position: absolute;
@@ -123,9 +120,10 @@ $font-color: #000;
     right: 0;
     font-size: 20px;
     top: 50%;
-    transform: translateY(-50%);    
+    transform: translateY(-50%);
   }
-  label{
+
+  label {
     cursor: pointer;
   }
 }
@@ -133,7 +131,7 @@ $font-color: #000;
 .msg-retorno {
   clear: both;
 
-  & > div {
+  &>div {
     &:not(:empty) {
       display: block;
       float: left;
@@ -172,7 +170,6 @@ $font-color: #000;
     font-size: 13px;
     text-align: center;
     letter-spacing: 0.05em;
-    color: $font-color;
     line-height: 1.5em;
     padding: 5px;
     margin-top: 5px;
@@ -189,12 +186,13 @@ $font-color: #000;
 .box-contato {
   max-width: 500px;
   margin: 0 auto;
+
   .field {
     margin-bottom: 20px;
     width: 100%;
     padding: 0 15px;
 
-    label, 
+    label,
     .label {
       font-size: 16px;
       font-weight: 300;
@@ -205,7 +203,7 @@ $font-color: #000;
       display: block;
       border-radius: 0;
       box-shadow: none;
-      border: 1px solid transparent;          
+      border: 1px solid transparent;
       border-bottom: 1px solid $main-color;
       background: transparent;
       height: 35px;
@@ -230,9 +228,9 @@ $font-color: #000;
       width: 100%;
       display: block;
       cursor: not-allowed;
-    }b
+    }
 
-    &.field-forget-password {
+    b &.field-forget-password {
       width: 50%;
       display: flex;
       align-items: center;
@@ -255,15 +253,16 @@ $font-color: #000;
       // width: 50%;
       // text-align: right;
       margin-top: 0px;
+
       .btn-aware {
         display: inline-block;
         font-size: 14px;
         text-transform: uppercase;
-        border: 1px solid black;
+        border: 1px solid $accent-color;
         padding: 15px;
         width: 100%;
         outline-style: none;
-        background: black;
+        background: $accent-color;
         color: white;
         cursor: pointer;
       }
@@ -280,17 +279,18 @@ $font-color: #000;
         z-index: 11;
         font-size: 12px;
         background-color: white;
-        transition: all .3s cubic-bezier(.45,0,.14,1.03);
+        transition: all .3s cubic-bezier(.45, 0, .14, 1.03);
       }
 
       label {
+
         &.not-empty,
         &.on-focus {
           .label {
             top: -1.5em;
             left: 15px;
             font-size: 12px;
-            transition: all .3s cubic-bezier(.45,0,.14,1.03);
+            transition: all .3s cubic-bezier(.45, 0, .14, 1.03);
           }
         }
       }

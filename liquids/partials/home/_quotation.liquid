@@ -7,8 +7,8 @@
         <img class="lazy" data-src="{{ banner.file_url | resize: '100x' }}" alt="{{ banner.title }}">
         <div class="skeleton"></div>
       </figure>
-      <span class="subtitle">{{ banner.subtitle | split: '-' | first }}</span>
-      <span class="desc">{{ banner.subtitle | split: '-' | last }}</span>
+      <p class="subtitle">{{ banner.subtitle | split: '-' | first }}</p>
+      <p class="desc">{{ banner.subtitle | split: '-' | last }}</p>
     </div>
   </div>
 {% endfor %}

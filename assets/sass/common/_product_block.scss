@@ -8,7 +8,7 @@
       filter: brightness(.9);
 
       .buy {
-        bottom: 30px;
+        bottom: 2rem;
       }
 
       .img-container {
@@ -28,18 +28,18 @@
 
     .buy {
       position: absolute;
-      bottom: -60px;
+      bottom: -3.75rem;
       text-align: center;
       width: max-content;
-      padding: 13px 23px;
+      padding: 0.813rem 1.438rem;
       background: $black;
       color: $white;
       text-transform: uppercase;
       font-weight: 300;
-      font-size: 14px;
+      font-size: 0.875rem;
       transition: .3s;
       z-index: 2;
-      line-height: 19px;
+      line-height: 1.188rem;
       left: 50%;
       transform: translateX(-50%);
     }
@@ -80,10 +80,10 @@
   }
 
   .product-bottom {
-    padding-top: 10px;
+    padding-top: 0.625rem;
 
     .name {
-      margin-bottom: 12px;
+      margin-bottom: 0.75rem;
       font-size: 1rem;
       min-height: 2.6rem;
       line-height: 1.3rem;
@@ -99,9 +99,9 @@
 
       .cmp-price-original-price {
         opacity: .7;
-        font-size: 12px;
+        font-size: 0.75rem;
         text-decoration: line-through;
-        margin-right: 5px;
+        margin-right: 0.313rem;
       }
     }
   }
