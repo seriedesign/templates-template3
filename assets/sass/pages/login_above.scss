@@ -1,132 +1,45 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.section-heading {
-  text-align: center;
-  padding-top: 80px;
-  padding-bottom: 39px;
-
-  h1 {
-    display: inline-block;
-    position: relative;
-    font-size: 34px;
-    line-height: 45px;
-  }
-}
-
-.login-body {
-  width: 90%;
-  max-width: 850px;
-  margin: 0 auto;
-  display: flex;
-  padding-bottom: 50px;
-  justify-content: space-between;
-
-  @include media("xs") {
-    flex-direction: column;
+.page-login {
+  .login-header {
+    padding-top: 2.857rem;
+    text-align: center;
   }
 
-  .box-login,
-  .box-register {
-    width: 48%;
-
-    @include media("xs") {
-      width: 100%;
-      margin-bottom: 50px;
+  @include media("sm") {
+    .title-login {
+      font-size: 1.714rem;
     }
-
-    .title-form {
-      font-size: 18px;
-      line-height: 24px;
-      font-weight: medium;
-      margin-bottom: 34px;
-    }
-
-    form {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .field {
-      width: 100%;
-
-      &.field-forget-password,
-      &.field-submit {
-        width: calc(50% - 10px);
-      }
-
-      label {
-        font-size: 12px;
-        line-height: 16px;
-        display: block;
-        margin-bottom: 10px;
-        text-transform: uppercase;
-      }
-
-      input {
-        height: 45px;
-        border: 1px solid $black;
-        text-align: left;
-        text-indent: 18px;
-        font-style: normal;
-        font-size: 16px;
-        width: calc(100% - 2px);
-        margin-bottom: 20px;
-
-        &:focus {
-          outline: none;
-        }
-      }
-
-      .fa {
-        margin-right: 10px;
-      }
-    }
-
-    .form {
-      width: 100%;
-      margin: 0 auto;
-
-      &.wrapper-form-recover {
-        display: none;
-      }
-    }
-
-    .msg-retorno {
-      width: 100%;
-    }
-
-    .btn-submit {
-      color: $white;
-      padding: 15px 25px;
-      display: inline-block;
-      background: $black;
+  }
+  input{
+    border: 1px solid transparent;
+    box-shadow: 0 0 20px #00000017;
+    &:focus{
       border: 1px solid $black;
-      border-radius: 0;
-      cursor: pointer;
+      box-shadow: 0 0 20px #00000017;
+    }
+  }
+  label{
+    padding: 10px;
+  }
+  button.cmp-login-block{
+    background: $black;
+    color: $white;
+    &:hover{
+      background: $accent-color;
+      color: $white;
+    }
+  }
+  .cmp-login-w-4\/5{
+    @include media('xs'){
       width: 100%;
-      font-weight: normal;
-      font-size: 16px;
-      text-transform: uppercase;
     }
-
-    .forget-password {
-      color: $black;
-      font-size: 14px;
-      display: block;
-      text-align: left;
-    }
-
-    .btn-fb {
-      color: $black;
-      font-size: 14px;
-      display: block;
-      margin-bottom: 20px;
-      text-align: center;
-      margin-top: 20px;
-      display: none;
-    }
+  }
+  .cmp-login-mb-6{
+    margin-bottom: 1rem;
+  }
+  .cmp-login-gap-4{
+    gap: 1rem
   }
 }
