@@ -1,7 +1,7 @@
-import Auth from '../common/loginAction';
+import Login from '../common/login';
 import { setMsgResponse } from '../components/utilities';
 
-const login = {
+const LoginPage = {
   init: function () {
     // default
     var e = $("[data-wrapper-login]"),
@@ -24,20 +24,20 @@ const login = {
       $(t).on("submit", "[data-form-login]", function (e) {
         e.preventDefault();
         var t = $(this),
-            a = Auth.validateLogin(t);
-        a.validated ? Auth.logar(t) : setMsgResponse(a.errors, "error", $(this));
+            a = Login.validateLogin(t);
+        a.validated ? Login.logar(t) : setMsgResponse(a.errors, "error", $(this));
       }),
       $(t).on("submit", "[data-form-register]", function (e) {
         e.preventDefault();
         var t = $(this),
-            a = Auth.validateRegister(t);
-        a.validated ? Auth.logar(t) : setMsgResponse(a.errors, "error", $(this));
+            a = Login.validateRegister(t);
+        a.validated ? Login.logar(t) : setMsgResponse(a.errors, "error", $(this));
       }),
       $(t).on("submit", "[data-form-recover]", function (e) {
         e.preventDefault();
         var t = $(this),
-            a = Auth.validateRecover(t);
-        a.validated ? Auth.recoverPassord(t) : setMsgResponse(a.errors, "error", $(this));
+            a = Login.validateRecover(t);
+        a.validated ? Login.recoverPassord(t) : setMsgResponse(a.errors, "error", $(this));
       });
     }),
     $("[data-label-input]").on("focus", "input, textarea, select", function () {
@@ -54,4 +54,4 @@ const login = {
   },
 };
 
-export default login;
+export default LoginPage;

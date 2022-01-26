@@ -1,9 +1,6 @@
 import { setMsgResponse } from '../components/utilities';
 
-// ===============================================================
-// Ações de login
-// ===============================================================
-const auth = {
+const Login = {
   validateLogin: function (_$form) {
     var validated = true;
     var errorsTxt = [];
@@ -125,4 +122,4 @@ const auth = {
   },
 };
 
-export default auth;
+export default Login;

@@ -1,6 +1,6 @@
 import HeaderCart from '../common/headerCart';
 
-const store = {
+const Store = {
   openCartDrawer: true,
   openCartDrawerMobile: true,
 
@@ -195,4 +195,4 @@ const store = {
   }
 }
 
-export default store;
+export default Store;

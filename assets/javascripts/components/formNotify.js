@@ -1,4 +1,4 @@
-const formNotify = {
+const FormNotify = {
   submit: function (_$form) {
     var formData = _$form.serialize();
   
@@ -102,4 +102,4 @@ const formNotify = {
   }
 }
 
-export default formNotify;
+export default FormNotify;

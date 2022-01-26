@@ -1,3 +1,5 @@
+import Zoom from '../components/zoom.js';
+
 import FormNotify from '../components/formNotify';
 import Store from '../components/store';
 import Variants from '../components/variants';
@@ -7,7 +9,7 @@ Swiper.use([Navigation]);
 
 window.sliderProduct = [];
 
-const product = {
+const Product = {
   $sectionProduct: $('[data-section-product]'),
   $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
   $sliderProduct: $('[data-section-product]').find(
@@ -122,17 +124,31 @@ const product = {
     });
   },
   init: function () {
-    var _this = this;
-
-    _this.showFirstImages();
-    _this.setGallery();
-
+    this.showFirstImages();
+    this.setGallery();
     Variants.init();
 
     window.addEventListener('load', () => {
-      _this.setRelateds();
+      this.setRelateds();
       FormNotify.init();
     });
+
+    var mzOptions = { 
+      expand: "off", 
+      zoomOn: "click",
+      zoomPosition: "inner", 
+      expandZoomMode: "off",
+      textHoverZoomHint: "",
+      textClickZoomHint: "Clique para dar zoom"
+    };
+    var mzMobileOptions = {
+      zoomWidth: 30, 
+      zoomOn: "click", 
+      zoomPosition: "inner", 
+      expand: "off", 
+      expandZoomMode: "off",
+      textClickZoomHint: 'Dois toques para o zoom'
+    };
 
     $('.tabs .titulo').on('click', function () {
       var id = $(this).data('content');
@@ -181,4 +197,4 @@ const product = {
   },
 };
 
-export default product;
+export default Product;

@@ -1,7 +1,4 @@
-// ===============================================================
-// Ações referente ao cart_drawer e ao carrinho de produtos
-// ===============================================================
-const headerCart = {
+const HeaderCart = {
   button: document.querySelector('[data-toggle-cart]'),
   selector: '[data-cart-count]',
   attr: '[data-cart-count-attr]',
@@ -50,4 +47,4 @@ const headerCart = {
   }
 };
 
-export default headerCart;
+export default HeaderCart;

@@ -1,4 +1,4 @@
-const search = {
+const Search = {
   init: function() {
     var $openSearch = $('#open-search');
     var $closeSearch = $('#close-search');
@@ -19,4 +19,4 @@ const search = {
   }
 }
 
-export default search;
+export default Search;

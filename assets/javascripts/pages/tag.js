@@ -1,4 +1,4 @@
-const tag = {
+const Tag = {
   init: function () {
     $('.open-filter').on('click', function () {
       if ($('#filtros').innerHeight() > 0) {
@@ -13,4 +13,4 @@ const tag = {
   },
 };
 
-export default tag;
+export default Tag;

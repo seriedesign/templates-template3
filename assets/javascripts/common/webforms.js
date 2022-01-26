@@ -1,7 +1,4 @@
-// ===============================================================
-// Envio padrão dos Webforms
-// ===============================================================
-const webforms = {
+const Webforms = {
   submitForm: function(_$form) {
     _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
 
@@ -59,4 +56,4 @@ const webforms = {
   }
 }
 
-export default webforms;
+export default Webforms;

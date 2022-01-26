@@ -6,28 +6,6 @@
   <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
-{% body %}
-  <script>
-    var mzOptions = { 
-      expand: "off", 
-      zoomOn: "click",
-      zoomPosition: "inner", 
-      expandZoomMode: "off",
-      textHoverZoomHint: "",
-      textClickZoomHint: "Clique para dar zoom"
-    };
-    var mzMobileOptions = {
-      zoomWidth: 30, 
-      zoomOn: "click", 
-      zoomPosition: "inner", 
-      expand: "off", 
-      expandZoomMode: "off",
-      textClickZoomHint: 'Dois toques para o zoom'
-    };
-  </script>
-  <script async src="{{ 'zoom.js' | javascript_path }}"></script>
-{% endbody %}
-
 {% assign current_product = product %}
 {% assign tag_medidas = false %}
 

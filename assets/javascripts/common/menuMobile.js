@@ -1,4 +1,4 @@
-const setMenuMobile = {
+const MenuMobile = {
   init: function() {
     $('#menu-mobile').mmenu(
       {
@@ -30,4 +30,4 @@ const setMenuMobile = {
   }
 };
 
-export default setMenuMobile
+export default MenuMobile
