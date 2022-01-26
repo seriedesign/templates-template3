@@ -1,3 +1,5 @@
+import Mmenu from 'mmenu-js';
+
 const MenuMobile = {
   init: function() {
     $('#menu-mobile').mmenu(
