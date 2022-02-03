@@ -1,5 +1,6 @@
 @import "../base/variables";
 @import "../base/mixins";
+@import "../components/tag/filters";
 
 .section-list-products {
   .topo-tag {
@@ -26,34 +27,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-  }
-
-  .filter {
-    padding: 27px 0;
-
-    .container-fluid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .open-filter,
-    .product-count {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 19px;
-      color: $black;
-      cursor: pointer;
-      text-transform: uppercase;
-      font-size: 14px;
-      text-transform: uppercase;
-
-      > span {
-        font-weight: bold;
-        padding-right: 5px;
-      }
     }
   }
 
@@ -90,55 +63,6 @@
       .without-products {
         margin: 50px auto;
       }
-    }
-  }
-}
-
-#filtros {
-  height: 0;
-  overflow: hidden;
-  transition: 0.3s;
-  position: relative;
-
-  .limpar-filtros {
-    position: absolute;
-    bottom: 30px;
-    font-size: 14px;
-    text-align: center;
-    width: 100%;
-    left: 0;
-  }
-
-  .container-fluid {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding-bottom: 50px;
-
-    @include media("xs") {
-      flex-wrap: wrap;
-    }
-
-    .filtro {
-      width: 25%;
-
-      @include media("xs") {
-        width: 50%;
-        margin-bottom: 30px;
-      }
-
-      strong {
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-    }
-
-    @import "../components/product/attributes";
-
-    .filtro.ordenacao ul,
-    .filtro.preco ul {
-      flex-direction: column;
-      align-items: flex-start;
     }
   }
 }

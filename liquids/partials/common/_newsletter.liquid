@@ -1,125 +1,49 @@
-{% comment %} ========== {% endcomment %}
+{% load_banners position: 'newsletter-popup' %}
+{% for banner in loaded_banners limit: 1 %}
+  <link rel="stylesheet" href="{{ 'newsletter-popup.v2.css' | component_path }}">
+  <script async src="{{ 'newsletter-popup.v2.js' | component_path }}"></script>
 
-{% load_banners position: 'popup-newsletter' %}
-{% for banner in loaded_banners limit: 4 %}
-  {% assign banner_color = '#fff' %}
-  {% assign banner_text = banner.description %}
-  {% assign banner_updated = banner.updated_at %}
-  {% assign promo_code = '' %}
-  {% assign has_promo = false %}
+  {% assign successMessage = 'Obrigado!' %}
+  {% assign description = banner.description | strip_html %}
 
-  {% if banner.color and banner.color != '' %}
-    {% assign banner_color = banner.color %}
-  {% endif %}
-
-  {% comment %}
-    - Pode ou não haver promo ao assinar a newsletter
-    - Se houver divisão, significa que há promo a exibir
-    - Comportamento de promo é sobrescrever conteúdo através do JS, para não exibir o código por inspect
-    - has_promo define comportamento do javascript
-  {% endcomment %}
   {% if banner.description contains '<hr/>' %}
-    {% assign banner_text = banner.description | split: '<hr/>' | first %}
-    {% assign promo_code = banner.description | split: '<hr/>' | last %}
-    {% assign has_promo = true %}
+    {% assign successMessage = banner.description | split: '<hr/>' | last | strip_html | strip %}
+    {% assign description = banner.description | split: '<hr/>' | first | strip_html | strip %}
   {% endif %}
 
-  {% comment %} Monta HTML interno do popup {% endcomment %}
-  {% capture html_image %}
-    {% if banner.file_url %}
-      <img class="image lazy" data-src="{{ banner.file_url }}">
-    {% endif %}
-  {% endcapture %}
+  {% assign maxWidth = 550 %}
 
-  {% capture html_inner_popup %}
-    <div class="text">
-      {{ banner_text }}
-    </div>
+  {% if banner.file_url != blank %}
+    {% capture image %}
+      imageUrl: '{{ banner.file_url | resize: "350x" }}',
+    {% endcapture %}
+    {% assign maxWidth = 700 %}
+  {% endif %}
 
-    <div class="newsletter">
-      <form action="" data-webform="newsletter" method="post" target="_blank" id="popup-newsletter">
-        <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
-        <input type="hidden" name="reply_to" id="reply_to-popup" value="">
-        <input type=“text” name=“a_password” style=“display:none !important” tabindex=“-1” autocomplete=“false”>
-        
-        <label for="email_popup">Cadastre-se em nossa newsletter</label>
-        <div class="field">
-          <input type="email" id="email_popup" name="email" placeholder="Email" required>
-          
-          <button type="submit">
-            <svg class="icon">
-              <use href="#icon-next" />
-            </svg>
-          </button>
-        </div>
-      </form>
-    </div>
-  {% endcapture %}
-{% endfor %}
-
-{% if html_inner_popup %}
-  <div class="popup-newsletter hide" id="popup-newsletter" data-popup-newsletter data-updated-at="{{ banner_updated }}">
-    <div class="overlay-popup close"></div>
-    
-    <div class="container">
-      <div class="popup-wrapper" style="background-color: {{ banner_color }}">
-        
-        <button class="close">x</button>
-
-        {% if html_image and html_image != blank %}
-          <figure>
-            {{ html_image }}
-            <div class="skeleton"></div>
-          </figure>
-        {% endif %}
-
-        <div class="box-form" id="box_content">
-          {{ html_inner_popup }}
-        </div>
-
-      </div>
-    </div>
-  </div>
-{% endif %}
-
-<script>
-  function showPromoCode() {
-    {% if promo_code != '' %}
-      let divEl = document.getElementById('box_content');
-
-      divEl.classList.add('-changing');
-      setTimeout(() => {
-        divEl.innerHTML = {{ promo_code | to_json }};
-        divEl.classList.remove('-changing');
-      }, 2000)
-    {% endif %}
-  }
-
-  window.addEventListener('load', function(){
-    var $boxPopupStore = $('[data-popup-newsletter]');
-    var dateUpdated = $boxPopupStore.data('updated-at');
-
-    function showPopupNewsletter () {
-      $boxPopupStore.removeClass('hide');
-      localStorage.setItem('showPopupNewsletter', dateUpdated);
-    }
-
-    function closePopupNewsletter () {
-      $boxPopupStore.addClass('hide');
-    }
-
-    //console.info(localStorage.getItem('showPopupNewsletter'));
-    
-    if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
-      setTimeout(function () {
-        showPopupNewsletter();
-      }, 2000);
-    }
-
-    $boxPopupStore.on('click',  function (e) {
-      if ($(e.target).hasClass('close')) {
-        closePopupNewsletter();
-      }
+  <script async>
+    window.addEventListener("DOMContentLoaded", function(event) {
+      window.componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
+        maxWidth: {{ maxWidth }},
+        maxHeight: 500,
+        {{ image }}
+        imagePosition: 'right',
+        popupPosition: 'center',
+        title: '{{ banner.subtitle }}',
+        description: '{{ description }}',
+        textBtnSubmit: 'Enviar',
+        formKey: '{{ current_shop.subdomain }}-newsletter',
+        hasNameField: false,
+        hasLastNameField: false,
+        hasDateOfBirthField: false,
+        hasPhoneField: false,
+        successMessage: '{{ successMessage }}',
+        delay: 500,
+        frequency: 'once',
+        language: 'pt-BR'
+      });
+      componentNewsletterPopup.render(document.getElementById('component-popup-newsletter-root'));
     });
-  })
-</script>
+  </script>
+
+  <div id="component-popup-newsletter-root"></div>
+{% endfor %}

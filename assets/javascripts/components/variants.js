@@ -308,7 +308,7 @@ const variants = {
     return objVariant;
   },
   updatePrice: function (sku) {
-    var elemPrice = document.querySelector('[data-init-price]');
+    var elemPrice = document.querySelector('[data-section-product] [data-init-price]');
     var event = new Event('change');
 
     if (!elemPrice) return;

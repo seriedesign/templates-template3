@@ -8,6 +8,10 @@
  * 2. Prevent adjustments of font size after orientation changes in iOS.
  */
 
+ * {
+  box-sizing: border-box;
+}
+
 html {
   line-height: 1.15; /* 1 */
   -webkit-text-size-adjust: 100%; /* 2 */
@@ -37,9 +41,8 @@ main {
  * `article` contexts in Chrome, Firefox, and Safari.
  */
 
-h1 {
-  font-size: 2em;
-  margin: 0.67em 0;
+h1, h2, h3, h4, h5, h6, p{
+  margin: 0;
 }
 
 /* Grouping content
@@ -75,6 +78,8 @@ pre {
 
 a {
   background-color: transparent;
+  color: currentColor;
+  text-decoration: none;
 }
 
 /**
@@ -149,6 +154,11 @@ img {
   border-style: none;
 }
 
+figure{
+  padding: 0;
+  margin: 0;
+}
+
 /* Forms
    ========================================================================== */
 
@@ -166,6 +176,7 @@ textarea {
   font-size: 100%; /* 1 */
   line-height: 1.15; /* 1 */
   margin: 0; /* 2 */
+  cursor: pointer;
 }
 
 /**
@@ -199,6 +210,9 @@ button,
 [type="reset"],
 [type="submit"] {
   -webkit-appearance: button;
+  border: 0;
+  background: transparent;
+  box-shadow: 0;
 }
 
 /**
@@ -211,6 +225,14 @@ button::-moz-focus-inner,
 [type="submit"]::-moz-focus-inner {
   border-style: none;
   padding: 0;
+}
+
+ul{
+  margin: 0;
+  padding: 0;
+  li{
+    list-style: none;
+  }
 }
 
 /**

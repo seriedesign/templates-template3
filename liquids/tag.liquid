@@ -2,22 +2,18 @@
   {% opengraphfor tag %}
   <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="{{ 'products-filter.v3.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% assign per_page = 24 %}
 
 {% getparam 'sort' as params_sort %}
-{% getparam 'price' as params_price %}
 
-{% assign max = 100000000000 %}
-{% assign min = 0.1 %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
 
-{% if params_price contains '-' %}
-  {% assign max = params_price | split:'-'| last %}
-  {% assign min = params_price | split:'-'| first %}
-{% endif %}
-
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort min_price: min max_price: max %}
+{% body %}
+  {% render 'partials/tag/products_filter', aggregations: aggregations %}
+{% endbody %}
 
 <div class="section-list-products">
   <div class="topo-tag">
@@ -36,16 +32,14 @@
 
   <div class="filter">
     <div class="container-fluid">
-      <p class="product-count">
-        <span>{{ pagination.count }}</span> produtos encontrados
-      </p>
+      <div class="count-products">
+        <strong>{{ products.size }}</strong> produtos encontrados
+      </div>
       <div class="open-filter">
-        Filtrar +
+        + Filtrar
       </div>
     </div>
   </div>
-
-  {% render 'partials/tag/filter', aggregations: aggregations, sort_options: sort_options, current_shop: current_shop, params_sort: params_sort, tag: tag %}
 
   <div class="container-fluid product-list-content">
     <div class="products-wrapper">
@@ -60,3 +54,5 @@
 
   {% render 'partials/tag/pagination', pagination: pagination %}
 </div>
+
+<div id="component-products-filter-drawer-root"></div>
