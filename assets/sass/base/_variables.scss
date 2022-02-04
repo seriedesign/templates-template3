@@ -1,35 +1,22 @@
-$font-primary: "Bitter", serif;
-
-$accent-color: #65462f;
+// Cores
 $white: #fff;
 $black: #363636;
+
+$lightgray: #efefef;
 $mediumgray: #b5b5b5;
 $darkgray: #424242;
 
-$height-input: 0;
+$color-accent: #65462f;
+$color-details: #000fff;
 
-$border-radius-btn: 0;
-$border-width: 1px;
+$font-family-body: "Bitter", serif;
+$font-family-title: "Bitter", serif;
 
-$font-size-default: 1rem;
-$font-size-mobile: 1rem;
-$font-size-menu: 1rem;
-$font-size-menu-mobile: 1rem;
+$font-size-base: 14px;
+
+$font-size-small: 1.8rem;
+$font-size-big: 1.143rem;
 $font-size-title: 2rem;
-$font-size-title-mobile: 1.8rem;
-$font-size-title2: 1.8rem;
-$font-size-title2-mobile: 1.4rem;
-$font-size-subtitle: 1.2rem;
-$font-size-subtitle-mobile: 1.2rem;
-$font-weight: 400;
-$font-weight-title: 700;
-$letter-spacing-default: 0;
-$letter-spacing-title: normal;
-$text-transform-default: none;
-$text-transform-title: uppercase;
 
-// Espaçamentos
-$gutter1: 1rem;
-$gutter1-mobile: 1rem;
-$margin-section: 2.5rem;
-$margin-section-mobile: 1.8rem;
+$font-line-height: 1.5;
+$font-weight-base: 400;

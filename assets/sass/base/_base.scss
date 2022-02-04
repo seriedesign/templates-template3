@@ -3,8 +3,8 @@ html {
 }
 
 body {
-  font-family: $font-primary !important;
-  color: $accent-color;
+  font-family: $font-family-body !important;
+  color: $color-accent;
 
   main {
     min-height: 70vh;
@@ -20,7 +20,7 @@ a {
 a,
 button,
 input {
-  font-family: $font-primary;
+  font-family: $font-family-body;
   // para remover as bordas arredondadas do safari mob
   border-radius: 0;
   -webkit-appearance: none;
@@ -173,4 +173,36 @@ img {
 
 .skeleton {
   @extend %skeleton;
+}
+
+.container {
+  @extend %container;
+}
+
+.container-fluid {
+  @extend %container-fluid;
+}
+
+.btn {
+  @extend %btn;
+}
+
+.title {
+  display: inline-block;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 34px;
+  line-height: 45px;
+  font-weight: 700;
+  text-align: left;  
+}
+
+
+.subtitle {
+  font-weight: 400;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 20px;
+  max-width: 324px;
+  margin-top: 0;
 }

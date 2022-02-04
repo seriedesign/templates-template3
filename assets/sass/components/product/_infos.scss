@@ -1,19 +1,91 @@
 .product-infos {
+  width: 48%;
+
+  @include media("xs") {
+    width: 100%;
+  }
+
   .infos-block {
+    padding: 0 50px;
+
+    @include media("xs") {
+      padding: 0;
+      padding-top: 50px;
+    }
+
     .main-infos {
-      .infos-compra {
-        .actions {
-          .add-to-cart-button {
-            &.adding {
-              pointer-events: none;
-            }
-            &.unavailable {
-              background-color: $mediumgray;
-              pointer-events: none;
-            }
-          }
+      max-width: 375px;
+      margin: 0 auto;
+      padding: 75px 0;
+
+      @include media("xs") {
+        padding: 0;
+      }
+    }
+
+    .product-name {
+      font-size: 34px;
+      line-height: 45px;
+      font-weight: bold;
+      margin: 0;
+      margin-bottom: 22px;
+    }
+
+    @import "../components/product/price";
+
+    .description {
+      font-size: 14px;
+      font-weight: normal;
+      line-height: 20px;
+      margin-top: 22px;
+
+      ul {
+        margin-top: 20px;
+
+        li {
+          list-style-position: inside;
+          list-style-type: disc;
         }
       }
+    }
+
+    @import "../components/product/attributes";
+
+    .btn-medidas {
+      border: none;
+      background-color: transparent;
+      padding: 0;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 13px;
+      margin-bottom: 10px;
+      text-decoration: none;
+    }
+
+    .actions {
+      display: flex;
+      align-content: center;
+      justify-content: flex-start;
+      margin-bottom: 20px;
+      margin-top: 35px;
+      height: 50px;
+
+      @import "../components/product/quantity";
+
+      .add-to-cart-button {
+        width: calc(50% - 7.5px);
+
+        @include media("xs") {
+          width: calc(70% - 7.5px);
+        }
+      }
+    }
+
+    .ref {
+      font-size: 11px;
+      line-height: 15px;
+      text-transform: uppercase;
+      color: $black;
     }
   }
 }

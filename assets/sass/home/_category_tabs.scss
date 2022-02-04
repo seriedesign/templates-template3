@@ -22,7 +22,7 @@ section.category-tabs {
     flex-wrap: wrap;
     a {
       margin: 0 30px;
-      color: #bfbfbf;
+      color: $mediumgray;
       font-size: 14px;
       line-height: 19px;
       transition: 0.3s;
@@ -50,8 +50,6 @@ section.category-tabs {
       top: 30px;
       transition: 0.3s;
       margin-bottom: 38px;
-      .product-bottom {
-      }
       @include media("xs") {
         width: calc(50% - 20px);
       }

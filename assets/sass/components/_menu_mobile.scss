@@ -137,7 +137,7 @@ body.mm-wrapper_opened {
       position: absolute;
       width: 30px;
       height: 2px;
-      background-color: #f58432;
+      background-color: $color-accent;
       transition-duration: 0.15s;
       transition-timing-function: ease;
       transition-property: transform;

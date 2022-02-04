@@ -5,10 +5,10 @@
 
 @import "../../node_modules/swiper/swiper-vars.scss";
 
-$themeColor: #65462f;
+$themeColor: $color-accent;
 $colors: (
-  "white": white,
-  "black": #000000,
+  "white": $white,
+  "black": $black,
 );
 
 @import "../../node_modules/swiper/swiper.scss";

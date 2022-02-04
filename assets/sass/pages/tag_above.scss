@@ -3,66 +3,6 @@
 @import "../components/tag/filters";
 
 .section-list-products {
-  .topo-tag {
-    text-align: center;
-    position: relative;
-
-    .title {
-      width: 100%;
-      text-align: left;
-      padding-top: 3rem;
-      padding-bottom: 3rem;
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      font-size: 2rem;
-      font-weight: bold;
-    }
-
-    img {
-      width: 100%;
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .product-list-content {
-    display: flex;
-    flex-wrap: wrap;
-
-    .products-wrapper {
-      width: 100%;
-
-      .list-products {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        margin-right: -15px;
-        margin-left: -15px;
-
-        .product-block {
-          width: calc(25% - 30px);
-          margin-right: 15px;
-          margin-left: 15px;
-          margin-bottom: 50px;
-
-          @include media("sm-md") {
-            width: calc(25% - 30px);
-          }
-
-          @include media("xs") {
-            width: calc(50% - 30px);
-          }
-        }
-      }
-
-      .without-products {
-        margin: 50px auto;
-      }
-    }
-  }
+  @import "../components/tag/topo_tag";
+  @import "../components/tag/product_list";
 }

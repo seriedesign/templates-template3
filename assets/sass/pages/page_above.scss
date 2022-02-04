@@ -7,21 +7,6 @@
   position: relative;
   margin-bottom: 50px;
 
-  .title {
-    width: 100%;
-    text-align: left;
-    padding: 100px 40px;
-    position: relative;
-    z-index: 1;
-
-    h2 {
-      text-transform: uppercase;
-      color: #ffffff;
-      line-height: 40px;
-      font-size: 34px;
-    }
-  }
-
   img {
     width: 100%;
     position: absolute;
@@ -71,21 +56,12 @@
 }
 
 .custom-page {
-  margin-top: $margin-section;
+  margin-top: 2.5rem;
   margin-bottom: 20px;
 
   .section-heading {
     text-align: center;
     padding: 0 0 37px;
-
-    .title {
-      display: inline-block;
-      position: relative;
-      text-transform: uppercase;
-      font-size: 34px;
-      line-height: 45px;
-      font-weight: 700;
-    }
   }
 
   .page-content {

@@ -1,5 +1,5 @@
 .section-banners-grid {
-  margin: $margin-section 0;
+  margin: 2.5rem 0;
   .banners-wrapper {
     margin-left: -5px;
     margin-right: -5px;
@@ -38,36 +38,6 @@
       margin: 0;
       @include media("xs") {
         padding: 15px 0;
-      }
-
-      .title {
-        display: inline-block;
-        position: relative;
-        text-transform: uppercase;
-        font-size: 34px;
-        line-height: 45px;
-        font-weight: 700;
-        text-align: left;
-      }
-      .subtitle {
-        font-weight: 400;
-        margin-bottom: 20px;
-        font-size: 14px;
-        line-height: 20px;
-        max-width: 324px;
-        margin-top: 0;
-      }
-
-      .btn {
-        text-align: center;
-        width: max-content;
-        padding: 13px 23px;
-        background: #363636;
-        color: #fff;
-        text-transform: uppercase;
-        font-weight: 300;
-        font-size: 14px;
-        line-height: 19px;
       }
     }
   }

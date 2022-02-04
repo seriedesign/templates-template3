@@ -40,7 +40,7 @@
 
       &:hover {
         svg {
-          color: $accent-color;
+          color: $color-accent;
           transition: color 250ms ease-out;
         }
       }
@@ -64,7 +64,7 @@
       border: none;
       padding: 0.625rem;
       font-size: 1.4rem;
-      border-bottom: 1px solid $accent-color;
+      border-bottom: 1px solid $color-accent;
       outline: none;
       flex: 1;
     }
@@ -76,7 +76,7 @@
 
       &:hover {
         svg {
-          color: $accent-color;
+          color: $color-accent;
           transition: color 250ms ease-out;
         }
       }

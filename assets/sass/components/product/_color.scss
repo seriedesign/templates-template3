@@ -1,0 +1,69 @@
+.color {
+  display: inline-block;
+  width: 100%;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 50%;
+  position: relative;
+  border: 2px solid $white;
+  box-shadow: 0 0 5px $mediumgray;
+  transition: all 200ms ease;
+
+  &.is-white {
+    border-color: $mediumgray;
+  }
+
+  .tooltip {
+    position: absolute;
+    white-space: nowrap;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background-color: $black;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    color: $white;
+    opacity: 0;
+    transition: all 200ms ease;
+  }
+
+  &:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+
+  &.many-colors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    overflow: hidden;
+
+    & > .part-color {
+      height: 100%;
+      display: block;
+    }
+
+    &.w-2-colors {
+      & > .part-color {
+        width: 50%;
+      }
+    }
+
+    &.w-3-colors {
+      & > .part-color {
+        width: 33.3333333%;
+      }
+    }
+
+    &.w-4-colors {
+      flex-wrap: wrap;
+
+      & > .part-color {
+        width: 50%;
+        height: 50%;
+      }
+    }
+  }
+}

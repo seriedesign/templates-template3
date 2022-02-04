@@ -29,17 +29,8 @@
     .buy {
       position: absolute;
       bottom: -3.75rem;
-      text-align: center;
-      width: max-content;
-      padding: 0.813rem 1.438rem;
-      background: $black;
-      color: $white;
-      text-transform: uppercase;
-      font-weight: 300;
-      font-size: 0.875rem;
       transition: 0.3s;
       z-index: 2;
-      line-height: 1.188rem;
       left: 50%;
       transform: translateX(-50%);
     }
@@ -50,7 +41,7 @@
       padding-bottom: 125%;
 
       figure {
-        background: #fff;
+        background: $white;
         position: absolute;
         top: 0;
         left: 0;

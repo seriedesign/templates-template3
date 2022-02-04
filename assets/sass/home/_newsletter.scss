@@ -1,6 +1,6 @@
 .newsletter {
   padding-top: 55px;
-  background-color: $accent-color;
+  background-color: $color-accent;
 
   .container-fluid {
     display: flex;
@@ -50,25 +50,8 @@
           font-size: 13px;
           line-height: 18px;
           width: 100%;
-          color: #000;
-          padding: 0 22px;
-        }
-
-        button {
-          font-size: 14px;
-          line-height: 19px;
-          padding: 13px 36px;
-          background: transparent;
-          border: transparent;
           color: $black;
-          background: #cccccc;
-          transition: 0.3s;
-          cursor: pointer;
-
-          &:hover {
-            background-color: $black;
-            color: $white;
-          }
+          padding: 0 22px;
         }
       }
     }

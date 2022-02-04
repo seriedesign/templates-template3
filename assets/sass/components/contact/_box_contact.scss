@@ -1,0 +1,168 @@
+.box-contato {
+  max-width: 500px;
+  margin: 0 auto;
+
+  .field {
+    margin-bottom: 20px;
+    width: 100%;
+    padding: 0 15px;
+
+    label,
+    .label {
+      font-size: 16px;
+      font-weight: 300;
+      display: none;
+    }
+
+    input {
+      display: block;
+      border-radius: 0;
+      box-shadow: none;
+      border: 1px solid transparent;
+      border-bottom: 1px solid $main-color;
+      background: transparent;
+      height: 35px;
+      width: 100%;
+      padding: 0 10px;
+      outline-style: none;
+    }
+
+    textarea {
+      width: 100%;
+      height: 95px;
+      resize: vertical;
+      border: 1px solid $main-color;
+      margin: 10px 0;
+      padding: 10px;
+    }
+
+    span.input {
+      border-bottom: 1px solid $main-color;
+      padding: 5px;
+      color: $mediumgray;
+      width: 100%;
+      display: block;
+      cursor: not-allowed;
+    }
+
+    b &.field-forget-password {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      margin-top: 0px;
+
+      a {
+        font-size: 12px;
+        text-transform: initial;
+        font-weight: normal;
+        text-decoration: none;
+        color: $white;
+      }
+
+      .fa {
+        margin-right: 5px;
+      }
+    }
+
+    &.field-submit {
+      // width: 50%;
+      // text-align: right;
+      margin-top: 0px;
+
+      .btn-aware {
+        display: inline-block;
+        font-size: 14px;
+        text-transform: uppercase;
+        border: 1px solid $color-accent;
+        padding: 15px;
+        width: 100%;
+        outline-style: none;
+        background: $color-accent;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+
+    &[data-label-input] {
+      .label {
+        position: absolute;
+        left: 25px;
+        top: 1em;
+        margin-top: 0;
+        padding: 0;
+        width: auto;
+        z-index: 11;
+        font-size: 12px;
+        background-color: $white;
+        transition: all 0.3s cubic-bezier(0.45, 0, 0.14, 1.03);
+      }
+
+      label {
+        &.not-empty,
+        &.on-focus {
+          .label {
+            top: -1.5em;
+            left: 15px;
+            font-size: 12px;
+            transition: all 0.3s cubic-bezier(0.45, 0, 0.14, 1.03);
+          }
+        }
+      }
+    }
+  }
+}
+
+.msg-retorno {
+  clear: both;
+
+  & > div {
+    &:not(:empty) {
+      display: block;
+      float: left;
+      width: 100%;
+      clear: both;
+      margin-top: 15px;
+    }
+
+    &:empty {
+      display: none;
+    }
+
+    &.msg-success,
+    &.msg-error {
+      padding: 0px;
+      margin-top: 0px;
+      opacity: 0;
+      visibility: hidden;
+      text-align: center;
+      overflow: hidden;
+      display: none;
+
+      &.visible {
+        opacity: 1;
+        visibility: visible;
+        height: auto;
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+    }
+  }
+
+  .msg {
+    display: block;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    line-height: 1.5em;
+    padding: 5px;
+    margin-top: 5px;
+    background-color: $lightgray;
+    border: 1px solid $lightgray;
+    font-weight: 400;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
