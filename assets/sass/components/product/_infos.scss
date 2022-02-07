@@ -87,5 +87,6 @@
       text-transform: uppercase;
       color: $black;
     }
+    @import "../product/shipping"; 
   }
 }

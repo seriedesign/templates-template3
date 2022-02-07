@@ -3,6 +3,7 @@ import Zoom from '../components/zoom.js';
 import FormNotify from '../components/formNotify';
 import Store from '../components/store';
 import Variants from '../components/variants';
+import Shipping from '../components/shipping';
 
 import Swiper, { Navigation } from 'swiper';
 Swiper.use([Navigation]);
@@ -131,6 +132,7 @@ const Product = {
     window.addEventListener('load', () => {
       this.setRelateds();
       FormNotify.init();
+      Shipping.init();
     });
 
     var mzOptions = { 
