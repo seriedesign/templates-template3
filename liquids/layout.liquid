@@ -5,14 +5,6 @@
   <meta content="IE=edge" http-equiv="X-UA-Compatible" />
   <meta content="initial-scale=1, width=device-width, maximum-scale=1" name="viewport" />
 
-  {% assign server = 'b' %}
-  {% if environment != 'staging' %}
-    {% assign server = 'a' %}
-  {% endif %}
-  {% for i in (0..4) %}
-    <link href="https://{{ server }}{{ forloop.index0 }}.vnda.com.br" rel="preconnect" />
-  {% endfor %}
-
   <link rel="shortcut icon" href="{{ 'favicon.ico' | favicon_path }}" />
   <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicon/apple-touch-icon.png' | image_path }}" />
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon/favicon-32x32.png' | image_path }}" />
