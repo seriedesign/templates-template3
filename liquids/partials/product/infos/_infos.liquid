@@ -13,7 +13,8 @@
           "productId": {{ product.id }}, 
           "showInstallmentsWithoutInterest": true, 
           "showInstallmentsWithInterest": true, 
-          "mode": "long" 
+          "mode": "long",
+          "htmlTag": "h2" 
         }'
       ></div>
     </div>
@@ -72,7 +73,7 @@
         {% endif %}
       </form>
 
-      {% render 'partials/product/form_notify', classNotify: classNotify, product: product %}
+      {% render 'partials/product/form_notify', classNotify: classNotify, product: product, current_shop: current_shop %}
 
       <div class="ref">
         <p>Ref: {{ product.reference }}</p>

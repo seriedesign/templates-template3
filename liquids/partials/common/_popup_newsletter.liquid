@@ -1,7 +1,7 @@
 {% load_banners position: 'newsletter-popup' %}
 {% for banner in loaded_banners limit: 1 %}
   <link rel="stylesheet" href="{{ 'newsletter-popup.v2.css' | component_path }}">
-  <script async src="{{ 'newsletter-popup.v2.js' | component_path }}"></script>
+  <script src="{{ 'newsletter-popup.v2.js' | component_path }}"></script>
 
   {% assign successMessage = 'Obrigado!' %}
   {% assign description = banner.description | strip_html %}
@@ -20,7 +20,7 @@
     {% assign maxWidth = 700 %}
   {% endif %}
 
-  <script async>
+  <script>
     window.addEventListener("DOMContentLoaded", function(event) {
       window.componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
         maxWidth: {{ maxWidth }},
@@ -38,7 +38,7 @@
         hasPhoneField: false,
         successMessage: '{{ successMessage }}',
         delay: 500,
-        frequency: 'once',
+        frequency: '7',
         language: 'pt-BR'
       });
       componentNewsletterPopup.render(document.getElementById('component-popup-newsletter-root'));

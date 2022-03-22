@@ -55,6 +55,10 @@
 
   .logo {
     margin-bottom: 2.188rem;
+
+    img {
+      object-fit: contain;
+    }
   }
 
   @import "../components/footer/social";

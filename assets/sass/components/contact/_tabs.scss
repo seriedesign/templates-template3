@@ -7,10 +7,8 @@
 }
 
 .accordion .content {
-  overflow-y: hidden;
-  height: 0;
-  transition: all 0.3s ease;
-  padding: 0;
+  display: none;
+  padding: 20px 0;
   margin-bottom: 0;
 
   p {
@@ -19,14 +17,7 @@
   }
 }
 
-.accordion > input[type="checkbox"]:checked ~ .content {
-  height: auto;
-  max-height: unset;
-  overflow: visible;
-  padding: 20px 0;
-}
-
-.accordion > input[type="checkbox"]:checked ~ .handle {
+.accordion .handle.open {
   &::after {
     content: "-";
   }

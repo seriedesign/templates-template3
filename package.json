@@ -2,10 +2,13 @@
   "name": "template3",
   "repository": "gitlab:vnda/setup/template3",
   "version": "2.0.0",
+  "bugs": {
+    "url": "https://gitlab.com/vnda/setup/template3/-/issues"
+  },
   "config": {
     "liquid": "4.0.3",
-    "url": "https://www.template3.com.br/",
-    "name_prod": "template3",
+    "url": "https://www.template3.vnda.dev",
+    "nameprod": "www.template3.com.br",
     "debug": "true"
   },
   "scripts": {
@@ -22,7 +25,9 @@
     "vndajs": "run-script-os",
     "vndajs:default": "cd ../build && gulp getVndaJs --store=$npm_package_name --liquid=$npm_package_config_liquid",
     "vndajs:win32": "cd ../build && gulp getVndaJs --store=%npm_package_name% --liquid=%npm_package_config_liquid%",
-    "deploy": "echo 'Adicione o script de deploy conforme a loja no package.json'"
+    "deploy": "run-script-os",
+    "deploy:default": "cd ../build && gulp deploy --store=$npm_package_name --liquid=$npm_package_config_liquid --name_prod=$npm_package_config_nameprod",
+    "deploy:win32": "cd ../build && gulp deploy --store=%npm_package_name% --liquid=%npm_package_config_liquid% --name_prod=%npm_package_config_nameprod%"
   },
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",

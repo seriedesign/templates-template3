@@ -1,7 +1,6 @@
-@import "../base/extend";
+@import "../base/mixins";
 
 .top-bar {
-  @extend %container-fluid;
   text-align: center;
   padding-bottom: 0.357rem;
   padding-top: 0.357rem;

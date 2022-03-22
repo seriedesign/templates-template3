@@ -6,8 +6,10 @@
     <input type="hidden" name="url" value="{{ product.url }}">
     <input type="hidden" name="referencia" value="{{ product.reference }}">
     <label for="email-notify-when-arrives">Avise-me quando chegar</label>
-    <input class="email" type="email" name="email" id="email-notify-when-arrives" placeholder="seu email" required>
-    <button class="btn" aria-label="Enviar e-mail para receber o aviso" type="submit">Enviar</button>
+    <div class="field">
+      <input class="email" type="email" name="email" id="email-notify-when-arrives" placeholder="seu email" required>
+      <button class="btn" aria-label="Enviar e-mail para receber o aviso" type="submit">Enviar</button>
+    </div>
     <div class="msg-retorno" data-msg-retorno="">
       <div data-msg=""></div>
       <div class="msg-success" data-msg-success="">

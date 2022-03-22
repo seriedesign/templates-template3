@@ -3,7 +3,7 @@
     <button class="close" data-action="close-popup" data-popup="guia-medidas"></button>
     <div class="content">
       <div class="image">
-        <img class="lazy" data-src="{{ tag_medidas.image_url }}" alt="Guia de medidas" />
+        <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '800x' }}" alt="Guia de medidas" />
         <div class="skeleton"></div>
       </div>
       <div class="text">

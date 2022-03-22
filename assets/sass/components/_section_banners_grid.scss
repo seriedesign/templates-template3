@@ -65,15 +65,4 @@
       }
     }
   }
-  @include media("sm-md") {
-    .banner {
-      .image {
-        width: 66.6666666666%;
-      }
-
-      .content {
-        width: calc(33.33% - 30px);
-      }
-    }
-  }
 }

@@ -1,22 +1,25 @@
 // Cores
-$white: #fff;
-$black: #363636;
+$black: #000000;
+$white: #ffffff;
 
 $lightgray: #efefef;
-$mediumgray: #b5b5b5;
-$darkgray: #424242;
+$mediumgray: #828080;
+$darkgray: #363636;
 
 $color-accent: #65462f;
 $color-details: #000fff;
 
+$sucess: #55ce55;
+$error: #ce5555;
+
+// Fontes
 $font-family-body: "Bitter", serif;
 $font-family-title: "Bitter", serif;
 
 $font-size-base: 14px;
-
-$font-size-small: 1.8rem;
-$font-size-big: 1.143rem;
-$font-size-title: 2rem;
-
 $font-line-height: 1.5;
 $font-weight-base: 400;
+
+$font-size-small: 0.857rem; // 12px
+$font-size-big: 1.143rem; // 16px
+$font-size-title: 2.286rem; // 32px

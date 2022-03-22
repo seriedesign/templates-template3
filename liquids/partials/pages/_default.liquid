@@ -1,0 +1,52 @@
+
+{% head %}
+  <link rel="stylesheet" type="text/css" href="pages/institucional/custom_page.css" inline>
+{% endhead %}
+
+{% assign position = page.slug | append: '-banner-principal' %}
+{% load_banners position: position %}
+{% for banner in loaded_banners %}
+  <div class="topo-page">
+    {% if page.title != blank %}
+      <div class="title">
+        <h2>{{ page.title }}</h2>
+      </div>
+    {% endif %}
+    {% if banner.file_url != nil %} 
+      {% capture srcset_image %}
+      {{ banner.file_url | resize: '425x' }} 425w,
+      {{ banner.file_url | resize: '768x' }} 768w,
+      {{ banner.file_url | resize: '1000x' }} 1000w,
+      {{ banner.file_url | resize: '1500x' }} 1500w
+      {% endcapture %}
+      {% assign srcset_image = srcset_image | strip %}
+
+      <figure>
+        <img 
+          class="lazy"
+          alt="{{ tag.title }}"
+          data-srcset="{{ srcset_image }}" 
+          data-sizes="
+            (max-width: 425px) 425px,
+            (max-width: 768px) 768px,
+            (max-width: 1000px) 1000px,
+            (max-width: 1500px) 1500px" />
+        <div class="skeleton"></div>
+      </figure>
+    {% endif %}
+  </div>
+{% endfor %}
+
+<section class="custom-page">
+  <div class="section-heading container-fluid">
+    <h2 class="title">{{ page.title }}</h2>
+  </div>
+  <div class="container-fluid">
+    <div class="page-content">
+      {{ page.body }}
+    </div>
+  </div>
+  
+  {% assign position_grid = page.slug | append: '-grid' %}
+  {% render 'partials/pages/section_banners_grid', position: position_grid %}
+</section>

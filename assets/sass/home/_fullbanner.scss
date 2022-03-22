@@ -7,6 +7,8 @@
 
   img {
     width: 100%;
+    height: 100vh;
+    object-fit: cover;
   }
 
   &.mobile {
@@ -20,11 +22,6 @@
   &.desktop {
     @include media("xs") {
       display: none;
-    }
-
-    img {
-      min-height: 100vh;
-      object-fit: cover;
     }
   }
 

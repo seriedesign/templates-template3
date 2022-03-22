@@ -11,9 +11,7 @@
 
 {% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
 
-{% body %}
-  {% render 'partials/tag/products_filter', aggregations: aggregations %}
-{% endbody %}
+
 
 <div class="section-list-products">
   <div class="topo-tag">
@@ -23,8 +21,24 @@
       </div>
     {% endif %}
     {% if tag.image_url != nil %} 
+      {% capture srcset_image %}
+      {{ tag.image_url | resize: '425x' }} 425w,
+      {{ tag.image_url | resize: '768x' }} 768w,
+      {{ tag.image_url | resize: '1000x' }} 1000w,
+      {{ tag.image_url | resize: '1500x' }} 1500w
+      {% endcapture %}
+      {% assign srcset_image = srcset_image | strip %}
+
       <figure>
-        <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}" />
+        <img 
+          class="lazy"
+          alt="{{ tag.title }}"
+          data-srcset="{{ srcset_image }}" 
+          data-sizes="
+            (max-width: 425px) 425px,
+            (max-width: 768px) 768px,
+            (max-width: 1000px) 1000px,
+            (max-width: 1500px) 1500px" />
         <div class="skeleton"></div>
       </figure>
     {% endif %}
@@ -55,4 +69,4 @@
   {% render 'partials/tag/pagination', pagination: pagination %}
 </div>
 
-<div id="component-products-filter-drawer-root"></div>
+{% render 'partials/tag/filter', aggregations: aggregations %}

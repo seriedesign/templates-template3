@@ -1,22 +1,10 @@
 @mixin media($point) {
-  @if $point == "xs-sm" {
-    @media (max-width: 767px) and (min-width: 426px) {
-      @content;
-    }
-  } @else if $point == "sm" {
+  @if $point == "sm" {
     @media (min-width: 768px) {
       @content;
     }
   } @else if $point == "md" {
     @media (min-width: 992px) {
-      @content;
-    }
-  } @else if $point == "sm-md" {
-    @media (min-width: 768px) and (max-width: 991px) {
-      @content;
-    }
-  } @else if $point == "sm-lg" {
-    @media (min-width: 768px) and (max-width: 1199px) {
       @content;
     }
   } @else if $point == "lg" {
@@ -29,10 +17,6 @@
     }
   } @else if $point == "xxs" {
     @media (max-width: 425px) {
-      @content;
-    }
-  } @else if $point == "xlg" {
-    @media (min-width: 1440px) {
       @content;
     }
   }
@@ -53,6 +37,44 @@
   margin-left: auto;
   margin-right: auto;
   width: 100%;
+}
+
+%section {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+
+  .section-heading {
+    text-align: center;
+
+    .section-subtitle {
+      font-weight: $font-weight-base;
+      margin: 0;
+      line-height: 1.4em;
+
+      & + .section-title {
+        margin-top: 10px;
+      }
+    }
+
+    .section-title {
+      margin: 0 0 0.67em;
+      font-family: $font-family-body;
+      font-size: $font-size-title;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  }
+
+  @include media("xs") {
+    // padding-top: 2.5rem;
+    // padding-bottom: 2.5rem;
+
+    .section-heading {
+      .section-title {
+        font-size: $font-size-small;
+      }
+    }
+  }
 }
 
 %btn {

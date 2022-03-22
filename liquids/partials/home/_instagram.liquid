@@ -1,5 +1,6 @@
 {% load_posts from: 'instagram' %}
 
+{% comment %} Se colocar resize na imagem, elas quebram em produção {% endcomment %}
 {% capture html_instagram_posts %}
   {% assign count_posts = 0 %}
   {% for post in loaded_posts %}    

@@ -10,10 +10,13 @@
   Componentes da loja
 ========================================================================== */
 
-//@import "components/cart_popup";
 @import "components/product/tag_flag";
 @import "common/product_block";
 @import "components/popup";
-/* ========================================================================== */
+@import "common/popup_newsletter";
+
+/* ==========================================================================
+  Códigos Communs para todas as páginas
+========================================================================== */
 
 @import "common/footer";

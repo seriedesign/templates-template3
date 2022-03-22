@@ -1,6 +1,6 @@
-{% body %}
-  <link rel="stylesheet" type="text/css" href="pages/atendimento.css" inline>
-{% endbody %}
+{% head %}
+  <link rel="stylesheet" type="text/css" href="pages/institucional/atendimento.css" inline>
+{% endhead %}
 
 {% assign form_title = "Formuláro de Contato" %}
 {% assign form_label_name = "Nome" %}
@@ -36,8 +36,7 @@
 
 <div class="container accordions">
   <section class="accordion">
-    <input type="checkbox" name="collapse" id="handleContato">
-    <h2 class="handle">
+    <h2 class="handle" open-tab data-tab="tab-contato">
       <label for="handleContato">{{ form_title }}</label>
     </h2>
     <div class="content">      
@@ -85,8 +84,7 @@
   {% load_banners position: 'atendimento-item' %}
   {% for banner in loaded_banners %}
     <section class="accordion">
-      <input type="checkbox" name="collapse" id="handle{{forloop.index}}">
-      <h2 class="handle">
+      <h2 class="handle" open-tab data-tab="tab-{{ forloop.index }}">
         <label for="handle{{forloop.index}}">{{banner.subtitle}}</label>
       </h2>
       <div class="content">

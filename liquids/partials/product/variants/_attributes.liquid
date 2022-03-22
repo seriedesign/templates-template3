@@ -52,30 +52,12 @@
 {% if has_attributes and has_attributes != blank %}
   <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
       
-    <input type="hidden" name="attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
+    <input type="hidden" name="selected-attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
 
     <p class="option-title">
       {{ attributes_name }}
-      {% if attributes_index == 1 %}
-        {% for tag in product.tags %}
-          {% if tag.type == 'guia-de-medidas' %}
-            <span class="open-guide">{{ tag.title }}</span>  
-            <div class="overlay-modal-guide"></div>
-            <div class="modal-guide">
-              <div class="close">
-                <svg>
-                  <use href="#icon-close" />
-                </svg>
-              </div>
-              <div class="text">
-                {{ tag.description }}
-              </div>
-              {% if tag.image_url != nil %}
-                <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}">
-              {% endif %}
-            </div>
-          {% endif %}
-        {% endfor %} 
+      {% if tag_medidas %}
+        <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
       {% endif %}
     </p>
 
@@ -99,10 +81,6 @@
 
         {% endif %}
       {% endfor %}
-
-      {% if tag_medidas %}
-        <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
-      {% endif %}
     </div>
   </div>
 {% endif %}

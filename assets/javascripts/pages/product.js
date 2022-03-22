@@ -65,13 +65,9 @@ const Product = {
     var _this = this;
 
     var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
+      slidesPerView: 5,
+      spaceBetween: 10,
       direction: 'vertical',
-      slidesPerView: 'auto',
-      spaceBetween: 11,
-      freemode: true,
-      watchSlidesVisibility: true,
-      watchSlidesProgress: true,
-      simulateTouch: true,
       watchOverflow: true,
     });
 
@@ -88,6 +84,7 @@ const Product = {
     });
 
     window.sliderProduct.push(gallery);
+    window.sliderProduct.push(galleryThumbs);
 
     $(document).on('click', '[data-image-thumb]:visible', function () {
       gallery.slideTo($(this).index('[data-image-thumb]:visible'));

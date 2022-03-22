@@ -1,5 +1,5 @@
-@import "../base/variables";
-@import "../base/mixins";
+@import "../../base/variables";
+@import "../../base/mixins";
 
 .content-sobre {
   .sobre-1 {
@@ -17,9 +17,7 @@
           margin-bottom: 30px;
         }
       }
-      img {
-        width: 100%;
-      }
+
       h1 {
         width: 80%;
         font-size: 34px;

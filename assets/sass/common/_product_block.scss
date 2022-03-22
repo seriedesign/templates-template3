@@ -73,15 +73,15 @@
     padding-top: 0.625rem;
 
     .name {
-      margin-bottom: 0.75rem;
       font-size: 1rem;
-      min-height: 2.6rem;
-      line-height: 1.3rem;
+      margin-bottom: 0.75rem;
     }
 
     .cmp-price-container {
-      h2{
-        font-size: 16px;
+      p {
+        font-size: 1rem;
+        line-height: 1.5;
+        font-weight: 500;
       }
       .cmp-price-sold-out ~ *,
       .cmp-price-original-price-prefix,
@@ -89,20 +89,20 @@
       .cmp-price-slip-discount {
         display: none;
       }
-
+  
       .cmp-price-sale-price{
         text-decoration: none;
       }
-
+  
       .cmp-price-original-price {
         opacity: 0.7;
-        font-size: 12px;
+        font-size: $font-size-small;
         text-decoration: line-through;
         margin-right: 5px;
       }
       .cmp-price-installments{
         opacity: 0.7;
-        font-size: 12px;
+        font-size: $font-size-small;
       }
     }
   }

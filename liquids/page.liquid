@@ -4,9 +4,9 @@
 {% endbody %}
 
 {% if page.slug == 'atendimento' %}
-  {% render 'partials/page/atendimento', page: page %}
+  {% render 'partials/pages/atendimento', page: page, current_shop: current_shop %}
 {% elsif page.slug == 'sobre' %}
-  {% render 'partials/page/sobre', page: page %}
+  {% render 'partials/pages/sobre', page: page %}
 {% else %}
-  {% render 'partials/page/default', page: page %}
+  {% render 'partials/pages/default', page: page %}
 {% endif %}

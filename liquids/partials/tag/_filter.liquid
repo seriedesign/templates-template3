@@ -1,0 +1,89 @@
+<div id="component-products-filter-drawer-root"></div>
+
+{% body %}
+<script src="{{ 'products-filter.v3.js' | component_path }}"></script>
+
+{% if aggregations.types.categoria != blank %}
+{% capture tags %}
+  tags: [
+    {
+      title: "Categoria",
+      type: "categoria",
+      style: "grid",
+      options: {{ aggregations.types.categoria | to_json }},
+    },
+  ],
+{% endcapture %}
+{% endif %}
+
+{% if aggregations.properties.property1 != blank %}
+{% capture property1 %}
+  {
+    title: "Cor",
+    property: "property1",
+    style: "colors",
+    colorsProps: {
+      showTitle: true,
+      showColor: true,
+    },
+    options: {{ aggregations.properties.property1 | to_json }}
+  },
+{% endcapture %}
+{% endif %}
+
+{% if aggregations.properties.property2.size > 0 %}
+{% capture property2 %}
+  {
+    title: "Tamanho",
+    property: "property2",
+    style: "grid",
+    gridProps: {
+      columns: 4,
+    },
+    options: {{ aggregations.properties.property2 | to_json }},
+  },
+{% endcapture %}
+{% endif %}
+
+{% if aggregations.properties.property3.size > 0 %}
+{% capture property3 %}
+  {
+    title: "Tecido",
+    property: "property3",
+    style: "grid",
+    gridProps: {
+      columns: 4,
+    },
+    options: {{ aggregations.properties.property3 | to_json }},
+  },
+{% endcapture %}
+{% endif %}
+
+{% if aggregations.min_price != nil and aggregations.max_price != nil and aggregations.min_price != aggregations.max_price %}
+{% capture price %}
+  price: [{{ aggregations.min_price }}, {{ aggregations.max_price }}],
+{% endcapture %}
+{% endif %}
+
+<script>
+  window.addEventListener('load', function() {
+    window.componentFilters = new Vnda.Component.ProductsFilter({
+      mode: "drawer",
+      hasSort: true,
+      filterOnClick: true,
+      resetMode: "all",
+      {{ tags }}
+      properties: [
+          {{ property1 }}
+          {{ property2 }}
+          {{ property3 }}
+        ],
+        {{ price }}
+      filterOnClick: false
+    });
+    componentFilters.render(document.getElementById("component-products-filter-drawer-root"));
+    var button = document.querySelector(".open-filter");
+    button.addEventListener("click", componentFilters.toggle)
+  });
+</script>
+{% endbody %}

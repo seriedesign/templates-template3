@@ -11,6 +11,11 @@
     margin-bottom: 40px;
   }
 
+  .field {
+    display: flex;
+    width: 100%;
+  }
+
   label {
     font-size: 13px;
     line-height: 13px;
@@ -20,14 +25,12 @@
   }
 
   input {
-    line-height: 14px;
-    padding: 5px 10px;
-    background: 0 0;
-    transition: 0.3s;
-    width: calc(70% - 105px);
-    margin-right: 1%;
-    font-size: 14px;
+    padding: 10px;
     border: 1px solid $black;
+    border-right: none;
+    width: 75%;
+    font-size: 14px;
+    line-height: 26px;
   }
 
   [data-msg-retorno] {

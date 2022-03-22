@@ -52,14 +52,9 @@
     @import "../components/product/attributes";
 
     .btn-medidas {
-      border: none;
-      background-color: transparent;
-      padding: 0;
-      font-size: 12px;
-      cursor: pointer;
-      margin-left: 13px;
-      margin-bottom: 10px;
-      text-decoration: none;
+      font-size: $font-size-small;
+      text-decoration: underline;
+      background: transparent;
     }
 
     .actions {

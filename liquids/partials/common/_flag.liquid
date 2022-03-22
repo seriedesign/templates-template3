@@ -29,7 +29,7 @@
 
     <div class="flag {{ position }} {{ is_img }}" {% unless tag.image_url %}{{ style }}{% endunless %}>
       {% if tag.image_url and tag.image_url != '' %}
-        <img class="lazy" data-src="{{ tag.image_url | resize: '80x' }}" alt="{{ tag_title }}" />
+        <img class="lazy" data-src="{{ tag.image_url | resize: '100x' }}" alt="{{ tag_title }}" />
       {% else %}
         <span>{{ tag.title }}</span>
       {% endif %}

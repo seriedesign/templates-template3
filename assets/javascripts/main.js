@@ -45,5 +45,11 @@ window.addEventListener('DOMContentLoaded', () => {
       .then(({ default: LoginPage }) => { LoginPage.init() })
       .catch(error => { console.error(error) })
   }
+
+  if (page == 'page') {
+    import('./pages/page')
+      .then(({ default: Page }) => { Page.init() })
+      .catch(error => { console.error(error) })
+  }
   
 });

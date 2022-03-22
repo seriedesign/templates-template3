@@ -9,12 +9,12 @@
 
 <div class="item-image image-{{ forloop.index0 }} {{ class_without_sku }} inactive swiper-slide" id="image-{{ forloop.index0 }}" {{ data_skus }} data-image>
   <a 
-    href="{{ image.url | resize: '1000x' }}" 
-    class="MagicZoom" 
-    data-options="zoomOn: click" 
-    id="image-product-{{ forloop.index0 }}" 
-    data-image-product>
-      <img src="{{ image.url | resize: '800x' }}" alt="{{ product.name }}">
-    </a>
+  href="{{ image.url | resize: '1200x' }}" 
+  class="MagicZoom" 
+  data-options="zoomOn: click; zoomPosition: inner; expand: off" 
+  id="image-product-{{ forloop.index0 }}" 
+  data-image-product>
+    <img src="{{ image.url | resize: '1000x' }}" alt="{{ product.name }}">
+  </a>
 </div>
 

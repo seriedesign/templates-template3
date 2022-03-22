@@ -437,7 +437,7 @@ const Variants = {
       );
       objFind[_this.config.attr2Name] = String(_value);
 
-      // console.log('objFind', objFind);
+      console.log('objFind', objFind);
 
       for (var i = 0; i < itemsAttr3.length; i++) {
         objFind[_this.config.attr3Name] = String(itemsAttr3[i]);
@@ -446,11 +446,11 @@ const Variants = {
         var selected = itemsAttr3[i];
         var $attr3El = $('[data-attribute-value="' + selected + '"]');
 
-        // console.info('AllAttrResults', AllAttrResults);
+        console.info('AllAttrResults', AllAttrResults);
 
         if (AllAttrResults.length > 0) {
           var variantResult = AllAttrResults[0];
-          // console.log(variantResult);
+          console.log(variantResult);
           $attr3El.removeClass("disable");
 
           if (variantResult.available) {

@@ -1,16 +1,24 @@
 .topo-tag {
   text-align: center;
   position: relative;
+  margin-bottom: 2rem;
 
   .title {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-    position: relative;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     z-index: 1;
   }
 
+  figure {
+    position: relative;
+    padding-bottom: 16%;
+  }
+
   img {
-    width: 100%;
     position: absolute;
     left: 0;
     top: 0;
