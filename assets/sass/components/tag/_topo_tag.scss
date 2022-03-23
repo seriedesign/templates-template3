@@ -1,6 +1,7 @@
 .topo-tag {
   text-align: center;
   position: relative;
+  padding-bottom: 16%;
   margin-bottom: 2rem;
 
   .title {
@@ -11,11 +12,9 @@
     justify-content: center;
     align-items: center;
     z-index: 1;
-  }
-
-  figure {
-    position: relative;
-    padding-bottom: 16%;
+    font-size: 1.8rem;
+    top: 0;
+    left: 0;
   }
 
   img {

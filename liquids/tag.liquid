@@ -28,8 +28,7 @@
       {{ tag.image_url | resize: '1500x' }} 1500w
       {% endcapture %}
       {% assign srcset_image = srcset_image | strip %}
-
-      <figure>
+      
         <img 
           class="lazy"
           alt="{{ tag.title }}"
@@ -40,7 +39,6 @@
             (max-width: 1000px) 1000px,
             (max-width: 1500px) 1500px" />
         <div class="skeleton"></div>
-      </figure>
     {% endif %}
   </div>
 

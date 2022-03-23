@@ -10,8 +10,8 @@
       {% else %}
         {% assign class = "" %}
       {% endif %}
-      {% if part contains "</h1>" %}
-        {% assign p = part | split:"</h1>" %}
+      {% if part contains "</h2>" %}
+        {% assign p = part | split:"</h2>" %}
         {% capture tabs %}
           {{ tabs }}
           <span class="titulo {{class}}" data-content="#id-{{forloop.index}}">
