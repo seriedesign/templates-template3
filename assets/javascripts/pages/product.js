@@ -90,12 +90,6 @@ const Product = {
       gallery.slideTo($(this).index('[data-image-thumb]:visible'));
     });
   },
-  submitNotify: function () {
-    $(document).on('submit', '[data-form-notify]', function (event) {
-      event.preventDefault();
-      template_store.submitFormNotify($(this));
-    });
-  },
   setRelateds: function () {
     var galleryRelated = new Swiper('.produtos-relacionados .swiper', {
       slidesPerView: 2,
