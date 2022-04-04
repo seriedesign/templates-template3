@@ -2,28 +2,28 @@ import Mmenu from 'mmenu-js';
 
 const MenuMobile = {
   init: function() {
-    $('#menu-mobile').mmenu(
+
+    const mmenu = new Mmenu('#menu-mobile',
       {
         // slidingSubmenus: false,
-        extensions: ['pagedim-black'],
+        extensions: ['pagedim-black', 'position-front'],
         navbar: {
           add: true,
         },
       },
       {
-        // configuration
         offCanvas: {
           pageSelector: '#wrapper',
         },
       }
-    );
-  
-    var mmenu = $('#menu-mobile').data('mmenu');
+    )
+
+    // document.querySelector('#menu-mobile').style.display = 'unset';
   
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
   
-      if ($('#menu-mobile').hasClass('mm-opened')) {
+      if ($('#menu-mobile').hasClass('mm-menu--opened')) {
         mmenu.close();
       } else {
         mmenu.open();

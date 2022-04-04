@@ -1,5 +1,8 @@
 section.product-grid {
   margin: 0 -15px;
+  @include media('xs') {
+    margin: 0;
+  }
 
   // common header
   .section-heading {
