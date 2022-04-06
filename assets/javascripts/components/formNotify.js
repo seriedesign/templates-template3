@@ -95,9 +95,11 @@ const FormNotify = {
     }
   },
   init: function() {
+    var _this = this;
+    
     $(document).on('submit', '[data-form-notify]', function (event) {
       event.preventDefault();
-      template_store.submitFormNotify($(this));
+      _this.submit($(this));
     });
   }
 }
