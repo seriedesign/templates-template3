@@ -13,6 +13,7 @@
   overflow: hidden;
   display: block;
   width: 80vw;
+  min-width: 80vw;
   z-index: 5;
   transform: translate3d(-100%, 0, 0);
   transition: .4s ease;
@@ -55,6 +56,12 @@
 
   .mm-panels > .mm-panel > .mm-navbar + .mm-listview {
     margin-top: 0;
+  }
+
+  .mm-panel {
+    &.opened, &.mm-panel--opened {
+      transform: none !important;
+    }
   }
 
   .menu {
