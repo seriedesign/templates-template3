@@ -1,3 +1,5 @@
+import { setCartDrawer } from "../components/vndaComponents";
+
 const HeaderCart = {
   button: document.querySelector('[data-toggle-cart]'),
   selector: '[data-cart-count]',
@@ -38,12 +40,9 @@ const HeaderCart = {
   },
 
   init: function() {
+    setCartDrawer();
 
     this.updateCartCount();
-
-    if (this.button != null) {
-      return this.button.addEventListener('click', window.componentCartDrawer.toggle);
-    }
   }
 };
 
