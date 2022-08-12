@@ -4,7 +4,7 @@ const FormNotify = {
   
     if (!_$form.hasClass('sending')) {
       $.ajax({
-        url: _$form.attr('action'),
+        url: '/lista_de_espera',
         type: 'post',
         dataType: 'json',
         data: formData,
