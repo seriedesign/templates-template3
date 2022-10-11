@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/06-atendimento.png)
+
 # ATENDIMENTO
 
 | Ícone               | Legenda                                            |
@@ -86,3 +91,5 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | **URL**       | :no_entry:          |                                |
 | **Posição**   | :black_circle:      | `atendimento-item`             |
 | **Cor**       | :no_entry:          |                                |
+
+***

@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/04-produto.png)
+
 # PRODUTO
 
 | Ícone               | Legenda                                            |
@@ -142,3 +147,5 @@ Variante = `estampa-teste`;
 | **Descrição** | :no_entry:          | Conteúdo da coluna da direita da popup                      |
 | **Tipo**      | :large_blue_circle: | `guia-de-medidas`                                           |
 | **Imagem**    | :no_entry:          | Imagem da coluna da erquerda da popup                       |
+
+***
