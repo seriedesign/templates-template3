@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/07-default.png)
+
 # PÁGINA PADRÃO
 
 | Ícone               | Legenda                                            |
@@ -90,3 +95,5 @@ Inserir texto (ou html) no editor de páginas do admin
 | **URL**       | :large_blue_circle: | Link de direcionamento                                 |
 | **Posição**   | :black_circle:      | `[slug da página]-grid`                                |
 | **Cor**       | :no_entry:          |                                                        |
+
+***

@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/05-sobre.png)
+
 # SOBRE
 
 | Ícone               | Legenda                                            |
@@ -107,3 +112,5 @@
 | **URL**       | :no_entry:          |                                |
 | **Posição**   | :black_circle:      | `sobre2`                       |
 | **Cor**       | :no_entry:          |                                |
+
+***

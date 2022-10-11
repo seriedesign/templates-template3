@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/01-geral.png)
+
 # GERAL
 
 | Ícone               | Legenda                                            |
@@ -228,3 +233,5 @@ Exemplo de markdown na descrição do banner:
 [(00) 00000-000](tel:000000000000)
 CNPJ 00.000.000/0000-00
 ```
+
+***

@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/03-tag.png)
+
 # TAG
 
 | Ícone               | Legenda                                            |
@@ -74,3 +79,5 @@ Adicionar o tipo na tag conforme exemplo: `categoria`.
 | **Imagem**    | :large_blue_circle: | Dimensão sugerida: 250x250 pixels |
 
 
+
+***

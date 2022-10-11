@@ -1,3 +1,8 @@
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/02-home.png)
+
 # HOME
 
 | Ícone               | Legenda                                            |
@@ -290,3 +295,5 @@ right-bottom
 | **URL**       | :no_entry:          |                         |
 | **Posição**   | :black_circle:      | `home-newsletter`       |
 | **Cor**       | :large_blue_circle: | Cor de fundo da seção   |
+
+***
