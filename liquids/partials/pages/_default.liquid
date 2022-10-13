@@ -43,7 +43,11 @@
   </div>
   <div class="container-fluid">
     <div class="page-content">
-      {{ page.body }}
+      {% assign position_main = page.slug | append: '-principal' %}
+      {% load_banners position: position_main limit: 1 %}
+      {% for banner in loaded_banners %}
+        {{ banner.description }}
+      {% endfor %}
     </div>
   </div>
   
