@@ -4,7 +4,6 @@ import Popup from './components/popup';
 import Webforms from './common/webforms';
 import Search from './common/search';
 
-import { getPriceProd } from './components/utilities';
 import { setNewsletterPopup } from './components/vndaComponents';
 
 const page = document.querySelector('body').getAttribute('data-page');
@@ -18,7 +17,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
   MenuMobile.init();
   HeaderCart.init();
-  getPriceProd();
   Popup.init();
   Webforms.init();
   Search.init();
