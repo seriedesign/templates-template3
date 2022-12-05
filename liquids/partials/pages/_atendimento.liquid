@@ -40,45 +40,47 @@
       <label for="handleContato">{{ form_title }}</label>
     </h2>
     <div class="content">      
-        <div class="box-contato">
-            <form action="" method="POST" class="form" data-webform="contato">
-              <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
-              <input type="text" name="vnda" value="" class="honeypot" style="display: none">
-              <input type="hidden" name="reply_to" value="">
-              <div class="msg-retorno" data-msg-retorno="">
-                <div data-msg=""></div>
-                <div class="msg-success" data-msg-success="">
-                  <p>{{ form_message_success }}</p>
-                </div>
-                <div class="msg-error" data-msg-error="">
-                  <p>{{ form_message_error }}</p>
-                </div>
-              </div>
+      <div class="box-contato">
+        <form class="form" data-webform="contato" id="contact-form">
+          <fieldset form="contact-form">
+            <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
+            <input type="hidden" name="reply_to" value="">
+            <input type="text" name="vnda" tabindex="-1" autocomplete="off" required />
 
-              <div class="field">
-                <label for="nome">{{ form_label_name }}</label>
-                <input type="text" id="nome" name="nome" placeholder="{{ form_label_name }}" required>
-              </div>
-              <div class="field">
-                <label for="email">{{ form_label_email }}</label>
-                <input type="email" id="email" name="email" placeholder="{{ form_label_email }}" required>
-              </div>
-              <div class="field">
-                <label for="assunto">{{ form_label_subject }}</label>
-                <input type="text" id="assunto" name="assunto" placeholder="{{ form_label_subject }}" required>
-              </div>
-              <div class="field">
-                <label for="mensagem">{{ form_label_message }}</label>
-                <textarea id="mensagem" name="mensagem" placeholder="{{ form_label_message }}" required></textarea>
-              </div>
-              <div class="field field-submit submit">
-                <button type="submit" class="animated-btn btn-aware">
-                  <span>{{ form_submit }}</span>
-                </button>
-              </div>
-            </form>
-          </div>
+            <div class="messages" data-msg-retorno>
+              <span class="msg-received" data-msg></span>
+              <span class="msg-received" data-msg-success>
+                {{ form_message_success }}
+              </span>
+              <span class="msg-received" data-msg-error>
+                {{ form_message_error }}
+              </span>
+            </div>
 
+            <div class="field">
+              <label for="nome">{{ form_label_name }}</label>
+              <input type="text" id="nome" name="nome" placeholder="{{ form_label_name }}" required>
+            </div>
+            <div class="field">
+              <label for="email">{{ form_label_email }}</label>
+              <input type="email" id="email" name="email" placeholder="{{ form_label_email }}" required>
+            </div>
+            <div class="field">
+              <label for="assunto">{{ form_label_subject }}</label>
+              <input type="text" id="assunto" name="assunto" placeholder="{{ form_label_subject }}" required>
+            </div>
+            <div class="field">
+              <label for="mensagem">{{ form_label_message }}</label>
+              <textarea id="mensagem" name="mensagem" placeholder="{{ form_label_message }}" required></textarea>
+            </div>
+            <div class="field field-submit submit">
+              <button type="submit" class="animated-btn btn-aware">
+                <span>{{ form_submit }}</span>
+              </button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
     </div>
   </section>
   {% load_banners position: 'atendimento-item' %}

@@ -6,13 +6,29 @@
         <h4>{{ banner.description | strip_html }}</h4>
       </div>
       <div class="right">
-        <form action="" data-webform="newsletter" method="post" class="form form-newsletter" target="_blank">
-          <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
-          <input type="hidden" name="reply_to" id="reply_to" value="">
-          <input name="vnda" class="form-honeypot" type="text">
+        <form data-webform="newsletter" class="form form-newsletter" id="newsletter-form">
+          <fieldset form="newsletter-form">
+            <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
+            <input type="hidden" name="reply_to" id="reply_to" value="">
 
-          <input type="email" name="email" placeholder="{{ banner.subtitle }}" required>
-          <button type="submit" class="btn btn-submit">Cadastrar</button>
+            <input type="text" name="vnda" tabindex="-1" autocomplete="off" required />
+
+            <div class="field">
+              <input type="email" name="email" placeholder="{{ banner.subtitle }}" required>
+              <button type="button" class="btn btn-submit">Cadastrar</button>
+            </div>
+
+          </fieldset>
+          
+          <div class="messages" data-msg-retorno>
+            <span class="msg-received" data-msg></span>
+            <span class="msg-received" data-msg-success>
+              Obrigado! Enviado com sucesso.
+            </span>
+            <span class="msg-received" data-msg-error>
+              Problema ao enviar, tente novamente.
+            </span>
+          </div>
         </form>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import FormNotify from '../components/formNotify';
+
 const Webforms = {
   submitForm: function(_$form) {
     _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
@@ -34,25 +36,65 @@ const Webforms = {
         });
     }
   },
+  submitWebForms: function () {
+    const webForms = document.querySelectorAll('[data-webform]');
 
-  init: function() {
+    webForms.length > 0 && webForms.forEach(form => {
+      const
+        button = form.querySelector('button'),
+        fieldset = form.querySelector('fieldset'),
+        msg = form.querySelector('[data-msg]');
 
-    const _this = this;
+      let vnda = form.querySelector('input[name="vnda"]');
+      vnda.addEventListener('input', () => fieldset.setAttribute('disabled', true))
 
-    $('[data-webform]').on('submit', function (event) {
-      event.preventDefault();
-      var $form = $(this);
-      var vnda = $(this).find('[name="vnda"]');
-  
-      if (vnda.length > 0) {
-        if (vnda.val() != '') {
-          //console.info('ROBOT DETECTED');
-          return false;
+      button && button.addEventListener('click', () => validate())
+
+      button && button.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') validate();
+      })
+
+      function validate() {
+        let allowed = true;
+
+        if (vnda.value == '') {
+          vnda.setAttribute('required', false);
+          const requiredFields = form.querySelectorAll('[required]:not([required=false])');
+
+          requiredFields.forEach(input => {
+            if (input.value == '') {
+              allowed = false;
+              showMessage(input);
+            }
+
+            if (input.type == 'checkbox' && input.checked == false) {
+              allowed = false;
+              showMessage(input);
+            }
+
+          })
+
+          if (allowed) form.id == 'form-notify' ? FormNotify.submit($(form)) : Webforms.submitForm($(form))
         }
       }
-  
-      _this.submitForm($form);
-    });
+
+      function showMessage(input) {
+        msg.classList.add('visible');
+        msg.innerText = 'Preencha os campos obrigatórios';
+
+        input.classList.add('-emphasis')
+
+        setTimeout(() => {
+          msg.classList.remove('visible');
+          msg.innerText = '';
+          input.classList.remove('-emphasis')
+        }, 2000)
+      }
+    })
+  },
+
+  init: function() {
+    this.submitWebForms();
   }
 }
 
