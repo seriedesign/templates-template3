@@ -1,5 +1,9 @@
 const FormNotify = {
   submit: function (_$form) {
+    var buttonInitialText = _$form.find('button[data-webform-button]').text();
+    var buttonSucessMessage = "Enviado";
+    var buttonErrorMessage = "Falha ao enviar";
+
     var formData = _$form.serialize();
   
     if (!_$form.hasClass('sending')) {
@@ -33,16 +37,16 @@ const FormNotify = {
           },
         })
           .done(function (resp) {
-            _$form.find('button[type=submit]').text('Enviado');
+            _$form.find('button[type=submit]').text(buttonSucessMessage);
             setTimeout(function () {
-              _$form.find('button[type=submit]').text('Enviar');
+              _$form.find('button[type=submit]').text(buttonInitialText);
             }, 3500);
             _$form[0].reset();
           })
           .fail(function (error) {
-            _$form.find('button[type=submit]').text('Falha ao enviar');
+            _$form.find('button[type=submit]').text(buttonErrorMessage);
             setTimeout(function () {
-              _$form.find('button[type=submit]').text('Enviar');
+              _$form.find('button[type=submit]').text(buttonInitialText);
             }, 3500);
           })
           .always(function () {});
@@ -94,14 +98,6 @@ const FormNotify = {
       });
     }
   },
-  init: function() {
-    var _this = this;
-    
-    $(document).on('submit', '[data-form-notify]', function (event) {
-      event.preventDefault();
-      _this.submit($(this));
-    });
-  }
 }
 
 export default FormNotify;
