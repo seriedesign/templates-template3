@@ -212,7 +212,7 @@ form[data-webform] {
       font-size: 12px;
       color: $error;
 
-      &.visible {
+      &.-visible {
         display: block
       }
 

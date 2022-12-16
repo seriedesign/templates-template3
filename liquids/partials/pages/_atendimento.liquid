@@ -49,10 +49,10 @@
 
             <div class="messages" data-msg-retorno>
               <span class="msg-received" data-msg></span>
-              <span class="msg-received" data-msg-success>
+              <span class="msg-received msg-sucess" data-msg-success>
                 {{ form_message_success }}
               </span>
-              <span class="msg-received" data-msg-error>
+              <span class="msg-received msg-error" data-msg-error>
                 {{ form_message_error }}
               </span>
             </div>
@@ -74,7 +74,7 @@
               <textarea id="mensagem" name="mensagem" placeholder="{{ form_label_message }}" required></textarea>
             </div>
             <div class="field field-submit submit">
-              <button type="submit" class="animated-btn btn-aware">
+              <button type="button" class="animated-btn btn-aware action">
                 <span>{{ form_submit }}</span>
               </button>
             </div>
