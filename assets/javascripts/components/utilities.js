@@ -1,4 +1,28 @@
 // ===============================================================
+// SERIALIZE ARRAY
+// ===============================================================
+export function serializeArray(form) {
+
+  const formData = new FormData(form);
+  const data = {};
+
+  for (const [name, value] of formData) {
+    data[name] = value
+  }
+
+  const formBody = [];
+
+  for (const key in data) {
+    const encodeKey = encodeURIComponent(key)
+    const encodeValue = encodeURIComponent(data[key])
+    formBody.push(`${encodeKey}=${encodeValue}`)
+  }
+
+  return formBody = formBody.join('&')
+
+}
+
+// ===============================================================
 // Busca Preço de Produtos por Ajax
 // ===============================================================
 export function getPriceProd() {

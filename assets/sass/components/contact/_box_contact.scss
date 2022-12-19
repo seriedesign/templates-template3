@@ -110,59 +110,11 @@
       }
     }
   }
-}
 
-.msg-retorno {
-  clear: both;
-
-  & > div {
-    &:not(:empty) {
-      display: block;
-      float: left;
-      width: 100%;
-      clear: both;
-      margin-top: 15px;
-    }
-
-    &:empty {
-      display: none;
-    }
-
-    &.msg-success,
-    &.msg-error {
-      padding: 0px;
-      margin-top: 0px;
-      opacity: 0;
-      visibility: hidden;
-      text-align: center;
-      overflow: hidden;
-      display: none;
-
-      &.visible {
-        opacity: 1;
-        visibility: visible;
-        height: auto;
-        display: block;
-        margin-top: 10px;
-        margin-bottom: 10px;
-      }
-    }
-  }
-
-  .msg {
-    display: block;
-    font-size: 13px;
+  .messages {
     text-align: center;
-    letter-spacing: 0.05em;
-    line-height: 1.5em;
-    padding: 5px;
-    margin-top: 5px;
-    background-color: $lightgray;
-    border: 1px solid $lightgray;
-    font-weight: 400;
-
-    &:empty {
-      display: none;
+    > .msg-received {
+      @include media('sm') { font-size: 16px !important }
     }
   }
 }

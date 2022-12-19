@@ -1,6 +1,5 @@
 import Zoom from '../components/zoom.js';
 
-import FormNotify from '../components/formNotify';
 import Store from '../components/store';
 import Variants from '../components/variants';
 import Shipping from '../components/shipping';
@@ -122,7 +121,6 @@ const Product = {
 
     window.addEventListener('load', () => {
       this.setRelateds();
-      FormNotify.init();
       Shipping.init();
     });
 

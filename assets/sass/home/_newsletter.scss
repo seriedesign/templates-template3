@@ -38,11 +38,14 @@
       }
 
       form {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: $white;
-        padding: 7px;
+        
+        .field {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: $white;
+          padding: 7px;
+        }
 
         input {
           background: transparent;
