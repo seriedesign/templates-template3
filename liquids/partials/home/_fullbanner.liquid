@@ -55,8 +55,7 @@
             {{ banner.file_url | resize: '1500x' }} 1500w
           {% endcapture %}
           {% assign srcset_image = srcset_image | strip %}
-
-          {% if forloop.index %}
+          {% if forloop.index == 1 %}
             <figure class="lazyload-container {{ resolution }}">
               <img 
               src="{{ banner.file_url | resize: '2000x' }}" 
