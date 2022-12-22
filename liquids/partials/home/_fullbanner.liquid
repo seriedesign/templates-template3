@@ -56,19 +56,33 @@
           {% endcapture %}
           {% assign srcset_image = srcset_image | strip %}
 
-          <figure class="lazyload-container {{ resolution }}">
-            <img 
-            class="lazy"
-            data-src="{{ banner.file_url | resize: '2000x' }}" 
-            alt="{{ banner.title }}"
-            data-srcset="{{ srcset_image }}" 
-            data-sizes="
-            (max-width: 425px) 425px,
-            (max-width: 768px) 768px,
-            (max-width: 1000px) 1000px,
-            (max-width: 2000px) 2000px" />
-            <div class="skeleton"></div>
-          </figure>
+          {% if forloop.index %}
+            <figure class="lazyload-container {{ resolution }}">
+              <img 
+              src="{{ banner.file_url | resize: '2000x' }}" 
+              alt="{{ banner.title }}"
+              srcset="{{ srcset_image }}" 
+              sizes="
+              (max-width: 425px) 425px,
+              (max-width: 768px) 768px,
+              (max-width: 1000px) 1000px,
+              (max-width: 2000px) 2000px" />
+            </figure>
+          {% else %}
+            <figure class="lazyload-container {{ resolution }}">
+              <img 
+              class="lazy"
+              data-src="{{ banner.file_url | resize: '2000x' }}" 
+              alt="{{ banner.title }}"
+              data-srcset="{{ srcset_image }}" 
+              data-sizes="
+              (max-width: 425px) 425px,
+              (max-width: 768px) 768px,
+              (max-width: 1000px) 1000px,
+              (max-width: 2000px) 2000px" />
+              <div class="skeleton"></div>
+            </figure>
+          {% endif %}
 
           {% if banner.description != blank or text_btn != blank %}
             <div class="content {{ position_text }}" style="color: {{ color }}">
