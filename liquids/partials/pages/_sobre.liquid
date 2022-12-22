@@ -11,25 +11,23 @@
       </div>
     {% endif %}
     {% if banner.file_url != nil %} 
-      {% capture srcset_image %}
-      {{ banner.file_url | resize: '425x' }} 425w,
-      {{ banner.file_url | resize: '768x' }} 768w,
-      {{ banner.file_url | resize: '1000x' }} 1000w,
-      {{ banner.file_url | resize: '1500x' }} 1500w
-      {% endcapture %}
-      {% assign srcset_image = srcset_image | strip %}
-
       <figure>
-        <img 
-          class="lazy"
-          alt="{{ tag.title }}"
-          data-srcset="{{ srcset_image }}" 
-          data-sizes="
-            (max-width: 425px) 425px,
-            (max-width: 768px) 768px,
-            (max-width: 1000px) 1000px,
-            (max-width: 1500px) 1500px" />
-        <div class="skeleton"></div>
+        {% capture srcset_image %}
+          {{ banner.file_url | resize: '425x' }} 425w,
+          {{ banner.file_url | resize: '768x' }} 768w,
+          {{ banner.file_url | resize: '1000x' }} 1000w,
+          {{ banner.file_url | resize: '1500x' }} 1500w
+        {% endcapture %}
+        {% assign srcset_image = srcset_image | strip %}
+        <img
+          src="{{ banner.file_url | resize:'1000x' }}"
+          alt="{{ page.title }}"
+          srcset="{{ srcset_image }}"
+          sizes="
+          (max-width: 425px) 425px,
+          (max-width: 768px) 768px,
+          (max-width: 1000px) 1000px,
+          (max-width: 1500px) 1500px" />
       </figure>
     {% endif %}
   </div>
@@ -44,7 +42,22 @@
       </div>
       <div class="right">
         <figure class="lazyload-container square">
-          <img class="lazy" data-src="{{ banner.file_url | resize:'1000x' }}" alt="{{ page.title }}">
+          {% capture srcset_image %}
+            {{ banner.file_url | resize: '425x' }} 425w,
+            {{ banner.file_url | resize: '768x' }} 768w,
+            {{ banner.file_url | resize: '500x' }} 1000w,
+            {{ banner.file_url | resize: '750x' }} 1500w
+          {% endcapture %}
+          {% assign srcset_image = srcset_image | strip %}
+          <img class="lazy"
+            data-src="{{ banner.file_url | resize:'1000x' }}"
+            alt="{{ page.title }}"
+            data-srcset="{{ srcset_image }}"
+            data-sizes="
+            (max-width: 425px) 425px,
+            (max-width: 768px) 768px,
+            (max-width: 1000px) 1000px,
+            (max-width: 1500px) 1500px" />
           <div class="skeleton"></div>
         </figure>
       </div>
@@ -55,7 +68,22 @@
   {% for banner in loaded_banners %}
     <div class="sobre-2">
       <figure class="lazyload-container horizontal">
-        <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ page.title }}">
+        {% capture srcset_image %}
+          {{ banner.file_url | resize: '425x' }} 425w,
+          {{ banner.file_url | resize: '768x' }} 768w,
+          {{ banner.file_url | resize: '1000x' }} 1000w,
+          {{ banner.file_url | resize: '1500x' }} 1500w
+        {% endcapture %}
+        {% assign srcset_image = srcset_image | strip %}
+        <img class="lazy"
+          data-src="{{ banner.file_url | resize:'1000x' }}"
+          alt="{{ page.title }}"
+          data-srcset="{{ srcset_image }}"
+          data-sizes="
+          (max-width: 425px) 425px,
+          (max-width: 768px) 768px,
+          (max-width: 1000px) 1000px,
+          (max-width: 1500px) 1500px" />
         <div class="skeleton"></div>
       </figure>
     </div>
