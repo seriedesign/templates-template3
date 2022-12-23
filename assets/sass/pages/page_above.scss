@@ -29,4 +29,11 @@
     height: 100%;
     object-fit: cover;
   }
+
+  @include media('xs') {
+
+    figure{
+      padding-bottom: 50%;
+    }
+  }
 }
