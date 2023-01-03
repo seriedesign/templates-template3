@@ -72,4 +72,6 @@ const Home = {
   },
 };
 
-export default Home;
+window.addEventListener('DOMContentLoaded', () => {
+  Home.init();
+})
