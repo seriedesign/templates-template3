@@ -6,4 +6,6 @@ const LoginPage = {
   },
 };
 
-export default LoginPage;
+window.addEventListener('DOMContentLoaded', () => {
+  LoginPage.init();
+})

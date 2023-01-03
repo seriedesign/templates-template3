@@ -3,6 +3,12 @@
   <link rel="stylesheet" type="text/css" href="pages/page_above.css" inline>
 {% endbody %}
 
+{% body %}
+  <script src="{{ 'page.js' | javascript_path }}"></script>
+{% endbody %}
+
+{% comment %} ========== {% endcomment %}
+
 {% if page.slug == 'atendimento' %}
   {% render 'partials/pages/atendimento', page: page, current_shop: current_shop %}
 {% elsif page.slug == 'sobre' %}

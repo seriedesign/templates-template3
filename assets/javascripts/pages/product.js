@@ -188,4 +188,6 @@ const Product = {
   },
 };
 
-export default Product;
+window.addEventListener('DOMContentLoaded', () => {
+  Product.init();
+})
