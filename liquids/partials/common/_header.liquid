@@ -5,6 +5,7 @@
 {% endif %}
 
 <header class="header" id="header">
+  {% render 'partials/header/menu_mobile', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url %}
   <div class="middle container-fluid">  
     <div class="left">
       <div class="logo-box">
@@ -22,7 +23,6 @@
 
     <div class="center">
       {% render 'partials/header/menu_desktop' %}
-      {% render 'partials/header/menu_mobile', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url %}
     </div>
 
     <div class="right">
