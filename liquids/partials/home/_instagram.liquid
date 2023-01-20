@@ -1,19 +1,22 @@
 {% load_posts from: 'instagram' %}
 
+{% assign count_posts = 0 %}
+
 {% comment %} Se colocar resize na imagem, elas quebram em produção {% endcomment %}
 {% capture html_instagram_posts %}
-  {% assign count_posts = 0 %}
   {% for post in loaded_posts %}    
     {% if count_posts < 6 %}
       {% unless post.image contains '.mp4' %}
         {% unless post.permalink == null %}
-          <div class="image">
-            <a href="{{ post.permalink }}" rel="external" target="_blank">
-              <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
-              <div class="skeleton"></div>
-            </a>
-          </div>
-          {% assign count_posts = count_posts | plus: 1 %}
+          {% unless post.permalink contains 'reel' %}
+            <div class="image">
+              <a href="{{ post.permalink }}" rel="external" target="_blank">
+                <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
+                <div class="skeleton"></div>
+              </a>
+            </div>
+            {% assign count_posts = count_posts | plus: 1 %}
+          {% endunless %}
         {% endunless %}
       {% endunless %}
     {% endif %}
@@ -40,7 +43,7 @@
 {% endcapture %}
 {% assign instagram_placeholders = instagram_placeholders | replace: ' ', '' | split: ',' %}
 
-{% if environment != 'staging' and html_instagram_posts != blank %}
+{% if environment == 'production' and html_instagram_posts != blank %}
   <div class="section instagram">
     {{ html_section_header }}
     <div class="content">
