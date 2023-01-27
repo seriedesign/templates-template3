@@ -11,11 +11,9 @@
         bottom: 2rem;
       }
 
-      .img-container {
-        img {
-          &:nth-child(2) {
-            opacity: 1;
-          }
+      .img-el {
+        &:nth-child(2) {
+          opacity: 1;
         }
       }
     }
