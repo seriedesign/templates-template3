@@ -1,5 +1,6 @@
 
 
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/02-home.png)
 
@@ -13,287 +14,366 @@
 
 &nbsp;
 
-## BANNER PRINCIPAL
+## FULLBANNER PRINCIPAL
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                                               |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                                 |
-| **Onde será exibido**           | Home - Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=3)            |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                              |
-| ------------- | ------------------- | ------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Desk: 2280x1010 pixels. Mobile: 768x1000 pixels.        |
-| **Título**    | :black_circle:      | Alt da imagem                                           |
-| **Subtítulo** | :large_blue_circle: | Colocar posição do texto, opções disponíveis abaixo     |
-| **Descrição** | :large_blue_circle: | Colocar descrição do banner                             |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba  |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                  |
-| **Posição**   | :black_circle:      | `home-banner-principal`, `home-banner-principal-mobile` |
-| **Cor**       | :no_entry:          |                                                         |
+| Dúvida                | Instrução                                                        |
+| --------------------- | ---------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                          |
+| **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=1)     |
 
 &nbsp;
 
-**Posições de texto possíveis para colocar no campo subtítulo:**
+**_Orientações sobre os campos:_**
+
+| Campo               | Funcional?          | Orientação                                                    |
+| ------------------- | ------------------- | ------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
+| **Título**          | :black_circle:      | Alt da imagem                                                 |
+| **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
+| **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
+| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
+| **URL**             | :large_blue_circle: | Link de direcionamento                                        |
+| **Posição Desktop** | :black_circle:      | `home-banner-principal`                                       |
+| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile`                                |
+| **Cor**             | :no_entry:          |                                                               |
+
+&nbsp;
+
+**_Exemplo de subtítulo:_**
 
 ```md
-left-top
-left-center
-left-bottom
-
-center-top
-center-center
-center-bottom
-
-right-top
-right-center
-right-bottom
+CALL TO ACTION | left-center
 ```
 
-&nbsp;
+**_Exemplo de descrição:_**
 
-## GRID
+```md
+\#\#\# UPPER TITLE
+\#\# Título do Banner
 
-***Informações:***
+Descrição do banner alinhado à esquerda.
+```
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=24)    |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                                        |
-| ------------- | ------------------- | ----------------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Largura e altura livres, os banners vão se encaixando. Porém é recomendado que a imagem tenha no mínimo 600px de largura |
-| **Título**    | :black_circle:      | Alt da imagem                                                     |
-| **Subtítulo** | :large_blue_circle: | Texto sobre a imagem                                              |
-| **Descrição** | :no_entry:          |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba            |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                            |
-| **Posição**   | :black_circle:      | `home-banner-apoio`                                               |
-| **Cor**       | :no_entry:          |                                                                   |
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
 
 &nbsp;
 
-## TÍTULO DA GRID
+**_Posições do botão possíveis para colocar no campo subtítulo:_**
 
-***Informações:***
+- left-top
+- left-center
+- left-bottom
 
-| Dúvida                          | Instrução                                                          |
-| ------------------------------- | ------------------------------------------------------------------ |
-| **Onde cadastrar**              | Banners                                                            |
-| **Onde será exibido**           | Título da seção de grid                                            |
-| **Cadastro exemplo em staging** | [Admin]([#](https://template3.vnda.dev/admin/midias/editar?id=32)) |
+- center-top
+- center-center
+- center-bottom
 
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação           |
-| ------------- | ------------------- | -------------------- |
-| **Imagem**    | :black_circle:      |                      |
-| **Título**    | :black_circle:      | Não exibido no front |
-| **Subtítulo** | :large_blue_circle: | Título da seção      |
-| **Descrição** | :no_entry:          |                      |
-| **Externo?**  | :no_entry:          |                      |
-| **URL**       | :no_entry:          |                      |
-| **Posição**   | :black_circle:      | `home-titulo-apoio`  |
-| **Cor**       | :no_entry:          |                      |
+- right-top
+- right-center
+- right-bottom
 
 &nbsp;
 
-## SLIDER DE PRODUTOS
+## ÍCONES (até 4)
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                                               |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| **Onde cadastrar**              | Tags                                                                    |
-| **Onde será exibido**           | Seção com slider de produtos e fundo colorido                           |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/tags/editar?id=slider-home) |
-
-&nbsp;
-
-***Informações sobre os campos***
-
-| Campo         | Funcional?          | Orientação                                |
-| ------------- | ------------------- | ----------------------------------------- |
-| **Nome**      | :black_circle:      | `home-slider`                              |
-| **Título**    | :large_blue_circle: | Título da sessão                          |
-| **Subtítulo** | :large_blue_circle: | Hexadecimal da cor de fundo da seção      |
-| **Descrição** | :no_entry:          |                                           |
-| **Tipo**      | :no_entry:          |                                           |
-| **Imagem**    | :large_blue_circle: | Imagem na coluna da esquerda dos produtos |
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Seção com 4 ícones a baixo do fullbanner                      |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=49) |
 
 &nbsp;
 
-## TABS DE CATEGORIAS
-
-***Informações:***
-
-| Dúvida                          | Instrução                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**              | Menu                                                   |
-| **Onde será exibido**           | Tabs de categoria da home                              |
-| **Níveis**                      | 1 nível                                                |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?     | Orientação                                 |
-| ------------- | -------------- | ------------------------------------------ |
-| **Título**    | :black_circle: | Título da tab                              |
-| **Tooltip**   | :no_entry:     |                                            |
-| **Descrição** | :no_entry:     |                                            |
-| **Posição**   | :black_circle: | `home-produtos`                            |
-| **Externo?**  | :no_entry:     |                                            |
-| **URL**       | :black_circle: | Selecionar a tag que irá puxar os produtos |
-
-&nbsp;
-
-## TITULO TABS DE CATEGORIAS
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                       |
-| ------------------------------- | --------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                         |
-| **Onde será exibido**           | Título da seção de tabs                                         |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=4) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação           |
-| ------------- | ------------------- | -------------------- |
-| **Imagem**    | :no_entry:          |                      |
-| **Título**    | :black_circle:      | Não exibido no front |
-| **Subtítulo** | :large_blue_circle: | Título da seção      |
-| **Descrição** | :no_entry:          |                      |
-| **Externo?**  | :no_entry:          |                      |
-| **URL**       | :no_entry:          |                      |
-| **Posição**   | :black_circle:      | `home-titulo-tabs`   |
-| **Cor**       | :no_entry:          |                      |
-
-&nbsp;
-
-## QUOTE
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                       |
-| ------------------------------- | --------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                         |
-| **Onde será exibido**           | Seção de depoimentos                                            |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=5) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                                           |
-| ------------- | ------------------- | -------------------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 150x150 pixels                                     |
-| **Título**    | :black_circle:      | Alt da imagem                                                        |
-| **Subtítulo** | :large_blue_circle: | Nome da pessoa do depoimento e texto abaixo separado por `-` (hífen) |
-| **Descrição** | :large_blue_circle: | Texto do depoimento                                                  |
-| **Externo?**  | :no_entry:          | Selecionar se o link do banner deve abrir em outra aba               |
-| **URL**       | :no_entry:          | Link de direcionamento                                               |
-| **Posição**   | :black_circle:      | `home-frase`                                                         |
-| **Cor**       | :no_entry:          | Selecionar a cor do texto e do botão                                 |
-
-&nbsp;
-
-## POSTS
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                       |
-| ------------------------------- | --------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                         |
-| **Onde será exibido**           | Listagem de posts da home                                       |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=6) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 600x300 pixels                       |
-| **Título**    | :black_circle:      | Título do post                                         |
-| **Subtítulo** | :large_blue_circle: | Subtítulo do post                                      |
-| **Descrição** | :large_blue_circle: | Resumo                                                 |
+| **Imagem**    | :black_circle:      | Dimensão sugerida 100x100 pixels                       |
+| **Título**    | :black_circle:      | Alt da imagem                                          |
+| **Subtítulo** | :large_blue_circle: | Texto curto que fica ao lado do ícone                  |
+| **Descrição** | :no_entry:          |                                                        |
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
 | **URL**       | :large_blue_circle: | Link de direcionamento                                 |
-| **Posição**   | :black_circle:      | `home-post`                                            |
+| **Posição**   | :black_circle:      | `home-banner-icones`                                   |
 | **Cor**       | :no_entry:          |                                                        |
 
 &nbsp;
 
-## TITULO DA SESSÕES DE POSTS
+## CARROSSEL DE PRODUTOS SUPERIOR
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                                       |
-| ------------------------------- | --------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                         |
-| **Onde será exibido**           | Título de seção de posts                                        |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=9) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação           |
-| ------------- | ------------------- | -------------------- |
-| **Imagem**    | :no_entry:          |                      |
-| **Título**    | :black_circle:      | Não exibido no front |
-| **Subtítulo** | :large_blue_circle: | Título da seção      |
-| **Descrição** | :no_entry:          |                      |
-| **Externo?**  | :no_entry:          |                      |
-| **URL**       | :no_entry:          |                      |
-| **Posição**   | :black_circle:      | `home-titulo-posts`  |
-| **Cor**       | :no_entry:          |                      |
+| Dúvida                | Instrução                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                            |
+| **Onde será exibido** | Carrossel de produtos superior a baixo dos ícones                               |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=home-produtos-superior) |
 
 &nbsp;
 
-## NEWSLETTER A CIMA DO FOOTER
+**_Informações sobre os campos_**
 
-***Informações:***
+| Campo         | Funcional?          | Orientação                                   |
+| ------------- | ------------------- | -------------------------------------------- |
+| **Nome**      | :black_circle:      | `home-produtos-superior`                     |
+| **Título**    | :large_blue_circle: | Título do carrossel                          |
+| **Subtítulo** | :large_blue_circle: | Título do botão que vai para a página da tag |
+| **Descrição** | :no_entry:          |                                              |
+| **Tipo**      | :no_entry:          |                                              |
+| **Imagem**    | :no_entry:          |                                              |
+
+&nbsp;
+
+## BANNERS DE CATEGORIAS
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| **Onde cadastrar**    | Banners                                                            |
+| **Onde será exibido** | Seção com dois banners lado a lado entre os carrosseis de produtos |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=67)      |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                              |
+| ------------- | ------------------- | ------------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 650x340 pixels                        |
+| **Título**    | :black_circle:      | Alt da imagem                                           |
+| **Subtítulo** | :large_blue_circle: | Título do botão                                         |
+| **Descrição** | :large_blue_circle: | Upper title, título e descrição curta. Exemplo a baixo! |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba  |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                  |
+| **Posição**   | :black_circle:      | `home-banner-categorias`                                |
+| **Cor**       | :no_entry:          |                                                         |
+
+&nbsp;
+
+**_Exemplo de descrição:_**
+
+```md
+\#\#\# UPPER TITLE
+\#\# Título do Banner
+
+Descrição do banner alinhado à esquerda.
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
+
+&nbsp;
+
+## CARROSSEL DE PRODUTOS INFERIOR
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                            |
+| **Onde será exibido** | Carrossel de produtos inferior a baixo dos banners de categoria laod a lado     |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=home-produtos-inferior) |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?          | Orientação                                   |
+| ------------- | ------------------- | -------------------------------------------- |
+| **Nome**      | :black_circle:      | `home-produtos-inferior`                     |
+| **Título**    | :large_blue_circle: | Título do carrossel                          |
+| **Subtítulo** | :large_blue_circle: | Título do botão que vai para a página da tag |
+| **Descrição** | :no_entry:          |                                              |
+| **Tipo**      | :no_entry:          |                                              |
+| **Imagem**    | :no_entry:          |                                              |
+
+&nbsp;
+
+## FULLBANNER SECUNDÁRIO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banner secundario abaixo do carrossel de produtos inferior    |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=62) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo               | Funcional?          | Orientação                                                    |
+| ------------------- | ------------------- | ------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
+| **Título**          | :black_circle:      | Alt da imagem                                                 |
+| **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
+| **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
+| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
+| **URL**             | :large_blue_circle: | Link de direcionamento                                        |
+| **Posição Desktop** | :black_circle:      | `home-banner-principal`                                       |
+| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile`                                |
+| **Cor**             | :no_entry:          |                                                               |
+
+&nbsp;
+
+**_Exemplo de subtítulo:_**
+
+```md
+CALL TO ACTION | left-center
+```
+
+**_Exemplo de descrição:_**
+
+```md
+\#\#\# UPPER TITLE
+\#\# Título do Banner
+
+Descrição do banner alinhado à esquerda.
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
+&nbsp;
+
+**_Posições do botão possíveis para colocar no campo subtítulo:_**
+
+- left-top
+- left-center
+- left-bottom
+
+- center-top
+- center-center
+- center-bottom
+
+- right-top
+- right-center
+- right-bottom
+
+&nbsp;
+
+## LISTAGEM DE PRODUTOS
+
+| Dúvida                | Instrução                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                            |
+| **Onde será exibido** | Listagem de produtos a baixo do banner de categoria longo                       |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=home-produtos-listagem) |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?          | Orientação                                |
+| ------------- | ------------------- | ----------------------------------------- |
+| **Nome**      | :black_circle:      | `home-produtos-listagem`                  |
+| **Título**    | :large_blue_circle: | Título do carrossel                       |
+| **Subtítulo** | :large_blue_circle: | Título do botão que carrega mais produtos |
+| **Descrição** | :no_entry:          |                                           |
+| **Tipo**      | :no_entry:          |                                           |
+| **Imagem**    | :no_entry:          |                                           |
+
+&nbsp;
+
+## BANNERS GRID LADO A LADO
+
+**_Informações:_**
 
 | Dúvida                          | Instrução                                                     |
 | ------------------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                       |
-| **Onde será exibido**           | Banner da newsletter                                          |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=10) |
+| **Onde será exibido**           | Banners que intercalam o lado. Abaixo da listagem de produtos |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/midias/7)            |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação              |
-| ------------- | ------------------- | ----------------------- |
-| **Imagem**    | :no_entry:          |                         |
-| **Título**    | :black_circle:      | Alt da imagem           |
-| **Subtítulo** | :large_blue_circle: | Texto que fica no input |
-| **Descrição** | :large_blue_circle: | Texto da newsletter     |
-| **Externo?**  | :no_entry:          |                         |
-| **URL**       | :no_entry:          |                         |
-| **Posição**   | :black_circle:      | `home-newsletter`       |
-| **Cor**       | :large_blue_circle: | Cor de fundo da seção   |
+| Campo         | Funcional?          | Orientação                                                        |
+| ------------- | ------------------- | ----------------------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 625x350 pixels                                  |
+| **Título**    | :black_circle:      | Alt da imagem                                                     |
+| **Subtítulo** | :large_blue_circle: | Título superio a cima do título e nome do botão. Exemplo a baixo. |
+| **Descrição** | :large_blue_circle: | Título e descrição curta. Exemplo a baixo.                        |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba            |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                            |
+| **Posição**   | :black_circle:      | `home-banner-grid`                                                |
+| **Cor**       | :no_entry:          |                                                                   |
+
+&nbsp;
+
+## TEXTO SEO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Seção de texto acima do rodapé                                |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=61) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                             |
+| ------------- | ------------------- | ------------------------------------------------------ |
+| **Imagem**    | :no_entry:          |                                                        |
+| **Título**    | :black_circle:      | Não exibido no front                                   |
+| **Subtítulo** | :large_blue_circle: | Texto do botão                                         |
+| **Descrição** | :black_circle:      | Texto em markdown                                      |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                 |
+| **Posição**   | :black_circle:      | `home-texto-seo`                                       |
+| **Imagem**    | :no_entry:          |                                                        |
+
+&nbsp;
+
+**_Exemplo de descrição:_**
+
+```md
+\#\#\# UPPER TITLE
+\#\# Título do Banner
+
+Descrição do banner alinhado à esquerda.
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
+
+## TÍTULO INSTAGRAM
+
+**_Informações:_**
+
+| Dúvida                          | Instrução                                           |
+| ------------------------------- | --------------------------------------------------- |
+| **Onde cadastrar**              | Banners                                             |
+| **Onde será exibido**           | Título da seção do instagem                         |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/midias/73) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                             |
+| ------------- | ------------------- | ------------------------------------------------------ |
+| **Imagem**    | :no_entry:          |                                                        |
+| **Título**    | :black_circle:      | Não exibido no front                                   |
+| **Subtítulo** | :large_blue_circle: | @ do instagram                                         |
+| **Descrição** | :large_blue_circle: | Breve descrição                                        |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
+| **URL**       | :black_circle:      | Link de direcionamento para o instagram                |
+| **Posição**   | :black_circle:      | `home-instagram-título`                                |
+| **Cor**       | :no_entry:          |                                                        |
+
+&nbsp;
+
+**_Observações:_**
+
+As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
+Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
 
 ***

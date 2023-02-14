@@ -1,23 +1,23 @@
 @import "../base/variables";
 
 .not-found {
-  max-width: 1440px;
-  margin-top: 150px;
-  margin-bottom: 150px;
+  max-width: 144rem;
+  margin-top: 15rem;
+  margin-bottom: 15rem;
   padding-left: 10%;
   padding-right: 10%;
 
   > .title {
-    font-family: $font-family-title;
-    color: $color-accent;
-    margin-bottom: 50px;
+    font-family: var(--font-family-title);
+    color: var(--highlight-1);
+    margin-bottom: 5rem;
   }
 
   > .description {
-    margin-bottom: 25px;
+    margin-bottom: 2.5rem;
   }
 
-  > .btn {
+  > .button-default {
     width: fit-content;
   }
 }

@@ -1,49 +1,27 @@
+@import "../base/mixins";
+
 .footer {
-  background: $color-accent;
-  color: $white;
-  padding: 3rem 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 5rem 0 3rem;
 
-  a {
-    font-size: 0.8rem;
-    display: block;
-    line-height: 1.4rem;
-    font-weight: normal;
-
-    &:hover {
-      color: $black;
-    }
-  }
-
-  p {
-    line-height: 1rem;
-    font-size: 0.75rem;
-    font-weight: normal;
-    display: block;
-  }
-
-  h4 {
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 0.875rem;
-    line-height: 1.188rem;
-    margin-bottom: 1rem;
-  }
-
-  .container-fluid {
+  .content-center {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 2rem;
 
     @include media("xs") {
       flex-direction: column;
     }
   }
 
-  .ass-vnda {
-    text-align: center;
-    margin-top: 1.25rem;
+  .content-bottom{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
 
-    a {
-      margin-bottom: 0;
+    @include media("xs") {
+      flex-direction: column;
     }
   }
 
@@ -53,13 +31,13 @@
     }
   }
 
-  .logo {
-    margin-bottom: 2.188rem;
+  @import "../content/footer/newsletter";
+  
+  @import "../content/footer/logo";
+  @import "../content/footer/categories";
 
-    img {
-      object-fit: contain;
-    }
-  }
+  @import "../content/footer/social";
+  @import "../content/footer/payment";
 
-  @import "../components/footer/social";
+  @import "../content/footer/signature";
 }

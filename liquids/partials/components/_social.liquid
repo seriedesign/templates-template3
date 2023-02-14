@@ -1,15 +1,11 @@
-<div class="social">
-  {% load_menus position: 'social' %}  
-  {% for menu in loaded_menus %}
-    {% assign target = '' %}
-    {% if menu.external %}
-      {% assign target = 'target="_blank"' %}
-    {% endif %}
+{% load_menus position: 'social' %}
 
-    <a href="{{ menu.url }}" rel="noopener" aria-label="{{ menu.title }}" {{ target }}>
+<nav class="social-icons">
+  {% for menu in loaded_menus %}
+    <a aria-label="Ir para {{ menu.title }}" class="social-icon" aria-label="{{ menu.tooltip | capitalize }}" href="{{ menu.url }}" {% if menu.external %} rel="external" target="_blank" {% endif %}>
       <svg class="icon">
-        <use href="#icon-{{ menu.tooltip }}" />
+        <use xlink:href="#icon-{{ menu.tooltip }}"/>
       </svg>
     </a>
   {% endfor %}
-</div>
+</nav>

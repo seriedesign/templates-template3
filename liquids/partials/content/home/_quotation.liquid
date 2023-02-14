@@ -1,0 +1,16 @@
+{% load_banners position: 'home-frase' %}
+{% for banner in loaded_banners %}
+  <div class="quote section">
+    <div class="container" style="color: {{ banner.color }};">
+      {{ banner.description }}
+      <div class='image-wrapper'>
+        <figure class="image -square">
+          <img class="lazy" data-src="{{ banner.file_url | resize: '100x' }}" alt="{{ banner.title }}">
+          <div class="skeleton"></div>
+        </figure>
+      </div>
+      <p class="subtitle">{{ banner.subtitle | split: '-' | first }}</p>
+      <p class="desc">{{ banner.subtitle | split: '-' | last }}</p>
+    </div>
+  </div>
+{% endfor %}

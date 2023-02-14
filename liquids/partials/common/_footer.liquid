@@ -1,39 +1,17 @@
 <footer class="footer" id="footer">
-  <div class="container-fluid">
-    <div class="column">
-      {% load_banners position: 'logo-branco' %}
-      {% for banner in loaded_banners limit: 1 %}
-        <div class="logo">
-          <a href="{{ home_url }}">
-            <figure class="lazyload-container horizontal">
-              <img class="lazy" data-src="{{ banner.file_url | resize: '150x' }}" alt="{{ current_shop.name }}" />
-            </figure>
-          </a>
-        </div>      
-      {% endfor %}
 
-      {% load_banners position: 'infos-footer' %}
-      {% for banner in loaded_banners limit: 1 %}
-        <div class="info">
-          {{ banner.description }}
-        </div>
-      {% endfor %}
+  {% render 'partials/content/footer/newsletter' %}
 
-      {% render 'partials/components/social' %}
-    </div>
-    {% load_menus position: 'footer' %}
-    {% for menu in loaded_menus %}
-      <div class="column">
-        <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
-          <h4>{{ menu.title }}</h4>
-        </a>
-        {% for menu in menu.children %}
-          <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>{{ menu.title }}</a>
-        {% endfor %}
-      </div>
-    {% endfor %}
+  <div class="content-center container">
+    {% render 'partials/content/footer/logo_infos' %}
+    {% render 'partials/content/footer/categories' %}
   </div>
-  <div class="ass-vnda">
-    <a href="//www.vnda.com.br" target="_blank" rel="noopener">Vnda - Tecnologia em E-commerce</a>
+
+  <div class='content-bottom container'>
+    {% render 'partials/content/footer/social' %}
+    {% render 'partials/content/footer/payment' %}
   </div>
+
+  {% render 'partials/content/footer/signature' %}
+
 </footer>

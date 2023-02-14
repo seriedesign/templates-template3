@@ -1,31 +1,50 @@
-
-{% getparam 'q' as params_q %}
+{% getparam 'sort' as params_sort %}
+{% getparam 'type_tags' as params_type %}
+{% getparam 'property1_values' as params_property %}
+{% getparam 'q' as params_search %}
 
 {% head %}
-  <title>Busca por {{ params_q }} - {{ current_shop.name }}</title>
-  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
-{% assign per_page = 24 %}
+{% body %}
+  <script src="{{ 'tag.js' | javascript_path }}"></script>
+{% endbody %}
 
-{% load_products q: params_q per_page: per_page %}
+{% comment %} ========== {% endcomment %}
 
-<div class="section-list-products">
-  <div class="topo-tag container">
-    <div class="title">
-      <h2>Busca por: {{ params_q }}</h2>
+{% load_products q: params_search per_page: 6 sort: params_sort %}
+
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
+  {% endfor %}
+{% endcapture %}
+
+<section class="section section-list-products">
+  {% render 'partials/content/tag/topo_search', params_search: params_search, products: products %}
+
+  {% if html_products == blank %}
+    {% render "partials/content/tag/empty", search: true, home_url: home_url, current_url: current_url %}
+  {% else %}
+    <div class="list-products container">
+      {{ html_products }}
     </div>
-  </div>
-  <div class="container product-list-content">
-    <div class="products-wrapper">
-      <div class="list-products">
-        {% render 'partials/common/product_block' for products as product %}
-        {% if products.size < 1 %}
-          <p class="without-products">Não encontramos nenhum produto.</p>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-  {% render 'partials/tag/pagination', pagination: pagination %}
-</div>
+  {% endif %}
+
+  {% if pagination.total_pages > 1 %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: true, btn_txt: 'VEJA MAIS +' %}
+  {% endif %}
+</section>
+
+{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
+{% body %}
+  <script data-variants-script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}
+

@@ -1,0 +1,149 @@
+.menu {
+  display: none;
+  position: relative;
+  
+  @include media("md") {
+    display: block;
+    width: 70%;
+    padding-left: 2rem;
+  }
+}
+
+.menu .menu-list {
+  align-items: center;
+  display: flex;
+  font-size: 1.4rem;
+}
+
+.menu .menu-list .menu-list-item {
+  margin-right: 1rem;
+  padding: 2.5rem 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 9rem;
+
+  &:last-of-type {
+    margin-right: 0;
+  }
+
+  .arrow {
+    &::after {
+      content: "";
+      border: solid var(--menu-color, #000);
+      border-width: 0 0 1px 1px;
+      display: inline-block;
+      margin: 3px 3px 3px 8px;
+      padding: 3px;
+      transform: rotate(-45deg);
+    }
+  }
+
+  > .menu-title {
+    color: var(--menu-color, #000);
+    font-size: 1.4rem;
+    font-weight: var(--font-weight-base);
+    padding: 0 0.5rem;
+    transition: var(--transition);
+    position: relative;
+
+    &:hover {
+      opacity: 0.8;
+
+      &:after {
+        opacity: 1;
+        transform: scaleX(1);
+        transition: transform 250ms ease, opacity 250ms ease;
+      }
+    }
+
+    &:after {
+      content: "";
+      display: inline-block;
+      position: absolute;
+      bottom: 0;
+      left: .5%;
+      bottom: -1rem;
+      height: 2px;
+      border: none;
+      width: 100%;
+      opacity: 0;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform 250ms ease, opacity 250ms ease;
+      padding: 0;
+      margin: 0;
+    }
+  }
+
+  > h2.menu-title {
+    cursor: default;
+  }
+}
+
+.submenu-container {
+  z-index: 5;
+  position: absolute;
+  top: 150%;
+  padding: 1rem 4rem 3rem;
+  background: var(--gray-1);
+  visibility: hidden;
+  opacity: 0;
+  transition: var(--transition);
+
+  &:before {
+    content: " ";
+    display: block;
+    height: 1.25rem;
+    width: 100%;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+  }
+
+  & > ul {
+    display: flex;
+    flex-direction: column;
+
+    &.has-children {
+      flex-direction: row;
+
+      & > li {
+        width: 12.5rem;
+
+        & > a {
+          display: inline-block;
+          margin-bottom: 1rem;
+          line-height: 2rem;
+          font-weight: bold;
+        }
+
+        & > ul {
+          li {
+            &:not(:last-child) {
+              margin-bottom: 1rem;
+            }
+          }
+        }
+      }
+    }
+
+    &:not(.has-children) {
+      width: 12.5rem;
+
+      & > li {
+        &:not(:last-child) {
+          margin-bottom: 1.25rem;
+        }
+      }
+    }
+  }
+}
+
+.menu .menu-list .menu-list-item:hover {
+  .submenu-container {
+    top: 100%;
+    opacity: 1;
+    visibility: visible;
+  }
+}

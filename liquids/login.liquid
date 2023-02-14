@@ -1,7 +1,7 @@
 {% head %}
   <title>Entrar - {{ current_shop.name }}</title>
-  <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
-  <link rel="stylesheet" href="pages/login_above.css" inline />
+  <meta content="Logar ou cadastrar para acessar a área de pedidos" name="description"/>
+  <link href="pages/login.css" inline rel="stylesheet"/>
   <link rel="stylesheet" href="{{ 'login.v4.css' | component_path }}">
 {% endhead %}
 
@@ -12,14 +12,14 @@
 
 {% comment %} ========== {% endcomment %}
 
-<div class="login-header">
-  <div class="container-fluid">
+<section class="section login container">
+  <div class="login-header">
     <h1 class="title">
       Conecte-se aqui
     </h1>
   </div>
-</div>
 
-<div class="login-body" data-content-login>
-  <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}"></div>
-</div>
+  <div class="login-body" data-content-login>
+    <div id="component-login-static-root" data-facebook="{{ facebook_connect_url }}"></div>
+  </div>
+</section>

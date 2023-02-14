@@ -1,197 +1,263 @@
 html {
-  line-height: $font-line-height;
-  font-size: clamp(16px, 1vw, 22px);
-}
+  color: var(--font-color-base);
+  font-size: 62.5%; // 1rem = 10px
+  line-height: var(--line-height);
 
-body {
-  color: $color-accent;
-  font-weight: $font-weight-base;
-  font-size: 1rem;
-  font-family: $font-family-body !important;
-  overflow-x: hidden;
-
-  main {
-    min-height: 70vh;
+  @include media("lg") {
+    font-size: 75%; // 1rem = 12px
   }
 }
 
+body {
+  font-size: var(--font-size-base) !important;
+  font-family: var(--font-family-base) !important;
+  font-weight: var(--font-weight-base) !important;
+
+  overflow-x: hidden;
+}
+
+main {
+  min-height: 50vh;
+}
+
 a {
-  transition: color 300ms ease;
+  color: currentColor;
+  text-decoration: none;
 }
 
 a,
 button,
 input {
-  font-family: $font-family-body;
   // para remover as bordas arredondadas do safari mob
+  border: 0;
   border-radius: 0;
+  padding: 0;
   -webkit-appearance: none;
 
   &:focus {
-    // configurar
+    //configurar
   }
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-
-  li {
-    list-style: none;
-  }
-}
-
-figure {
-  margin: 0;
-  position: relative;
 }
 
 img {
   display: block;
+  max-width: 100%;
 }
 
-.form-honeypot,
-.honeypot {
-  display: none;
+/* Section and Containers Formatter */
+.section {
+  margin-bottom: 6rem;
 }
 
-.price {
-  del {
-    opacity: 0.6;
-    font-size: 0.6rem;
-  }
-
-  ins {
-    text-decoration: none;
-  }
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: calc(1368px + 10%);
+  padding-left: 5%;
+  padding-right: 5%;
+  width: 100%;
 }
 
-/* Lazy load */
+/* Images e Videos Config */
+.skeleton {
+  @extend %skeleton;
+}
 
-.lazyload-container {
-  position: relative;
+.image {
   overflow: hidden;
+  position: relative;
 
-  &.square {
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &.-square::after {
     padding-bottom: 100%;
   }
 
-  &.horizontal {
+  &.-horizontal::after {
     padding-bottom: 46%;
   }
 
-  &.vertical {
+  &.-vertical::after {
     padding-bottom: 146%;
   }
 
-  img {
+  > img {
+    height: 100%;
+    left: 0;
+    object-fit: cover;
     position: absolute;
     top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 }
 
+.video {
+  overflow: hidden;
+  position: relative;
+
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &.-square::after {
+    padding-bottom: 100%;
+  }
+
+  &.-horizontal::after {
+    padding-bottom: 46%;
+  }
+
+  &.-vertical::after {
+    padding-bottom: 146%;
+  }
+
+  > iframe {
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+}
+
+/* Vanilla Lazy Load */
 .lazy {
   opacity: 0;
-  transition: all 200ms ease;
+  transition: var(--transition);
 
   &.loaded {
     opacity: 1;
 
     & + .skeleton {
       opacity: 0;
+      visibility: hidden;
     }
   }
 }
 
-/* Layout defaults */
-
-.container-fluid {
-  @extend %container-fluid;
-}
-
-.container {
-  @extend %container;
-}
-
-.section {
-  @extend %section;
-}
-
-/* Responsive hiding */
-
-.hide-phone {
-  @include media("xxs") {
-    display: none;
+/* Lazy Swiper */
+.swiper-lazy {
+  &.swiper-lazy-loaded {
+    & + .skeleton {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 }
 
-.hide-tablet {
-  @media screen and (max-width: 991px) {
-    display: none;
-  }
-}
-
-.hide-desktop {
-  @include media("md") {
-    display: none;
-  }
-}
-
-.popup {
-  display: none;
-}
-
-.skeleton {
-  @extend %skeleton;
-}
-
-.container {
-  @extend %container;
-}
-
-.container-fluid {
-  @extend %container-fluid;
-}
-
-.btn {
-  @extend %btn;
+/* Text Formatter */
+.upper-title {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-subtitle);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
 }
 
 .title {
-  font-family: $font-family-title;
-  font-size: $font-size-title;
-  line-height: 3.214rem;
-  margin-bottom: 1.286rem;
-  margin-top: 0;
-
-  @include media("xs") {
-    font-size: 1.786rem;
-    line-height: 2.5rem;
-  }
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  color: var(--primary-color);
+  line-height: 1.2;
+  margin: 0 auto 1rem;
+  text-align: center;
 }
 
 .subtitle {
-  font-size: 1rem;
-  line-height: 1.5rem;
-  margin-bottom: 1.571rem;
-  max-width: 23.143rem;
-  margin-top: 0;
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-subtitle);
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
+
+.description {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-base);
+  margin-bottom: 1rem;
+}
+
+.divider {
+  align-self: stretch;
+  background-color: var(--highlight-1);
+  height: 1px;
+  margin: 3rem 0;
+}
+
+.breadcrumb .breadcrumb-list {
+  display: flex;
+  flex-direction: row;
+}
+
+.breadcrumb .breadcrumb-list-item {
+  color: var(--highlight-2);
+  font-size: 1.3rem;
+  margin-right: 2rem;
+
+  &:last-child {
+    color: var(--highlight-1);
+    margin-right: auto;
+  }
+}
+
+.breadcrumb .breadcrumb-link > span {
+  margin-left: 2rem;
+
+  .icon {
+    color: var(--highlight-1);
+    height: 1rem;
+    stroke: var(--highlight-1);
+    width: 1rem;
+  }
+}
+
+.input,
+.text-area {
+  @extend %input;
+}
+
+.button-default {
+  @extend %button-default;
+}
+
+.button-white {
+  @extend %button-white;
+}
+
+.icon {
+  color: currentColor;
+  height: 2rem;
+  width: 2rem;
+}
+
+// .msg-response {
+//   .msg-success,
+//   .msg-error {
+//     display: none;
+//     font-size: 1.2rem;
+//     margin-top: 1rem;
+
+//     &.-visible {
+//       display: block;
+//     }
+//   }
+// }
 
 //Webforms - Antispam
 form[data-webform] {
   position: relative;
 
-  >fieldset {
+  > fieldset {
     border: none;
     padding: 0;
     margin: 0;
 
-    >[name="vnda"] {
+    > [name="vnda"] {
       position: absolute;
       left: -90000000px;
       top: 0;
@@ -200,25 +266,18 @@ form[data-webform] {
 
     input,
     textarea {
-      &.-emphasis::placeholder {
-        color: $error
-      }
+      &.-emphasis::placeholder { color: var(--red) !important }
     }
   }
 
   [data-msg-retorno] {
+    width: 100%;
+
     .msg-received {
       display: none;
-      font-size: 12px;
-      color: $error;
-
-      &.-visible {
-        display: block
-      }
-
-      &[data-msg-success] {
-        color: $sucess
-      }
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      &.-visible { display: block }
     }
   }
 }

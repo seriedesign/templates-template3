@@ -1,0 +1,18 @@
+.quote {
+  background: gray;
+  padding: 5rem 0;
+  margin-top: 0;
+  text-align: center;
+  line-height: 2rem;
+
+  p {
+    max-width: 631px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .image-wrapper{
+    width: 10rem;
+    margin: 2rem auto;
+  }
+}

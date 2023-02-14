@@ -1,5 +1,6 @@
 
 
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/01-geral.png)
 
@@ -15,27 +16,31 @@
 
 ## POPUP DE NEWSLETTER
 
-***Observações:***
+**_Observações:_**
 
-Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`.
+Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`. Serve para o popup e a newsletter do rodapé.
 
-***Informações:***
+&nbsp;
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/16)              |
+**_Informações:_**
 
-***Orientações sobre os campos:***
+| Dúvida                | Instrução                                              |
+| --------------------- | ------------------------------------------------------ |
+| **Onde cadastrar**    | Banners                                                |
+| **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/16)    |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                                 |
 | ------------- | ------------------- | ---------------------------------------------------------- |
 | **Imagem**    | :large_blue_circle: | Dimensão sugerida 550x680 pixels                           |
-| **Título**    | :black_circle:      | Não exibido no front                                       |
+| **Título**    | :black_circle:      | Controle interno                                           |
 | **Subtítulo** | :no_entry:          |                                                            |
 | **Descrição** | :large_blue_circle: | Texto da popup                                             |
-| **Externo?**  | :no_entry:          | Selecionar se o link do banner deve abrir em outra aba     |
+| **Externo?**  | :no_entry:          |                                                            |
 | **URL**       | :no_entry:          |                                                            |
 | **Posição**   | :black_circle:      | `newsletter-popup`                                         |
 | **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
@@ -46,113 +51,269 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 
 ### HEADER
 
+## BANNER FAIXA TOPO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banner faixa a cima do header                                 |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=44) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação            |
+| ------------- | ------------------- | --------------------- |
+| **Imagem**    | :no_entry:          |                       |
+| **Título**    | :black_circle:      | Controle interno      |
+| **Subtítulo** | :large_blue_circle: | Cor do texto em hex   |
+| **Descrição** | :large_blue_circle: | Texto do banner faixa |
+| **Externo?**  | :no_entry:          |                       |
+| **URL**       | :no_entry:          |                       |
+| **Posição**   | :black_circle:      | `geral-faixa-topo`    |
+| **Cor**       | :large_blue_circle: | Cor do fundo          |
+
 &nbsp;
 
 ## MENU PRINCIPAL
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**              | Menu                                                   |
-| **Onde será exibido**           | Menus principal do site                                |
-| **Níveis**                      | 2 níveis                                               |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                           |
-| ------------- | ------------------- | ---------------------------------------------------- |
-| **Título**    | :black_circle:      | Título do menu                                       |
-| **Tooltip**   | :no_entry:          |                                                      |
-| **Descrição** | :no_entry:          |                                                      |
-| **Posição**   | :black_circle:      | `principal`                                          |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
-| **URL**       | :black_circle:      | Link de direcionamento                               |
+| Dúvida                | Instrução                                           |
+| --------------------- | --------------------------------------------------- |
+| **Onde cadastrar**    | Menu                                                |
+| **Onde será exibido** | Menus principal do site                             |
+| **Níveis**            | 3 níveis                                            |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
-**Observações**
+**_Orientações sobre os campos:_**
 
-- Os links do submenu devem ser cadastrados no segundo nível
+| Campo         | Funcional?          | Orientação                                                     |
+| ------------- | ------------------- | -------------------------------------------------------------- |
+| **Título**    | :black_circle:      | Título do menu                                                 |
+| **Tooltip**   | :black_circle:      | Cor do texto do menu                                           |
+| **Descrição** | :no_entry:          |                                                                |
+| **Posição**   | :black_circle:      | `principal`                                                    |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba           |
+| **URL**       | :black_circle:      | Link de direcionamento, se for `#` o menu não vai ser clicável |
 
 &nbsp;
 
-## BANNER FAIXA TOPO
+## BANNER DO SUBMENU
 
+**_Informações:_**
 
-***Informações:***
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banners no submenu do header                                  |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=37) |
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=56)    |
+&nbsp;
 
+**_Orientações sobre os campos:_**
 
-***Orientações sobre os campos:***
-
-
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :no_entry:          |                                                        |
-| **Título**    | :black_circle:      | Controle interno                                       |
-| **Subtítulo** | :large_blue_circle: | Cor do texto em hex                                    |
-| **Descrição** | :large_blue_circle: | Texto que fica sobre a imagem em Mardown               |
-| **Externo?**  | :no_entry:          |                                                        |
-| **URL**       | :no_entry:          |                                                        |
-| **Posição**   | :black_circle:      | `geral-faixa-topo`                                     |
-| **Cor**       | :large_blue_circle: | Cor do fundo                                           |
+| Campo         | Funcional?          | Orientação                              |
+| ------------- | ------------------- | --------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Tamanho máximo 620 largura x 480 altura |
+| **Título**    | :black_circle:      | Alt da imagem                           |
+| **Subtítulo** | :no_entry:          |                                         |
+| **Descrição** | :no_entry:          |                                         |
+| **Externo?**  | :no_entry:          |                                         |
+| **URL**       | :no_entry:          |                                         |
+| **Posição**   | :black_circle:      | `banner-menu-` + título do menu         |
+| **Cor**       | :no_entry:          |                                         |
 
 &nbsp;
 
 ### RODAPÉ
 
-&nbsp;
+## LOGO PRINCIPAL
 
-## LOGO DO RODAPÉ
+**_Informações:_**
 
-***Informações:***
-
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Logo da loja                                                     |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=11) |
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Imagem no topo do rodapé                                      |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=11) |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                       |
-| ------------- | ------------------- | -------------------------------- |
-| **Imagem**    | :large_blue_circle: | Tamanho máximo 200x200           |
-| **Título**    | :black_circle:      | Não exibido no front             |
-| **Subtítulo** | :no_entry:          |                                  |
-| **Descrição** | :no_entry:          |                                  |
-| **Externo?**  | :no_entry:          |                                  |
-| **URL**       | :no_entry:          |                                  |
-| **Posição**   | :black_circle:      | `logo-branco`                    |
-| **Cor**       | :no_entry:          |                                  |
+| Campo         | Funcional?          | Orientação                                           |
+| ------------- | ------------------- | ---------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 200x200                            |
+| **Título**    | :black_circle:      | Alt da imagem                                        |
+| **Subtítulo** | :no_entry:          |                                                      |
+| **Descrição** | :no_entry:          |                                                      |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
+| **URL**       | :large_blue_circle: | Link de direcionamento                               |
+| **Posição**   | :black_circle:      | `rodape-logo-principal`                              |
+| **Cor**       | :no_entry:          |                                                      |
+
+&nbsp;
+
+## NEWSLETTER
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Texto do bloco de newsletter do rodapé                        |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=16) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação           |
+| ------------- | ------------------- | -------------------- |
+| **Imagem**    | :large_blue_circle: |                      |
+| **Título**    | :black_circle:      | Não exibido no front |
+| **Subtítulo** | :large_blue_circle: | Título da newsletter |
+| **Descrição** | :large_blue_circle: | Breve descrição      |
+| **Externo?**  | :no_entry:          |                      |
+| **URL**       | :no_entry:          |                      |
+| **Posição**   | :black_circle:      | `newsletter-rodape`  |
+| **Cor**       | :no_entry:          |                      |
+
+&nbsp;
+
+## LOGO SECUNDÁRIO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Imagem a cima das informações do rodapé                       |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=81) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                           |
+| ------------- | ------------------- | ---------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 190x50                             |
+| **Título**    | :black_circle:      | Não exibido no front                                 |
+| **Subtítulo** | :no_entry:          |                                                      |
+| **Descrição** | :no_entry:          |                                                      |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
+| **URL**       | :large_blue_circle: | Link de direcionamento                               |
+| **Posição**   | :black_circle:      | `rodape-logo-secundario`                             |
+| **Cor**       | :no_entry:          |                                                      |
+
+&nbsp;
+
+## REDES SOCIAIS
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                           |
+| --------------------- | --------------------------------------------------- |
+| **Onde cadastrar**    | Menu                                                |
+| **Onde será exibido** | Links de redes sociais do rodapé                    |
+| **Níveis**            | 1 nível                                             |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                           |
+| ------------- | ------------------- | ---------------------------------------------------- |
+| **Título**    | :black_circle:      | Título do menu                                       |
+| **Tooltip**   | :black_circle:      | nome do icone                                        |
+| **Descrição** | :no_entry:          |                                                      |
+| **Posição**   | :black_circle:      | `social`                                             |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
+| **URL**       | :black_circle:      | Link de direcionamento                               |
+
+&nbsp;
+
+**_Opções de redes sociais_**
+
+- facebook
+- instagram
+- youtube
+- whatsapp
+- vsco
+- vimeo
+- twitter
+- swarm
+- rss
+- pinterest
+- messenger
+- flickr
+- linkedin
+- tiktok
+
+&nbsp;
+
+## INFORMAÇÕES DE CONTATO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Informações de contato                                        |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=60) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                    |
+| ------------- | ------------------- | --------------------------------------------- |
+| **Imagem**    | :no_entry:          |                                               |
+| **Título**    | :black_circle:      | Alt da imagem                                 |
+| **Subtítulo** | :no_entry:          |                                               |
+| **Descrição** | :large_blue_circle: | Texto com informações conforme exemplo abaixo |
+| **Externo?**  | :no_entry:          |                                               |
+| **URL**       | :no_entry:          |                                               |
+| **Posição**   | :black_circle:      | `rodape-texto`                                |
+| **Cor**       | :no_entry:          |                                               |
+
+&nbsp;
+
+**_Observações_**
+
+Exemplo de markdown na descrição do banner:
+
+```md
+#### Espaço para curta descrição do negócio, não permitir que sejam escritas muitas coisas aqui pra não deixar o rodapé muito grande.
+
+Av. Cândido Hartmann - Mercês - Curitiba - Paraná - Brasil
+
+**email@dominio.com.br**
+```
 
 &nbsp;
 
 ## MENU FOOTER
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**              | Menu                                                   |
-| **Onde será exibido**           | Menu do rodapé                                         |
-| **Níveis**                      | 1 nível                                                |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
+| Dúvida                | Instrução                                           |
+| --------------------- | --------------------------------------------------- |
+| **Onde cadastrar**    | Menu                                                |
+| **Onde será exibido** | Menu do rodapé                                      |
+| **Níveis**            | 2 níveis                                            |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                           |
 | ------------- | ------------------- | ---------------------------------------------------- |
@@ -165,73 +326,64 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 
 &nbsp;
 
-## REDES SOCIAIS
+## BANNER SELOS (até 4)
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**              | Menu                                                   |
-| **Onde será exibido**           | Links de redes sociais do rodapé                       |
-| **Níveis**                      | 1 nível                                                |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banner abaixo das infos de contato                            |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=54) |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                           |
 | ------------- | ------------------- | ---------------------------------------------------- |
-| **Título**    | :black_circle:      | Título do menu                                       |
-| **Tooltip**   | :large_blue_circle: | nome do icone                                        |
+| **Imagem**    | :black_circle:      | Dimensão sugerida 150 x 50 pixels                    |
+| **Título**    | :black_circle:      | Alt da imagem                                        |
+| **Subtítulo** | :no_entry:          |                                                      |
 | **Descrição** | :no_entry:          |                                                      |
-| **Posição**   | :black_circle:      | `social`                                             |
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
-| **URL**       | :black_circle:      | Link de direcionamento                               |
+| **URL**       | :large_blue_circle: | Link de direcionamento                               |
+| **Posição**   | :black_circle:      | `rodape-selos`                                       |
+| **Cor**       | :no_entry:          |                                                      |
 
 &nbsp;
 
-***Observações***
+## ASSINATURA LOJA
 
-Foram previstos os seguintes icones: instagram, twitter, facebook e youtube
+**_Informações:_**
 
-&nbsp;
-
-## INFORMAÇÕES DE CONTATO
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Informações de contato                                           |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=12)    |
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Assinatura da loja no fim do rodapé                           |
+| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=13) |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                    |
 | ------------- | ------------------- | --------------------------------------------- |
 | **Imagem**    | :no_entry:          |                                               |
 | **Título**    | :black_circle:      | Alt da imagem                                 |
-| **Subtítulo** | :no_entry:          |                                               |
-| **Descrição** | :large_blue_circle: | Texto com informações conforme exemplo abaixo |
+| **Subtítulo** | :no_entry:          | Texto com informações conforme exemplo abaixo |
+| **Descrição** | :large_blue_circle: |                                               |
 | **Externo?**  | :no_entry:          |                                               |
 | **URL**       | :no_entry:          |                                               |
-| **Posição**   | :black_circle:      | `infos-footer`                                |
+| **Posição**   | :black_circle:      | `rodape-infos-loja`                           |
 | **Cor**       | :no_entry:          |                                               |
 
-&nbsp;
+**_Observações_**
 
-**Observações**
-
-Exemplo de markdown na descrição do banner:
+Exemplo de texto:
 
 ```md
-[email@email.com.br](mailto:email@email.com.br)
-[(00) 00000-000](tel:000000000000)
-CNPJ 00.000.000/0000-00
+© Nome da loja – CNPJ 00.000.000/0000-00
 ```
 
 ***

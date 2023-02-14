@@ -190,8 +190,7 @@ const Webforms = {
       let vndaInput = form.querySelector('input[name="vnda"]');
       vndaInput.addEventListener('input', () => fieldset.setAttribute('disabled', true))
 
-      // Realiza o envio através do clique e da tecla enter sobre o botão do formulário.
-      // O botão não deve ser do tipo "submit".
+      // Realiza o envio através do clique e da tecla enter sobre o botão do formulário
       button && button.addEventListener('click', () => Webforms.validateForm(vndaInput, form));
       button && button.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') Webforms.validateForm(vndaInput, form);

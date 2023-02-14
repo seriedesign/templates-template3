@@ -1,39 +1,4 @@
 // ===============================================================
-// CART DRAWER
-// ===============================================================
-export function setCartDrawer() {
-  window.addEventListener('load', () => {
-    // Seleciona o elemento
-    const root = document.querySelector('#component-cart-drawer-root');
-
-    if (root) {
-      // Define frete grátis
-      const free_shipping_value = root.getAttribute('data-free');
-
-      // Inicia o componente
-      const componentCartDrawer = new Vnda.Component.CartDrawer({
-        anchor: 'right',
-        display: 'list',
-        startOpen: false,
-        titleCart: 'Carrinho de compras',
-        disableShippingCalculation: true,
-        freeShipping: free_shipping_value,
-      });
-
-      // Renderiza o componente
-      componentCartDrawer.render(root);
-
-      // Adiciona o evento de abertura
-      let open = document.querySelector('[data-toggle-cart]');
-      if (open) open.addEventListener('click', componentCartDrawer.toggle);
-
-      // Adiciona o componente ao escopo global
-      window.componentCartDrawer = componentCartDrawer;
-    }
-  });
-}
-
-// ===============================================================
 // NEWSLETTER POPUP
 // ===============================================================
 export function setNewsletterPopup() {
@@ -60,7 +25,7 @@ export function setNewsletterPopup() {
         title: title,
         description: description,
         textBtnSubmit: 'Enviar',
-        classBtnSubmit: 'btn-newsletter',
+        classBtnSubmit: 'button-newsletter',
         formKey: `${subdomain}-newsletter`,
         hasNameField: false,
         hasLastNameField: false,
@@ -82,117 +47,140 @@ export function setNewsletterPopup() {
 // FILTROS
 // ===============================================================
 export function setFilters() {
+  var componentFilters;
+  var properties = [];
+
+  if (!window.aggregations) return;
+
+  // Seleciona o elemento
+  var root = document.querySelector('#component-products-filter-root');
+  var openMobile = document.getElementById('open-filter-mobile');
+
+  // Define filtros de categoria
+  let tags = aggregations.types.categoria && [
+    {
+      title: 'Categoria',
+      type: 'categoria',
+      style: 'list',
+      options: aggregations.types.categoria,
+    },
+  ];
+
+  // Define filtros do primeiro atributo
+  let property1 = aggregations.properties.property1.length > 0 && {
+    title: 'Cor',
+    property: 'property1',
+    style: 'colors',
+    colorsProps: {
+      showTitle: true,
+      showColor: true,
+    },
+    options: aggregations.properties.property1,
+  };
+
+  if (property1) {
+    properties.push(property1);
+  }
+
+  // Define filtros do segundo atributo
+  let property2 = aggregations.properties.property2.length > 0 && {
+    title: 'Tamanho',
+    property: 'property2',
+    style: 'list',
+    options: aggregations.properties.property2,
+  };
+
+  if (property2) {
+    properties.push(property2);
+  }
+
+  // Define filtros do terceiro atributo
+  let property3 = aggregations.properties.property3.length > 0 && {
+    title: 'Fragrância',
+    property: 'property3',
+    style: 'list',
+    options: aggregations.properties.property3,
+  };
+
+  if (property3) {
+    properties.push(property3);
+  }
+
+  // Define os ranges dos preçõs
+
   window.addEventListener('load', () => {
-    var properties = [];
+    var windowSize = window.outerWidth;
+    var mode = 'drawer';
 
-    // Seleciona o elemento
-    const root = document.querySelector(
-      '#component-products-filter-drawer-root'
-    );
+    // if (windowSize >= 992) {
+    //   mode = 'vertical';
+    // } else {
+    //   mode = 'drawer';
+    // }
 
-    if (root) {
-      // Define filtros de categoria
-      let tags = aggregations.types.categoria && [
-        {
-          title: 'Categoria',
-          type: 'categoria',
-          style: 'list',
-          options: aggregations.types.categoria,
-        },
+    if (filterRange.length > 0) {
+      const convertedPrices = filterRange.map((range) => {
+        var itens = [];
+        range.map((item) => {
+          itens.push(parseFloat(item));
+        });
+        return itens;
+      });
+
+      filterRange = convertedPrices.sort((a, b) => a[0] - b[0]);
+    } else {
+      filterRange = [
+        [1, 99.99],
+        [100, 199.99],
+        [200, 399.99],
+        [300, 399.99],
+        [400, 499.99],
       ];
+    }
 
-      // Define filtros do primeiro atributo
-      let property1 = aggregations.properties.property1.length > 0 && {
-        title: 'Cor',
-        property: 'property1',
-        style: 'colors',
-        colorsProps: {
-          showTitle: true,
-          showColor: true,
-        },
-        options: aggregations.properties.property1,
-      };
+    // Inicia o componente
+    componentFilters = new Vnda.Component.ProductsFilter({
+      mode: mode,
+      hasSort: true,
+      filterOnClick: true,
+      resetMode: 'all',
+      // tags type "categoria"
+      tags: tags,
+      // properties
+      properties: properties,
+      // price
+      price: [aggregations.min_price, aggregations.max_price],
+      priceProps: {
+        mode: 'options',
+        options: filterRange,
+      },
+    });
 
-      if (property1) {
-        properties.push(property1);
-      }
+    // Renderiza o
+    componentFilters.render(root);
 
-      // Ordena tamanhos
-      const sizesOrder = ['pp', 'p', 'm', 'g', 'gg', 'xg'];
-      const sizes = aggregations.properties.property2;
-      var newSizes = sizes.sort((optionA, optionB) => {
-        return (
-          sizesOrder.indexOf(optionA.value.toLowerCase()) -
-          sizesOrder.indexOf(optionB.value.toLowerCase())
-        );
-      });
-
-      newSizes = newSizes.sort((optionA, optionB) => {
-        var optA = optionA.value;
-        var optB = optionB.value;
-
-        if (optionA.value.includes('/')) {
-          optA = optionA.value.split('/')[0];
-        }
-
-        if (optionB.value.includes('/')) {
-          optB = optionB.value.split('/')[0];
-        }
-
-        if (!isNaN(optA) && !isNaN(optB)) {
-          return optA - optB;
-        }
-      });
-
-      // Define filtros do segundo atributo
-      let property2 = aggregations.properties.property2.length > 0 && {
-        title: 'Tamanho',
-        property: 'property2',
-        style: 'list',
-        options: newSizes,
-      };
-
-      if (property2) {
-        properties.push(property2);
-      }
-
-      // Define filtros do terceiro atributo
-      let property3 = aggregations.properties.property3.length > 0 && {
-        title: 'Tecido',
-        property: 'property3',
-        style: 'list',
-        options: aggregations.properties.property3,
-      };
-
-      if (property3) {
-        properties.push(property3);
-      }
-
-      console.log(properties);
-
-      // Inicia o componente
-      const componentFilters = new Vnda.Component.ProductsFilter({
-        mode: 'drawer',
-        hasSort: true,
-        filterOnClick: true,
-        resetMode: 'all',
-        // tags type "categoria"
-        tags: tags,
-        // properties
-        properties: properties,
-        // price
-        price: [aggregations.min_price, aggregations.max_price],
-      });
-
-      // Renderiza o componente
-      componentFilters.render(root);
-
-      // Adiciona evento de abertura
-      let open = document.querySelector('.open-filter');
-      if (open) open.addEventListener('click', componentFilters.toggle);
+    // atualiza botão de abrir drawer
+    if (mode == 'drawer' && componentFilters) {
+      openMobile.addEventListener('click', componentFilters.toggle);
     }
   });
+
+  // window.addEventListener('resize', function () {
+  //   var windowSize = window.outerWidth;
+
+  //   //atualiza o modo do filtro
+  //   if (windowSize >= 992 && componentFilters.mode == 'drawer') {
+  //     componentFilters.mode = 'vertical';
+  //     componentFilters.rerender();
+  //     openMobile.removeEventListener('click', componentFilters.toggle);
+  //   } else if (windowSize < 992 && componentFilters.mode == 'vertical') {
+  //     componentFilters.mode = 'drawer';
+  //     componentFilters.rerender();
+  //     openMobile.addEventListener('click', componentFilters.toggle);
+  //   }
+  // });
 }
+
 // ===============================================================
 // LOGIN
 // ===============================================================
@@ -201,36 +189,34 @@ export function setLogin() {
     // Seleciona o elemento
     const root = document.querySelector('#component-login-static-root');
 
-    if (root) {
-      // Define link para o Facebook
-      let facebook_connect_url = root.getAttribute('data-facebook');
+    // Define link para o Facebook
+    let facebook_connect_url = root.getAttribute('data-facebook');
 
-      // Inicia o componente
-      window.componentLogin = {};
-      window.componentLogin['static'] = new Vnda.Component.Login({
-        mode: 'static',
-        formProps: {
-          login: {
-            buttons: {
-              facebook: {
-                link: facebook_connect_url,
-              },
+    // Inicia o componente
+    window.componentLogin = {};
+    window.componentLogin['static'] = new Vnda.Component.Login({
+      mode: 'static',
+      formProps: {
+        login: {
+          buttons: {
+            facebook: {
+              link: facebook_connect_url,
             },
-            hasFacebook: false,
           },
-          register: {
-            buttons: {
-              facebook: {
-                link: facebook_connect_url,
-              },
-            },
-            hasFacebook: false,
-          },
+          hasFacebook: false,
         },
-      });
+        register: {
+          buttons: {
+            facebook: {
+              link: facebook_connect_url,
+            },
+          },
+          hasFacebook: false,
+        },
+      },
+    });
 
-      // Renderiza o componente
-      componentLogin['static'].render(root);
-    }
+    // Renderiza o componente
+    componentLogin['static'].render(root);
   });
 }

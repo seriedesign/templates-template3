@@ -1,0 +1,19 @@
+.footer-category{
+  
+  
+  a {
+    display: block;
+    line-height: 1.5;
+    font-weight: normal;
+
+    &:hover {
+      color: var(--black);
+    }
+  }
+
+  h4 {
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+}

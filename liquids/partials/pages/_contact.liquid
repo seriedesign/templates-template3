@@ -1,0 +1,99 @@
+{% head %}
+<link href="/pages/institucional/contact.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
+
+{% capture html_form %}
+
+  <div class="collapse" id="{{ banner.url }}" data-collapse>
+    <h3 class="handle" open-collapse>
+      Contato
+    </h3>
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="form-wrapper">
+          <form class="contact-form" data-webform="contact" name="form-contact" id="contact-form">
+            <fieldset form="contact-form">
+              <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
+              <input id="reply_to" name="reply_to" type="hidden" value="">
+
+              <input type="text" name="vnda" tabindex="-1" autocomplete="off" required />
+
+              <label class="label" for="name">
+                <span>nome *</span>
+                <input class="input" id="name" name="name" placeholder="  Seu nome completo..." required type="text">
+              </label>
+
+              <label class="label" for="email">
+                <span>e-mail *</span>
+                <input class="input" id="email" name="email" placeholder="  Seu email..." required type="email">
+              </label>
+
+              <label class="label" for="phone">
+                <span>telefone</span>
+                <input class="input" id="phone" name="phone" placeholder="  Seu telefone..." required type="tel">
+              </label>
+
+              <label class="label" for="subject">
+                <span>assunto *</span>
+                <input class="input" id="subject" name="subject" placeholder="  O assunto..." required type="tel">
+              </label>
+
+              <label class="label" for="message">
+                <span>mensagem *</span>
+                <textarea class="text-area" id="message" name="message" placeholder="  A sua mensagem..." required></textarea>
+              </label>
+
+              <div class="messages" data-msg-retorno>
+                <p class="msg-received" data-msg></p>
+                <p class="msg-received msg-success" data-msg-success>
+                  Obrigado! Enviado com sucesso.
+                </p>
+                <p class="msg-received msg-error" data-msg-error>
+                  Problema ao enviar, tente novamente.
+                </p>
+              </div>
+
+              <button aria-label="Enviar formulário de contato" class="action button-default -outlined" type="button">
+                Enviar Mensagem
+              </button>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endcapture %}
+
+{% load_banners position: 'atendimento-tab-item' %}
+{% capture html_tabs %}
+  {% for banner in loaded_banners %}
+    <div class="collapse" id="{{ banner.url }}" data-collapse>
+      <h3 class="handle" open-collapse>
+        {{ banner.subtitle }}
+      </h3>
+      <div class="content-wrapper">
+        <div class="content">
+          {{banner.description}}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endcapture %}
+
+<section class="section container text-top">
+    {% load_banners position: 'atendimento-banner' %}
+    {% for banner in loaded_banners %}  
+      <div class='header'>
+        <h2 class="title">{{ banner.subtitle }}</h2>
+        {% if banner.description != blank %}
+          {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+        {% endif %}
+      </div>
+    {% endfor %}
+</section>
+
+<section class="section container faq">
+  {{ html_form }}
+  {{ html_tabs }}
+</section>
