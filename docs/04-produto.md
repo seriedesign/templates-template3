@@ -20,8 +20,8 @@
 | ---------------------------- | ------------------------------------------------------------------ |
 | **Onde cadastrar**           | Produtos                                                           |
 | **Onde será exibido**        | Página do produto                                                  |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/produtos/editar?id=323)   |
-| **Página para visualização** | [Página](https://template5.vnda.dev/produto/titulo-do-produto-323) |
+| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/admin/produtos/editar?id=5)     |
+| **Página para visualização** | [Página](https://template3.vnda.dev/produto/produto-exemplo-5)     |
 
 &nbsp;
 
@@ -95,7 +95,7 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 | --------------------- | ------------------------------------------------------------------------------ |
 | **Onde cadastrar**    | Tags                                                                           |
 | **Onde será exibido** | Popup de guia de medidas na página de produto                                  |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=guia-de-medidas-teste) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=guia-de-medidas-teste) |
 
 &nbsp;
 
@@ -126,7 +126,7 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | --------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                            |
 | **Onde será exibido** | Banner extra com imagem e texto ao lado a baixo das infos do produto            |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=banner-produto-exemplo) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=banner-produto-exemplo) |
 
 &nbsp;
 
@@ -159,7 +159,7 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | --------------------- | ---------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                               |
 | **Onde será exibido** | Seção de compre junto                                                              |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=comprejunto-produto-teste) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=comprejunto-produto-teste) |
 
 &nbsp;
 
@@ -188,7 +188,7 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | --------------------- | -------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                 |
 | **Onde será exibido** | No final da interna de produto                                       |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/tags/editar?id=relacionado) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=produtos-relacionados) |
 
 &nbsp;
 

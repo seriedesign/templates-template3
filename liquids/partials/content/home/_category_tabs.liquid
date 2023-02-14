@@ -1,7 +1,7 @@
-{% load_banners position: 'home-titulo-tabs' %}
+{% load_banners position: position_title %}
 {% for banner in loaded_banners %}
 
-  {% load_menus position: 'home-produtos' %}
+  {% load_menus position: menu_position %}
   {% for menu in loaded_menus %}
     {% assign primeiro = false %}
     {% if forloop.first %}

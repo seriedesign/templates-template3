@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/08-pagina-padrao.png)
 
@@ -26,8 +23,8 @@ Podem ser cadastradas quantas páginas padrões necessárias, apenas substituir 
 | ---------------------------- | ------------------------------------------------------------------------- |
 | **Onde cadastrar**           | Páginas                                                                   |
 | **Onde será exibido**        | Página padrão                                                             |
-| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/paginas/editar?id=pagina-padrao) |
-| **Página para visualização** | [Página](https://template5.vnda.dev/p/pagina-padrao)                      |
+| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/admin/paginas/editar?id=default)       |
+| **Página para visualização** | [Página](https://template3.vnda.dev/p/default)                            |
 
 **_Orientações sobre os campos:_**
 
@@ -48,7 +45,7 @@ Podem ser cadastradas quantas páginas padrões necessárias, apenas substituir 
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Topo do layout padrão das páginas institucionais              |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=87) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=20) |
 
 **_Orientações sobre os campos:_**
 
@@ -85,7 +82,7 @@ Subtítulo vem aqui
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banner texto a baixo do banner topo                           |
-| **Cadastro exemplo**  | [Admin](https://template5.vnda.dev/admin/midias/editar?id=88) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=58) |
 
 &nbsp;
 
@@ -101,5 +98,32 @@ Subtítulo vem aqui
 | **URL**       | :no_entry:          |                                                             |
 | **Posição**   | :black_circle:      | `slug-banner-conteudo`. Ex: `pagina-padrao-banner-conteudo` |
 | **Cor**       | :no_entry:          |                                                             |
+
+## BANNER IMAGEM E TEXTO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banner texto e imagem a baixo do texto principal              |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=64) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                       |
+| ------------- | ------------------- | -------------------------------- |
+| **Imagem**    | :no_entry:          | Dimensão sugerida 800x800 pixels |
+| **Título**    | :black_circle:      | Alt da imagem                    |
+| **Subtítulo** | :large_blue_circle: | Título superior a cima do título |
+| **Descrição** | :large_blue_circle: | Texto do banner em markdown.     |
+| **Externo?**  | :no_entry:          |                                  |
+| **URL**       | :no_entry:          |                                  |
+| **Posição**   | :black_circle:      | `sobre-banner-destaque`          |
+| **Cor**       | :no_entry:          |                                  |
+
+&nbsp;
 
 ***
