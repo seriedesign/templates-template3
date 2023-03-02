@@ -1,32 +1,14 @@
-{% assign img_logo = 'https://via.placeholder.com/220x60' %}
-{% load_shop_images position: 'logo' %}
-{% if loaded_shop_images.size > 0 %}
-  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
-{% endif %}
+{% render 'partials/content/header/top_bar' %}
 
 <header class="header" id="header">
-  <div class="middle container-fluid">  
-    <div class="left">
-      <div class="logo-box">
-        <a href="/" aria-label="{{ current_shop.name }}">
-          {% if template == 'home' %}
-            <h1>
-              <img class="lazy" data-src="{{ img_logo }}" alt="{{ current_shop.name }}" title="{{ current_shop.name }}" />
-            </h1>
-          {% else %}
-            <img class="lazy" data-src="{{ img_logo }}" alt="{{ current_shop.name }}" title="{{ current_shop.name }}" />
-          {% endif %}
-        </a>
-      </div>
+  <div class="container content">
+    <div class="logo-wrapper">
+      {% render "partials/content/header/logo", current_shop: current_shop, img_logo: img_logo, template: template, home_url: home_url %}
     </div>
+    
+    {% render 'partials/content/header/menu', template: template, search_url: search_url, account_url: account_url, img_logo: img_logo, home_url: home_url, mobile: mobile %}
 
-    <div class="center">
-      {% render 'partials/header/menu_desktop' %}
-      {% render 'partials/header/menu_mobile', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url %}
-    </div>
-
-    <div class="right">
-      {% render 'partials/header/shortcuts', search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url %}
-    </div>
+    {% render "partials/content/header/actions", account_url: account_url %}
   </div>
+
 </header>

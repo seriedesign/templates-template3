@@ -1,9 +1,6 @@
-@import "../base/variables";
 @import "../base/mixins";
 
-@import "../home/product_slider";
-@import "../home/category_tabs";
-@import "../home/quotation";
-@import "../home/blog_feature";
-@import "../home/newsletter";
-@import "../home/instagram";
+@import "../content/home/category_tabs";
+@import "../content/home/quotation";
+@import "../content/home/categories";
+@import "../content/home/instagram";

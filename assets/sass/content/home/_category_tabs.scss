@@ -1,0 +1,59 @@
+section.category-tabs {
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+
+  .header{
+
+    .title{
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4.5rem;
+    flex-wrap: wrap;
+
+    a {
+      margin: 0 3rem;
+      color: gray;
+      transition: 0.3s;
+      text-transform: uppercase;
+      @include media("xs") {
+        margin: 0 1rem;
+      }
+      &.active,
+      &:hover {
+        color: var(--black);
+      }
+    }
+  }
+  .content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+
+    .item {
+      width: calc(25% - 2rem);
+      margin: 1rem 1rem 3rem;
+      display: none;
+      position: relative;
+      top: 3rem;
+      transition: 0.3s;
+      @include media("xs") {
+        width: calc(50% - 2rem);
+      }
+      &.active {
+        display: block;
+        top: 0;
+      }
+      .product-bottom {
+        text-align: center;
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{% load_payment_icons %}
+
+<div class="payment">
+
+  <div class="payment-icons">
+    {% for payment in loaded_payment_icons %}
+      <img class="lazy payment-img" data-src="{{ payment.svg_url }}" alt="{{ payment.title }}"/>
+    {% endfor %}
+  </div>
+</div>

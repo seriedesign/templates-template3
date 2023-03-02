@@ -1,0 +1,66 @@
+.newsletter {
+  padding-bottom: 4rem;
+
+  .newsletter-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include media("xs") {
+      flex-direction: column;
+    }
+
+    .left {
+      width: 40%;
+
+      @include media("xs") {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      h4 {
+        font-size: 24px;
+        line-height: 32px;
+        color: white;
+
+        @include media("xs") {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .right {
+      width: 60%;
+
+      @include media("xs") {
+        width: 100%;
+      }
+
+      form {
+        
+        .field {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: white;
+          padding: 7px;
+        }
+
+        input {
+          background: transparent;
+          border: 0px;
+          font-size: 13px;
+          line-height: 18px;
+          width: 100%;
+          color: black;
+          padding: 0 22px;
+          height: 3rem;
+        }
+
+        .button-default{
+          height: 3rem;
+        }
+      }
+    }
+  }
+}

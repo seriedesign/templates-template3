@@ -1,7 +1,13 @@
+{% getparam 'sort' as params_sort %}
+{% getparam 'type_tags' as params_type %}
+{% getparam 'property1_values' as params_property %}
+
 {% head %}
   {% opengraphfor tag %}
-  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+
+  <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% body %}
@@ -10,62 +16,47 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% assign per_page = 24 %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 12 sort: params_sort %}
 
-{% getparam 'sort' as params_sort %}
+{% capture html_products %}
+  {% for product in products %}
+    {% render 'partials/components/product_block', product: product, lazy: 'lazy' %}
+  {% endfor %}
+{% endcapture %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: per_page sort: params_sort %}
+<section class="section section-list-products">
+  {% render 'partials/content/tag/topo_tag', tag: tag %}
 
-<div class="section-list-products">
-  <div class="topo-tag">
-    {% if tag.title != blank %}
-      <div class="title">
-        <h2>{{ tag.title }}</h2>
-      </div>
-    {% endif %}
-    {% if tag.image_url != nil %} 
-      {% capture srcset_image %}
-      {{ tag.image_url | resize: '425x' }} 425w,
-      {{ tag.image_url | resize: '768x' }} 768w,
-      {{ tag.image_url | resize: '1000x' }} 1000w,
-      {{ tag.image_url | resize: '1500x' }} 1500w
-      {% endcapture %}
-      {% assign srcset_image = srcset_image | strip %}
-      
-        <img 
-          alt="{{ tag.title }}"
-          srcset="{{ srcset_image }}" 
-          sizes="
-            (max-width: 425px) 425px,
-            (max-width: 768px) 768px,
-            (max-width: 1000px) 1000px,
-            (max-width: 1500px) 1500px" />
-    {% endif %}
-  </div>
-
-  <div class="filter">
-    <div class="container-fluid">
+  <div class="list-content container">
+    <div class="filter-container">
       <div class="count-products">
         <strong>{{ products.size }}</strong> produtos encontrados
       </div>
-      <div class="open-filter">
-        + Filtrar
-      </div>
+      <button aria-label="Abrir filtro" class="open-filter" id="open-filter-mobile">
+        + FILTRAR
+      </button>
+      {% render "partials/content/tag/filters", aggregations: aggregations, template: template %}
     </div>
-  </div>
 
-  <div class="container-fluid product-list-content">
-    <div class="products-wrapper">
+    {% if html_products == blank %}
+      {% render "partials/content/tag/empty", tag: tag, search: false, home_url: home_url, current_url: current_url %}
+    {% else %}
       <div class="list-products">
-        {% render 'partials/common/product_block' for products as product %}
-        {% if products.size < 1 %}
-          <p class="without-products">Não encontramos nenhum produto.</p>
-        {% endif %}
+        {{ html_products }}
       </div>
-    </div>
+    {% endif %}
   </div>
 
-  {% render 'partials/tag/pagination', pagination: pagination %}
-</div>
+  {% if pagination.total_pages > 1 %}
+    {% render 'partials/content/tag/pagination', pagination: pagination, infinity: false, current_url: current_url %}
+  {% endif %}
+</section>
 
-{% render 'partials/tag/filter', aggregations: aggregations %}
+{% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
+{% body %}
+  <script data-variants-script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}

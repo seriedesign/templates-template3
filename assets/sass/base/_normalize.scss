@@ -178,6 +178,7 @@ textarea {
   line-height: 1.15; /* 1 */
   margin: 0; /* 2 */
   cursor: pointer;
+  color: currentColor;
 }
 
 /**
@@ -228,7 +229,7 @@ button::-moz-focus-inner,
   padding: 0;
 }
 
-ul{
+ul, ol{
   margin: 0;
   padding: 0;
   li{

@@ -1,35 +1,40 @@
-import Mmenu from 'mmenu-js';
+import MmenuLight from 'mmenu-light';
 
 const MenuMobile = {
-  init: function() {
+  setMenuMobile: function () {
+    const mmenuWrapper = document.querySelector('#mm-menu-mobile');
+    const mmenu = new MmenuLight(mmenuWrapper);
 
-    const mmenu = new Mmenu('#menu-mobile',
-      {
-        // slidingSubmenus: false,
-        extensions: ['pagedim-black', 'position-front'],
-        navbar: {
-          add: true,
-        },
-      },
-      {
-        offCanvas: {
-          pageSelector: '#wrapper',
-        },
-      }
-    )
-
-    // document.querySelector('#menu-mobile').style.display = 'unset';
-  
-    $('[data-action="open-menu-mobile"]').on('click', function (event) {
-      event.preventDefault();
-  
-      if ($('#menu-mobile').hasClass('mm-menu--opened')) {
-        mmenu.close();
-      } else {
-        mmenu.open();
-      }
+    //precisa do navigaerion e do drawer
+    const navigator = mmenu.navigation({
+      title: 'Menu',
     });
-  }
+
+    const drawer = mmenu.offcanvas();
+
+    document
+      .querySelector('[data-action="open-menu-mobile"]')
+      .addEventListener('click', (e) => {
+        e.preventDefault();
+
+        drawer.open();
+      });
+
+    document
+      .querySelector('[data-action="close-menu-mobile"]')
+      .addEventListener('click', (e) => {
+        e.preventDefault();
+
+        drawer.close();
+      });
+
+    window.mmenu = drawer;
+  },
+  init: function () {
+    const _this = this;
+
+    _this.setMenuMobile();
+  },
 };
 
-export default MenuMobile
+export default MenuMobile;

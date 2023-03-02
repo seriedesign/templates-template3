@@ -1,19 +1,40 @@
-import Swiper, { Navigation, Pagination } from 'swiper';
-Swiper.use([Navigation, Pagination]);
+import Swiper, { Navigation, Pagination, Lazy } from 'swiper';
+import InfinityScroll from '../components/infinityScroll';
+import setCarousel from '../components/carousel';
+import { updatePriceBlock } from '../components/utilities';
+
+Swiper.use([Navigation, Pagination, Lazy]);
 
 const Home = {
-  setFullbanner: function () {
-    const fullbannerSections = document.querySelectorAll('[data-fullbanner]');
-    fullbannerSections.forEach((section) => {
+  setFullbanner: () => {
+    const fullbanners = document.querySelectorAll('[data-fullbanner]');
+
+    let resolution = 'desktop';
+    if (window.innerWidth > 767) resolution = 'mobile'
+
+    // Remove o fullbanner que não é da resolução do dispositivo
+    fullbanners.forEach(fullbanner => {
+      if (fullbanner.classList.contains(`-${resolution}`)) {
+        fullbanner.parentElement.removeChild(fullbanner)
+      }
+    })
+
+    fullbanners.forEach((section) => {
       const carousel = section.querySelector('.swiper');
       const pagination = section.querySelector('.swiper-pagination');
       const next = section.querySelector('.swiper-button-next');
       const prev = section.querySelector('.swiper-button-prev');
 
-      const newFullbanner = new Swiper(carousel, {
+      new Swiper(carousel, {
         slidesPerView: 1,
-        spaceBetween: 0,
         watchOverflow: true,
+        preloadImages: false,
+        speed: 1000,
+        lazy: {
+          checkInView: true,
+          loadPrevNext: false,
+          loadOnTransitionStart: true,
+        },
         navigation: {
           nextEl: next,
           prevEl: prev,
@@ -56,10 +77,41 @@ const Home = {
       },
     });
   },
+  setInstagramSwiper: function () {
+    const instagramSwiper = new Swiper('[data-instagram-swiper]', {
+      slidesPerView: 2.3,
+      slidesPerGroup: 1,
+      spaceBetween: 10,
+      preloadImages: false,
+      speed: 1000,
+      lazy: {
+        checkInView: true,
+        loadPrevNext: true,
+        loadOnTransitionStart: true,
+        loadPrevNextAmount: 4,
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 4,
+        },
+        992: {
+          slidesPerView: 6,
+          spaceBetween: 0,
+        },
+      },
+      pagination: {
+        el: '[data-instagram-swiper] .swiper-pagination',
+        type: 'bullets',
+        clickable: true,
+      },
+    });
+  },
   init: function () {
-    var _this = this;
+    const _this = this;
+
     _this.setFullbanner();
-    window.addEventListener('load', _this.setSliderHome);
+    _this.setSliderHome();
+    _this.setInstagramSwiper();
 
     $('.category-tabs .links a').on('click', function (e) {
       e.preventDefault();
@@ -69,6 +121,10 @@ const Home = {
       $('.category-tabs .item').removeClass('active');
       $('[data-link="' + tag + '"]').addClass('active');
     });
+
+    setCarousel();
+    updatePriceBlock();
+    InfinityScroll.init();
   },
 };
 

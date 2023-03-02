@@ -1,27 +1,60 @@
-@import "../base/variables";
 @import "../base/mixins";
-@import "../components/product/form_notify";
 @import "../vendor/zoom/zoom";
 
-body {
-  box-sizing: border-box;
-}
+.product-section {
+  width: 100%;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 
-.mz-zoom-window {
-  z-index: 0 !important;
-}
-
-.product-wrap {
-  display: flex;
-  align-content: flex-start;
-  justify-content: flex-start;
-  padding-top: 21px;
-
-  @include media("xs") {
-    flex-direction: column;
+  @include media("md") {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
-  @import "../components/product/images";
-  @import "../components/product/infos";
-  
+  .product-wrap {
+    display: flex;
+    flex-direction: column;
+
+    @include media("md") {
+      flex-direction: row;
+    }
+
+    .mobile-only {
+      display: block;
+      @include media("md") {
+        display: none;
+      }
+    }
+
+    .desktop-only {
+      display: none;
+      @include media("md") {
+        display: block;
+      }
+    }
+
+    .right-container {
+      padding-top: 4rem;
+
+      @include media("md") {
+        padding-top: 0;
+        padding-left: 4rem;
+        width: calc(45% - 4rem);
+      }
+    }
+
+    .left-container {
+      @include media("md") {
+        width: 55%;
+      }
+    }
+  }
+
+  @import "../content/product/images";
+  @import "../content/product/product_name_price";
+  @import "../content/product/attributes";
+  @import "../content/product/infos";
+  @import "../content/product/form_notify";
+  @import "../content/product/shipping";
+  @import "../components/flag";
 }

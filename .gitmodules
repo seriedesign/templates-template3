@@ -1,3 +1,5 @@
 [submodule "template3.wiki"]
 	path = template3.wiki
 	url = git@gitlab.com:vnda/templates/template3.wiki.git
+
+#Atualizar a url para ../../setup/nome_da_loja.wiki.git

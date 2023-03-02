@@ -1,19 +1,13 @@
-import { setFilters } from "../components/vndaComponents";
+import { setFilters } from '../components/vndaComponents.js';
+import InfinityScroll from '../components/infinityScroll';
+import { updatePriceBlock } from '../components/utilities.js';
 
 const Tag = {
   init: function () {
     setFilters();
+    updatePriceBlock();
 
-    $('.open-filter').on('click', function () {
-      if ($('#filtros').innerHeight() > 0) {
-        $('#filtros').css('height', 0);
-      } else {
-        $('#filtros').css(
-          'height',
-          $('#filtros').find('.container-fluid').innerHeight() + 50
-        );
-      }
-    });
+    InfinityScroll.init();
   },
 };
 

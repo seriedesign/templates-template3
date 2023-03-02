@@ -6,11 +6,12 @@
     <meta name="description" content="{{ tag.description }}">
     <meta name="image" content="{{ tag.image_url }}"/>
     <meta meta="url" content="{{ home_url }}"/>
+
     <title>{{ tag.title }}</title>
   {% endif %}
 
-  <link rel="stylesheet" type="text/css" href="pages/home_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  <link href="pages/home_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% body %}
@@ -19,13 +20,15 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% render 'partials/home/fullbanner', position: 'home-banner-principal', resolution: 'desktop' %}
-{% render 'partials/home/fullbanner', position: 'home-banner-principal-mobile', resolution: 'mobile' %}
+{% if mobile %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', resolution: '-mobile', aux: '-principal' %}
+{% else %}
+  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', resolution: '-desktop', aux: '-principal' %}
+{% endif %}
 
-{% render 'partials/home/banners_grid', position_title: "home-titulo-apoio", position_banners: "home-banner-apoio" %}
-{% render 'partials/home/product_slider' %}
-{% render 'partials/home/category_tabs' %}
-{% render 'partials/home/quotation' %}
-{% render 'partials/home/blog_featured' %}
-{% render 'partials/home/instagram', environment: environment %}
-{% render 'partials/home/newsletter', current_shop: current_shop %}
+{% render 'partials/content/home/banners_grid', position_title: "home-titulo-apoio", position_banners: "home-banner-apoio" %}
+{% render 'partials/content/home/product_slider', tag_name: "home-slider" %}
+{% render 'partials/content/home/category_tabs', menu_position: "home-produtos", position_title: "home-titulo-tabs" %}
+{% render 'partials/content/home/quotation', position: 'home-frase' %}
+{% render 'partials/content/home/categories', position: 'home-post', position_title: 'home-titulo-posts', limit: 3 %}
+{% render "partials/content/home/instagram": environment: environment %}

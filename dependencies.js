@@ -9,9 +9,9 @@ module.exports = {
         `${basePath}/jquery/dist/jquery.min.js`,
       ]
     }},
-    {'swiper': {
+    {'vue': {
       'files': [
-        `${basePath}/swiper/swiper-bundle.min.js`
+        `${basePath}/vue/dist/vue.min.js`
       ]
     }},
     {'vanilla-lazyload': {

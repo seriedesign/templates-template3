@@ -1,5 +1,3 @@
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/02-home.png)
 
@@ -269,31 +267,37 @@ right-bottom
 | **Posição**   | :black_circle:      | `home-titulo-posts`  |
 | **Cor**       | :no_entry:          |                      |
 
+
+## TÍTULO INSTAGRAM
+
+**_Informações:_**
+
+| Dúvida                          | Instrução                                           |
+| ------------------------------- | --------------------------------------------------- |
+| **Onde cadastrar**              | Banners                                             |
+| **Onde será exibido**           | Título da seção do instagem                         |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/midias/73) |
+
 &nbsp;
 
-## NEWSLETTER A CIMA DO FOOTER
+**_Orientações sobre os campos:_**
 
-***Informações:***
-
-| Dúvida                          | Instrução                                                     |
-| ------------------------------- | ------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                       |
-| **Onde será exibido**           | Banner da newsletter                                          |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=10) |
+| Campo         | Funcional?          | Orientação                                             |
+| ------------- | ------------------- | ------------------------------------------------------ |
+| **Imagem**    | :no_entry:          |                                                        |
+| **Título**    | :black_circle:      | Não exibido no front                                   |
+| **Subtítulo** | :large_blue_circle: | @ do instagram                                         |
+| **Descrição** | :large_blue_circle: | Breve descrição                                        |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
+| **URL**       | :black_circle:      | Link de direcionamento para o instagram                |
+| **Posição**   | :black_circle:      | `home-instagram-título`                                |
+| **Cor**       | :no_entry:          |                                                        |
 
 &nbsp;
 
-***Orientações sobre os campos:***
+**_Observações:_**
 
-| Campo         | Funcional?          | Orientação              |
-| ------------- | ------------------- | ----------------------- |
-| **Imagem**    | :no_entry:          |                         |
-| **Título**    | :black_circle:      | Alt da imagem           |
-| **Subtítulo** | :large_blue_circle: | Texto que fica no input |
-| **Descrição** | :large_blue_circle: | Texto da newsletter     |
-| **Externo?**  | :no_entry:          |                         |
-| **URL**       | :no_entry:          |                         |
-| **Posição**   | :black_circle:      | `home-newsletter`       |
-| **Cor**       | :large_blue_circle: | Cor de fundo da seção   |
+As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
+Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
 
 ***

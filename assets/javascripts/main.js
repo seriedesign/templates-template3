@@ -1,21 +1,47 @@
+import CartDrawer from './common/cartDrawer';
+import Footer from './common/footer';
+import Header from './common/header';
 import MenuMobile from './common/menuMobile';
-import HeaderCart from './common/headerCart';
 import Popup from './components/popup';
 import Webforms from './common/webforms';
-import Search from './common/search';
+import ProductPurchase from './components/productPurchase';
+import { setNewsletterPopup } from './components/vndaComponents.js';
+import { toggleSearch } from './components/utilities';
 
-import { setNewsletterPopup } from './components/vndaComponents';
+let threshold = 700;
+if (window.innerWidth < 768) threshold = 400
+
+window.lazyLoadOptions = {
+  elements_selector: ".lazy",
+  threshold,
+  callback_loaded: (el) => {
+    const element = el.closest('.MagicZoom');
+    if (element && element.id) {
+      MagicZoom && MagicZoom.refresh(element.id);
+    }
+  },
+};
+
+window.addEventListener("LazyLoad::Initialized", event => {
+  window.lazyLoadInstance = event.detail.instance
+}, { passive: true });
 
 // ==========================================
 // Inicialização
 // ==========================================
-console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
+console.log(
+  '%cVnda - Tecnologia em Ecommerce',
+  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;'
+);
 
 window.addEventListener('DOMContentLoaded', () => {
-  MenuMobile.init();
-  HeaderCart.init();
+  CartDrawer.init();
+  Header.init();
+  Footer.init();
   Popup.init();
+  ProductPurchase.init();
   Webforms.init();
-  Search.init();
+  toggleSearch();
   setNewsletterPopup();
+  if (window.innerWidth < 992) MenuMobile.init()
 });

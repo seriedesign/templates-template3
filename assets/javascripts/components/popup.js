@@ -1,36 +1,29 @@
-const Popup = {
-  closePopup: function (_popup) {
-    $('[data-popup="' + _popup + '"]').removeClass('active');
-  },
-  togglePopup: function (_popup) {
-    $('.active[data-popup]').removeClass('active');
+// Javascript genérico para qualquer popup que precise ser criado na loja
 
-    if (_popup != '') {
-      if ($('.active[data-popup]').length > 0) {
-        setTimeout(function () {
-          $('[data-popup="' + _popup + '"]').addClass('active');
-        }, 350);
-      } else {
-        $('[data-popup="' + _popup + '"]').addClass('active');
-      }
-    }
+const Popup = {
+  togglePopup: function (popupType) {
+    document
+      .querySelector(`[data-popup="${popupType}"].popup`)
+      .classList.toggle('-open');
   },
   init: function () {
     var _this = this;
-    $(document).on('click', '[data-action="open-popup"]', function (event) {
-      event.preventDefault();
-      //console.info('event open-opopup');
-      var popup = $(this).data('popup');
-      _this.togglePopup(popup);
-    });
 
-    $(document).on('click', '[data-action="close-popup"]', function (event) {
-      event.preventDefault();
-      //console.info('event close-opopup');
-      var popup = $(this).data('popup');
-      _this.closePopup(popup);
+    var toggleButtons = document.querySelectorAll(
+      '[data-action="toggle-popup"]'
+    );
+
+    // toggle popup
+    toggleButtons.forEach((button) => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        let popupType = button.dataset.popup;
+
+        _this.togglePopup(popupType);
+      });
     });
   },
 };
 
-export default Popup
+export default Popup;

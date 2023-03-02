@@ -1,5 +1,3 @@
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/01-geral.png)
 
@@ -15,27 +13,31 @@
 
 ## POPUP DE NEWSLETTER
 
-***Observações:***
+**_Observações:_**
 
-Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`.
+Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`. Serve para o popup e a newsletter do rodapé.
 
-***Informações:***
+&nbsp;
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/16)              |
+**_Informações:_**
 
-***Orientações sobre os campos:***
+| Dúvida                | Instrução                                              |
+| --------------------- | ------------------------------------------------------ |
+| **Onde cadastrar**    | Banners                                                |
+| **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=33)    |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
 
 | Campo         | Funcional?          | Orientação                                                 |
 | ------------- | ------------------- | ---------------------------------------------------------- |
 | **Imagem**    | :large_blue_circle: | Dimensão sugerida 550x680 pixels                           |
-| **Título**    | :black_circle:      | Não exibido no front                                       |
+| **Título**    | :black_circle:      | Controle interno                                           |
 | **Subtítulo** | :no_entry:          |                                                            |
 | **Descrição** | :large_blue_circle: | Texto da popup                                             |
-| **Externo?**  | :no_entry:          | Selecionar se o link do banner deve abrir em outra aba     |
+| **Externo?**  | :no_entry:          |                                                            |
 | **URL**       | :no_entry:          |                                                            |
 | **Posição**   | :black_circle:      | `newsletter-popup`                                         |
 | **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
@@ -46,69 +48,85 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 
 ### HEADER
 
+## BANNER FAIXA TOPO
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Banner faixa a cima do header                                 |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=56) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação            |
+| ------------- | ------------------- | --------------------- |
+| **Imagem**    | :no_entry:          |                       |
+| **Título**    | :black_circle:      | Controle interno      |
+| **Subtítulo** | :large_blue_circle: | Cor do texto em hex   |
+| **Descrição** | :large_blue_circle: | Texto do banner faixa |
+| **Externo?**  | :no_entry:          |                       |
+| **URL**       | :no_entry:          |                       |
+| **Posição**   | :black_circle:      | `geral-faixa-topo`    |
+| **Cor**       | :large_blue_circle: | Cor do fundo          |
+
 &nbsp;
 
 ## MENU PRINCIPAL
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**              | Menu                                                   |
-| **Onde será exibido**           | Menus principal do site                                |
-| **Níveis**                      | 2 níveis                                               |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
-
-&nbsp;
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                           |
-| ------------- | ------------------- | ---------------------------------------------------- |
-| **Título**    | :black_circle:      | Título do menu                                       |
-| **Tooltip**   | :no_entry:          |                                                      |
-| **Descrição** | :no_entry:          |                                                      |
-| **Posição**   | :black_circle:      | `principal`                                          |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba |
-| **URL**       | :black_circle:      | Link de direcionamento                               |
+| Dúvida                | Instrução                                           |
+| --------------------- | --------------------------------------------------- |
+| **Onde cadastrar**    | Menu                                                |
+| **Onde será exibido** | Menus principal do site                             |
+| **Níveis**            | 3 níveis                                            |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/navegacao) |
 
 &nbsp;
 
-**Observações**
+**_Orientações sobre os campos:_**
 
-- Os links do submenu devem ser cadastrados no segundo nível
-
-&nbsp;
-
-## BANNER FAIXA TOPO
-
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=56)    |
-
-
-***Orientações sobre os campos:***
-
-
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :no_entry:          |                                                        |
-| **Título**    | :black_circle:      | Controle interno                                       |
-| **Subtítulo** | :large_blue_circle: | Cor do texto em hex                                    |
-| **Descrição** | :large_blue_circle: | Texto que fica sobre a imagem em Mardown               |
-| **Externo?**  | :no_entry:          |                                                        |
-| **URL**       | :no_entry:          |                                                        |
-| **Posição**   | :black_circle:      | `geral-faixa-topo`                                     |
-| **Cor**       | :large_blue_circle: | Cor do fundo                                           |
+| Campo         | Funcional?          | Orientação                                                     |
+| ------------- | ------------------- | -------------------------------------------------------------- |
+| **Título**    | :black_circle:      | Título do menu                                                 |
+| **Tooltip**   | :black_circle:      | Cor do texto do menu                                           |
+| **Descrição** | :no_entry:          |                                                                |
+| **Posição**   | :black_circle:      | `principal`                                                    |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba           |
+| **URL**       | :black_circle:      | Link de direcionamento, se for `#` o menu não vai ser clicável |
 
 &nbsp;
 
 ### RODAPÉ
+
+## NEWSLETTER
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Onde será exibido** | Texto do bloco de newsletter do rodapé                        |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=10) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação           |
+| ------------- | ------------------- | -------------------- |
+| **Imagem**    | :large_blue_circle: |                      |
+| **Título**    | :black_circle:      | Não exibido no front |
+| **Subtítulo** | :large_blue_circle: | Título da newsletter |
+| **Descrição** | :large_blue_circle: | Breve descrição      |
+| **Externo?**  | :no_entry:          |                      |
+| **URL**       | :no_entry:          |                      |
+| **Posição**   | :black_circle:      | `newsletter-rodape`  |
+| **Cor**       | :no_entry:          |                      |
 
 &nbsp;
 
