@@ -27,7 +27,7 @@
 
 | Campo         | Funcional?          | Orientação                                              |
 | ------------- | ------------------- | ------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1070 pixels                            |
+| **Imagem**    | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1160 pixels                            |
 | **Título**    | :black_circle:      | Alt da imagem                                           |
 | **Subtítulo** | :large_blue_circle: | Colocar posição do texto, opções disponíveis abaixo     |
 | **Descrição** | :large_blue_circle: | Colocar descrição do banner                             |
@@ -131,7 +131,7 @@ right-bottom
 | **Subtítulo** | :large_blue_circle: | Hexadecimal da cor de fundo da seção      |
 | **Descrição** | :no_entry:          |                                           |
 | **Tipo**      | :no_entry:          |                                           |
-| **Imagem**    | :large_blue_circle: | Dimensões recomendadas: 750 x 1125 pixels |
+| **Imagem**    | :large_blue_circle: | Dimensões recomendadas: 800 x 1200 pixels |
 
 &nbsp;
 
