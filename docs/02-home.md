@@ -27,7 +27,7 @@
 
 | Campo         | Funcional?          | Orientação                                              |
 | ------------- | ------------------- | ------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Desk: 2280x1010 pixels. Mobile: 768x1000 pixels.        |
+| **Imagem**    | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1160 pixels                            |
 | **Título**    | :black_circle:      | Alt da imagem                                           |
 | **Subtítulo** | :large_blue_circle: | Colocar posição do texto, opções disponíveis abaixo     |
 | **Descrição** | :large_blue_circle: | Colocar descrição do banner                             |
@@ -72,10 +72,10 @@ right-bottom
 
 | Campo         | Funcional?          | Orientação                                                        |
 | ------------- | ------------------- | ----------------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Largura e altura livres, os banners vão se encaixando. Porém é recomendado que a imagem tenha no mínimo 600px de largura |
+| **Imagem**    | :large_blue_circle: | As duas imagens laterais devem ter 750 x 1125 pixels. Já as imagens centrais devem ter 750 x 650 pixels. |
 | **Título**    | :black_circle:      | Alt da imagem                                                     |
 | **Subtítulo** | :large_blue_circle: | Texto sobre a imagem                                              |
-| **Descrição** | :no_entry:          |
+| **Descrição** | :no_entry:          |                                                                   |
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba            |
 | **URL**       | :large_blue_circle: | Link de direcionamento                                            |
 | **Posição**   | :black_circle:      | `home-banner-apoio`                                               |
@@ -126,12 +126,12 @@ right-bottom
 
 | Campo         | Funcional?          | Orientação                                |
 | ------------- | ------------------- | ----------------------------------------- |
-| **Nome**      | :black_circle:      | `home-slider`                              |
+| **Nome**      | :black_circle:      | `home-slider`                             |
 | **Título**    | :large_blue_circle: | Título da sessão                          |
 | **Subtítulo** | :large_blue_circle: | Hexadecimal da cor de fundo da seção      |
 | **Descrição** | :no_entry:          |                                           |
 | **Tipo**      | :no_entry:          |                                           |
-| **Imagem**    | :large_blue_circle: | Imagem na coluna da esquerda dos produtos |
+| **Imagem**    | :large_blue_circle: | Dimensões recomendadas: 800 x 1200 pixels |
 
 &nbsp;
 
@@ -231,7 +231,7 @@ right-bottom
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 600x300 pixels                       |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 750 x 750 pixels                     |
 | **Título**    | :black_circle:      | Título do post                                         |
 | **Subtítulo** | :large_blue_circle: | Subtítulo do post                                      |
 | **Descrição** | :large_blue_circle: | Resumo                                                 |
@@ -266,7 +266,6 @@ right-bottom
 | **URL**       | :no_entry:          |                      |
 | **Posição**   | :black_circle:      | `home-titulo-posts`  |
 | **Cor**       | :no_entry:          |                      |
-
 
 ## TÍTULO INSTAGRAM
 

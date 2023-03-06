@@ -47,7 +47,7 @@
 
 | Campo         | Funcional?          | Orientação                        |
 | ------------- | ------------------- | --------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x630 pixels |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x400 pixels |
 | **Título**    | :black_circle:      | Alt da imagem                     |
 | **Subtítulo** | :large_blue_circle: | Upper title a cima do título      |
 | **Descrição** | :large_blue_circle: | Texto do banner em markdown       |
