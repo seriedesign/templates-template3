@@ -22,6 +22,7 @@
 
   > .cart .btn-cart {
     position: relative;
+    &.-loading { opacity: 0.5 }
   }
 
   > .cart .btn-cart .count {

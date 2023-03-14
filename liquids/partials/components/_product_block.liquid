@@ -11,7 +11,7 @@
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
-<div class="product-block {{ class_sold_out }}">
+<div class="product-block {{ class_sold_out }}" data-product-box>
   <div class="images">
 
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
