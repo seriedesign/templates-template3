@@ -21,7 +21,7 @@ const CartDrawer = {
       display: 'list',
       startOpen: false,
       titleCart: 'Carrinho de compras',
-      disableShippingCalculation: true,
+      disableShippingCalculation: false,
       freeShipping
     });
 
