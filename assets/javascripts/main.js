@@ -5,7 +5,7 @@ import MenuMobile from './common/menuMobile';
 import Popup from './components/popup';
 import Webforms from './common/webforms';
 import ProductPurchase from './components/productPurchase';
-import { setNewsletterPopup } from './components/vndaComponents.js';
+import { NewsletterComponent, PriceComponent } from './components/vndaComponents.js';
 import { toggleSearch } from './components/utilities';
 
 let threshold = 700;
@@ -35,13 +35,14 @@ console.log(
 );
 
 window.addEventListener('DOMContentLoaded', () => {
-  CartDrawer.init();
-  Header.init();
-  Footer.init();
-  Popup.init();
-  ProductPurchase.init();
-  Webforms.init();
-  toggleSearch();
-  setNewsletterPopup();
+  CartDrawer.init()
+  Header.init()
+  Footer.init()
+  Popup.init()
+  PriceComponent.init()
+  ProductPurchase.init()
+  Webforms.init()
+  toggleSearch()
+  NewsletterComponent.init()
   if (window.innerWidth < 992) MenuMobile.init()
 });
