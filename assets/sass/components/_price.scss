@@ -17,13 +17,10 @@
 
   > .discount-wrapper {
     display: flex;
-
-    &.-hidden {
-      display: none;
-    }
+    &.-hidden { display: none }
   }
 
-  .product-price{
+  .product-price {
     width: 100%;
   }
 
@@ -67,14 +64,14 @@
       flex-wrap: wrap;
       font-size: var(--font-size-base);
       font-weight: var(--font-weight-base);
-
-      .cmp-price-sale-price {
-        font-size: 2.6rem;
-        font-weight: bold;
-      }
     }
 
-    > h2.cmp-price-price {
+    > h2 .cmp-price-sale-price {
+      font-size: 2.6rem;
+      font-weight: bold;
+    }
+
+    > h2 .cmp-price-price {
       font-size: 2.6rem;
       font-weight: bold;
     }
@@ -86,23 +83,20 @@
       gap: 1rem;
       font-weight: var(--font-size-base);
       font-weight: var(--font-weight-base);
-
-      .cmp-price-sale-price {
-        font-size: 1.8rem;
-        font-weight: 600;
-        width: fit-content;
-      }
     }
 
-    > p.cmp-price-price {
+    > p .cmp-price-sale-price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      width: fit-content;
+    }
+
+    > p .cmp-price-price {
       font-size: 2rem;
       font-weight: bold;
     }
 
-    .cmp-price-original-price-prefix,
-    .cmp-price-sale-price-prefix {
-      display: none;
-    }
+    .prefix { display: none }
 
     .cmp-price-sold-out {
       font-size: var(--font-size-subtitle);
@@ -115,7 +109,7 @@
 
     .cmp-price-sale-price {
       display: inline-block;
-      text-decoration: none;
+      ins { text-decoration: none }
     }
 
     .cmp-price-original-price {
