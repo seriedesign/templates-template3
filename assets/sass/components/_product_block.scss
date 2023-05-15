@@ -5,7 +5,7 @@
   transition: var(--transition);
   width: 100%;
 
-  &:hover .images figure img:nth-child(2) {
+  &:hover .images img:nth-child(2) {
     opacity: 1;
   }
 
@@ -21,16 +21,14 @@
     overflow: hidden;
   }
 
-  > .images figure {
+  > .images figure::after {
+    padding-bottom: 130%;
+  }
+
+  > .images img {
+    background-color: var(--white);
     transition: var(--transition);
-
-    img:nth-child(2) {
-      opacity: 0;
-    }
-
-    &::after{
-      padding-bottom: 130%;
-    }
+    &:nth-child(2) { opacity: 0 }
   }
 
   > .description .quantity {
