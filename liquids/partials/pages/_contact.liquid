@@ -3,11 +3,8 @@
 {% endhead %}
 
 {% capture html_form %}
-
   <div class="collapse" id="{{ banner.url }}" data-collapse>
-    <h3 class="handle" open-collapse>
-      Contato
-    </h3>
+    <h3 class="handle" open-collapse>Contato</h3>
     <div class="content-wrapper">
       <div class="content">
         <div class="form-wrapper">
@@ -62,8 +59,11 @@
       </div>
     </div>
   </div>
-
 {% endcapture %}
+
+{% assign position_full = page.slug | append: '-banner-principal' %}
+
+{% render 'partials/pages/components/page_fullbanner', page: page, position: position_full, background: false, type: '-custom' %}
 
 {% load_banners position: 'atendimento-tab-item' %}
 {% capture html_tabs %}
