@@ -116,17 +116,6 @@ export function slideDown(contentWrapper, content, duration = 500) {
   contentWrapper.style.transition = `height ${duration} ease`;
 }
 
-export function toggleSearch(){
-  const toggleBtns = document.querySelectorAll("[data-toggle-search]")
-  const searchContainer = document.querySelector("[data-search-container]")
-
-  toggleBtns.forEach((btn)=>{
-    btn.addEventListener("click", ()=>{
-      searchContainer.classList.toggle('open')
-    })
-  })
-}
-
 // ===============================================================
 // UPDATE DISCOUNT IN PRODUCT BLOCK
 // ===============================================================

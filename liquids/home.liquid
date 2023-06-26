@@ -25,10 +25,9 @@
 {% else %}
   {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
 {% endif %}
-
-{% render 'partials/content/home/banners_grid', position_title: "home-titulo-apoio", position_banners: "home-banner-apoio" %}
-{% render 'partials/content/home/product_slider', tag_name: "home-slider" %}
-{% render 'partials/content/home/category_tabs', menu_position: "home-produtos", position_title: "home-titulo-tabs" %}
+{% render 'partials/content/home/banners_grid', position_title: 'home-titulo-apoio', position_banners: 'home-banner-apoio' %}
+{% render 'partials/content/home/product_slider', tag_name: 'home-slider' %}
+{% render 'partials/content/home/category_tabs', menu_position: 'home-produtos', position_title: 'home-titulo-tabs' %}
 {% render 'partials/content/home/quotation', position: 'home-frase' %}
 {% render 'partials/content/home/categories', position: 'home-post', position_title: 'home-titulo-posts', limit: 3 %}
-{% render "partials/content/home/instagram": environment: environment %}
+{% render 'partials/content/home/instagram', environment: environment %}

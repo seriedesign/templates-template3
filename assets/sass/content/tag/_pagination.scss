@@ -15,16 +15,11 @@
     font-size: var(--font-size-big);
     margin: 0 1rem;
     text-align: center;
-    background-color: var(--gray-1);
+    padding: 0.6rem 1rem;
+    background-color: var(--gray-2);
     border: 2px solid transparent;
-    color: var(--primary-color);
     border-radius: 6px;
     font-weight: var(--font-weight-title);
-    
-    > span,
-    > a{
-      padding: 0.6rem 1rem;
-    }
 
     &.-current {
       border-color: var(--primary-color);

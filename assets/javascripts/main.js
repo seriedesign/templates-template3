@@ -6,20 +6,13 @@ import Popup from './components/popup';
 import Webforms from './common/webforms';
 import ProductPurchase from './components/productPurchase';
 import { NewsletterComponent, PriceComponent } from './components/vndaComponents.js';
-import { toggleSearch } from './components/utilities';
 
 let threshold = 700;
 if (window.innerWidth < 768) threshold = 400
 
 window.lazyLoadOptions = {
   elements_selector: ".lazy",
-  threshold,
-  callback_loaded: (el) => {
-    const element = el.closest('.MagicZoom');
-    if (element && element.id) {
-      MagicZoom && MagicZoom.refresh(element.id);
-    }
-  },
+  threshold
 };
 
 window.addEventListener("LazyLoad::Initialized", event => {
@@ -35,14 +28,13 @@ console.log(
 );
 
 window.addEventListener('DOMContentLoaded', () => {
-  CartDrawer.init()
-  Header.init()
-  Footer.init()
-  Popup.init()
-  PriceComponent.init()
-  ProductPurchase.init()
-  Webforms.init()
-  toggleSearch()
-  NewsletterComponent.init()
+  CartDrawer.init();
+  Header.init();
+  Footer.init();
+  Popup.init();
+  ProductPurchase.init();
+  PriceComponent.init();
+  Webforms.init();
+  NewsletterComponent.init();
   if (window.innerWidth < 992) MenuMobile.init()
 });

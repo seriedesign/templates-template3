@@ -7,11 +7,9 @@
     font-weight: 500;
   }
 
-  > .open-filter {
-    display: block;
+  > .button-default {
     margin-bottom: 2rem;
     margin-left: auto;
-    font-weight: 500;
   }
 
   // estilo filtro desktop
@@ -52,7 +50,7 @@
           margin: 0;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           &:hover {
@@ -106,7 +104,7 @@
           width: fit-content;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           .list-value-image {
@@ -134,7 +132,7 @@
 
           > div,
           img {
-            border: 1px solid var(--highlight-1);
+            border: 1px solid var(--primary-color);
             border-radius: 3px;
             box-shadow: none !important;
             height: 1.4rem;
@@ -178,7 +176,7 @@
 
     .filter-drawer-header {
       margin-top: 1.4rem;
-      color: var(--highlight-1);
+      color: var(--primary-color);
 
       p {
         font-size: 2rem;
@@ -225,7 +223,7 @@
           margin: 0;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           &:hover {
@@ -279,7 +277,7 @@
           width: fit-content;
 
           &.component-products-filter-label-selected {
-            border-color: var(--highlight-1);
+            border-color: var(--primary-color);
           }
 
           .list-value-image {
@@ -309,7 +307,7 @@
 
           > div,
           img {
-            border: 1px solid var(--highlight-1);
+            border: 1px solid var(--primary-color);
             border-radius: 3px;
             box-shadow: none !important;
             height: 1.4rem;

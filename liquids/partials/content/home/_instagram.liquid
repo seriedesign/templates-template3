@@ -45,9 +45,9 @@
 
 {% if html_instagram_posts != blank %}
   <section class="section instagram">
-    {% load_banners position: 'home-instagram-titulo' limit: 1 %}
+    {% load_banners position: 'home-texto-instagram' limit: 1 %}
     {% for banner in loaded_banners %}
-      <div class="content">
+      <div class="header -background-title">
         {% if banner.url != blank %}
           <a aria-label="Ir para o instagram da loja" href="{{ banner.url }}" target="_blank">
           {% endif %}

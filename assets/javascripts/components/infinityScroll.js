@@ -37,6 +37,7 @@ const InfinityScroll = {
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(data, 'text/html');
+    const script = doc.querySelector('[data-product-variants]');
 
     // Busca por scripts para compra rápida
     const scripts = doc.querySelectorAll('[data-variants-script]');

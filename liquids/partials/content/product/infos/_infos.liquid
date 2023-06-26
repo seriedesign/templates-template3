@@ -7,7 +7,7 @@
 {% endif %}
 
 <div class="infos-compra">
-  {% render 'partials/content/product/purchase', product: product, show_qtd_selector: true, showButton: true,  text_string: 'Adicionar ao Carrinho', tag_medidas: tag_medidas %}
+  {% render 'partials/content/product/purchase', product: product, show_qtd_selector: true, show_button: true,  text_string: 'Adicionar ao Carrinho', tag_medidas: tag_medidas %}
 </div>
 
 <div class="form-notify">
@@ -18,5 +18,5 @@
 
 <div class="share-wrapper">
   <p class="share-title">Compartilhar</p>
-  {% render 'partials/content/product/share', product: product, current_shop: current_shop %}
+  {% render 'partials/content/product/share', product: product, home_url: home_url %}
 </div>
