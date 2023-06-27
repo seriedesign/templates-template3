@@ -9,15 +9,12 @@
 
 {% comment %} ========== {% endcomment %}
 
-
-{% if page.slug == "onde-encontrar" %}
-  {% render "partials/pages/stores", page: page %}
-{% elsif page.slug == 'atendimento'  %}
-  {% render "partials/pages/contact", page: page, current_shop: current_shop %}
-{% elsif page.slug == 'sobre'  %}
-  {% render "partials/pages/about", page: page %}
-{% elsif page.slug == 'perguntas-frequentes'  %}
-  {% render "partials/pages/faq", page: page %}
+{% if page.slug == "atendimento" %}
+  {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
+{% if page.slug == "sobre" %}
+  {% render "partials/pages/sobre", page: page, current_shop: current_shop %}
+{% if page.slug == "default" %}
+  {% render "partials/pages/default", page: page, current_shop: current_shop %}
 {% else %}
-  {% render "partials/pages/custom", page: page, current_shop: current_shop %}
+    {% render "partials/pages/custom", page: page, current_shop: current_shop %}
 {% endif %}

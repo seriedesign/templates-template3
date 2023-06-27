@@ -92,17 +92,17 @@
                 {% endif %}
               </figure>
 
-              {% if banner.description != blank or btn_text != blank %}
-                <div class="text {{ position_text }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
-                  {% if banner.description != blank %}
-                    {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
-                  {% endif %}
+              <div class="text {{ position_text }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
+                {% if banner.description != blank %}
+                  {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+                {% endif %}
 
-                  {% if btn_text != blank %}
-                    <button type="button" class="button-default">{{ btn_text }}</button>
-                  {% endif %}
-                </div>
-              {% endif %}
+                {% if banner.url != blank and btn_text != blank %}
+                  <button type="button" class="button-default">
+                    {{ btn_text }}
+                  </button>
+                {% endif %}
+              </div>
 
               {% if banner.url != blank %}
                 </a>

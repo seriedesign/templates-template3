@@ -1,12 +1,12 @@
-import { FilterComponent } from '../components/vndaComponents.js';
+import { FilterComponent } from './tag/filters';
 import InfinityScroll from '../components/infinityScroll';
 import { updatePriceBlock } from '../components/utilities.js';
 
 const Tag = {
   init: function () {
-    FilterComponent.init()
-    updatePriceBlock()
-    InfinityScroll.init()
+    FilterComponent.init();
+    updatePriceBlock();
+    InfinityScroll.init();
   },
 };
 

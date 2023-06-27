@@ -1,27 +1,25 @@
 .instagram {
-  margin-bottom: 0;
 
-  > .content {
-    align-items: center;
+  @include media('md') {
+    margin-bottom: 0;
+  }
+
+  .header {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-bottom: 4rem;
+    align-items: center;
   }
 
   > .swiper {
     padding-bottom: 6rem;
-    
-    .swiper-pagination {
-      bottom: 2rem;
-    }
 
     @include media('md') {
       padding-bottom: 0;
+    }
 
-      .swiper-pagination {
-        display: none;
-      }
+    .swiper-pagination {
+      bottom: 2rem;
     }
   }
 }

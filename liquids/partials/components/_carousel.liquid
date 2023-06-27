@@ -3,7 +3,7 @@
   {% assign tag = loaded_tag %}
 
   {% if tag and tag != blank %}
-    {% load_products tag: tag.name %}
+    {% load_products tag: tag.name per_page: 10 %}
 
     <section class="section products carousel container">
       <div class="header">

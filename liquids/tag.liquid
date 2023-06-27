@@ -7,7 +7,6 @@
 
   <link href="/pages/tag_above.css" inline rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
-  <link rel="stylesheet" href="{{ 'products-filter.v6.css' | component_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% body %}
@@ -16,7 +15,7 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 12 sort: params_sort %}
+{% load_products tag: tag.name parent_tag: parent_tag.name per_page: 6 sort: params_sort %}
 
 {% capture html_products %}
   {% for product in products %}
@@ -26,14 +25,15 @@
 
 <section class="section section-list-products">
   {% render 'partials/content/tag/topo_tag', tag: tag %}
+  {% render "partials/content/tag/breadcrumb", parent_tag, tag: tag %}
 
   <div class="list-content container">
     <div class="filter-container">
-      <div class="count-products">
-        <strong>{{ pagination.count }}</strong> produtos encontrados
-      </div>
-      <button aria-label="Abrir filtro" class="open-filter" id="open-filter-mobile">
-        + FILTRAR
+      <button aria-label="Abrir filtro" class="button-default -outlined" id="open-filter-mobile">
+        <svg class="icon">
+          <use xlink:href="#icon-filter"/>
+        </svg>
+        FILTROS
       </button>
       {% render "partials/content/tag/filters", aggregations: aggregations, template: template %}
     </div>

@@ -20,18 +20,12 @@
     &.-hidden { display: none }
   }
 
-  .product-price {
-    width: 100%;
-  }
-
   > .discount-wrapper .discount-percent {
     align-items: center;
     background-color: var(--red);
     border-radius: 33px;
     color: var(--white);
-
-    display: none;
-
+    display: flex;
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-subtitle);
     justify-content: center;
@@ -45,22 +39,16 @@
 
   > .discount-wrapper .original-price {
     align-items: center;
+    color: var(--red);
     display: flex;
     font-size: 1.4rem;
     justify-content: flex-start;
-    text-decoration: line-through;
   }
 
   .cmp-price-container {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-
     > h2 {
+      align-items: flex-start;
       display: flex;
-      align-items: center;
-      column-gap: 1rem;
       flex-wrap: wrap;
       font-size: var(--font-size-base);
       font-weight: var(--font-weight-base);
@@ -78,17 +66,15 @@
 
     > p {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      flex-direction: column;
+      align-items: flex-start;
       font-weight: var(--font-size-base);
       font-weight: var(--font-weight-base);
     }
 
     > p .cmp-price-sale-price {
-      font-size: 1.8rem;
+      font-size: 2rem;
       font-weight: bold;
-      width: fit-content;
     }
 
     > p .cmp-price-price {
@@ -109,18 +95,18 @@
 
     .cmp-price-sale-price {
       display: inline-block;
+      width: 100%;
       ins { text-decoration: none }
     }
 
     .cmp-price-original-price {
       align-items: center;
       display: flex;
-      text-decoration: line-through;
+      font-size: var(--font-size-small);
+      color: var(--red);
+      margin-bottom: 0.3rem;
       position: relative;
-      width: fit-content;
-      font-size: 1.6rem;
-      font-weight: 500;
-      opacity: .8;
+      del { text-decoration: none }
 
       &::before {
         content: var(--discount);
@@ -128,9 +114,7 @@
         background-color: var(--red);
         border-radius: 33px;
         color: var(--white);
-
-        display: none;
-
+        display: flex;
         font-size: 1.2rem;
         font-weight: var(--font-weight-title);
         justify-content: center;
@@ -144,7 +128,7 @@
     }
 
     .cmp-price-installments {
-      font-size: var(--font-size-base);
+      font-size: var(--font-size-small);
       width: 100%;
     }
   }

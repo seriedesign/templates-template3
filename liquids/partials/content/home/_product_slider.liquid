@@ -27,7 +27,17 @@
               <div class="swiper-slide">
                 {% render 'partials/components/product_block', product: product, lazy: "lazy" %}
               </div>
+              {% comment %} Popula com as variants dos produtos para o comportamento de seleção de variants {% endcomment %}
             {% endfor %}
+
+            {% body %}
+              <script data-product-variants>
+                {% for product in products %}
+                  productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+                {% endfor %}
+              </script>
+            {% endbody %}
+
           </div>
         </div>
         <div class="swiper-pagination-section"></div>

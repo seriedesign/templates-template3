@@ -144,10 +144,9 @@ img {
 .swiper-lazy {
   opacity: 0;
   transition: var(--transition);
-
+  
   &.swiper-lazy-loaded {
     opacity: 1;
-    
     & + .skeleton {
       opacity: 0;
       visibility: hidden;
@@ -168,10 +167,8 @@ img {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
-  color: var(--primary-color);
   line-height: 1.2;
-  margin: 0 auto 1rem;
-  text-align: center;
+  margin-bottom: 1rem;
 }
 
 .subtitle {
@@ -189,7 +186,7 @@ img {
 
 .divider {
   align-self: stretch;
-  background-color: var(--highlight-1);
+  background-color: var(--primary-color);
   height: 1px;
   margin: 3rem 0;
 }
@@ -200,12 +197,12 @@ img {
 }
 
 .breadcrumb .breadcrumb-list-item {
-  color: var(--highlight-2);
+  color: var(--secondary-color);
   font-size: 1.3rem;
   margin-right: 2rem;
 
   &:last-child {
-    color: var(--highlight-1);
+    color: var(--primary-color);
     margin-right: auto;
   }
 }
@@ -214,9 +211,9 @@ img {
   margin-left: 2rem;
 
   .icon {
-    color: var(--highlight-1);
+    color: var(--primary-color);
     height: 1rem;
-    stroke: var(--highlight-1);
+    stroke: var(--primary-color);
     width: 1rem;
   }
 }

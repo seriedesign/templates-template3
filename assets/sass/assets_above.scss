@@ -4,25 +4,25 @@
 @import "../../node_modules/mmenu-light/src/mmenu-light.scss";
 
 // Swiper
-$themeColor: var(--highlight-1);
+$themeColor: var(--primary-color);
 $colors: (
   "white": var(--white),
-  "black": var(--black),
+  "black": var(--primary-color),
 );
 
 @import "../../node_modules/swiper/swiper.scss";
 @import "../../node_modules/swiper/modules/navigation/navigation.scss";
 @import "../../node_modules/swiper/modules/pagination/pagination.scss";
 @import "../../node_modules/swiper/modules/lazy/lazy.scss";
-@import '../../node_modules/swiper/modules/zoom/zoom.scss';
+@import "../../node_modules/swiper/modules/zoom/zoom.scss";
 
 .swiper-button-next,
 .swiper-button-prev {
-  --swiper-navigation-size: 2.5rem;
+  --swiper-navigation-size: 1.5rem;
+  border: 2px solid var(--primary-color);
   border-radius: 50%;
   height: 3.5rem;
   width: 3.5rem;
-  color: var(--primary-color);
 
   &:after {
     font-weight: bold;
