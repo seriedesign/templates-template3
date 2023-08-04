@@ -1,19 +1,18 @@
-<div class="size-popup" data-size-popup>
-  <span class="background" data-toggle-sizes></span>
+<div class="popup-guia-medidas popup" data-popup="guia-de-medidas">
+  <div class="popup-wrapper">
+    <button aria-label="Fechar guia de medidas" class="close" data-action="toggle-popup" data-popup="guia-de-medidas"></button>
+    <div class="content">
 
-  <div class="content">
-
-    <button class="close" data-toggle-sizes>&times;</button>
-
-    {% if tag_medidas.image_url != blank %}
-      <figure class="image -vertical">
-        <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '780x' }}" alt="Imagem da tabela de medidas"/>
-      </figure>
-    {% endif %}
-
-    <div class="text-wrapper">
-      {{ tag_medidas.description }}
+      {% if tag_medidas.image_url != blank %}
+        <div class="image -vertical">
+          <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '600x' }}" alt="Guia de medidas"/>
+        </div>
+      {% endif %}
+      <div class="text">
+        <div class="text-wrapper">
+          {{ tag_medidas.description | replace: '<table', '<div class="table-responsive"><table class="table table-bordered"' | replace: '</table>', '</table></div>' }}
+        </div>
+      </div>
     </div>
-
   </div>
 </div>
