@@ -13,8 +13,6 @@
   {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
 {% elsif page.slug == "sobre" %}
   {% render "partials/pages/sobre", page: page, current_shop: current_shop %}
-{% elsif page.slug == "default" %}
-  {% render "partials/pages/default", page: page, current_shop: current_shop %}
 {% else %}
     {% render "partials/pages/custom", page: page, current_shop: current_shop %}
 {% endif %}
