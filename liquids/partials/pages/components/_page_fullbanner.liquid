@@ -30,7 +30,7 @@
       </figure>
     {% endif %}
 
-    <div class="text {{ no_image }}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
+    <div class="text {{ no_image }} {% if background %} -white {% endif %}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
       {% if banner.subtitle and banner.subtitle != blank %}
         <span class="upper-title">{{ banner.subtitle }}</span>
       {% endif %}

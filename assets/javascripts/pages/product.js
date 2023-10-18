@@ -1,5 +1,6 @@
 import Shipping from '../components/shipping';
 import GroupShop from '../components/groupShop.js';
+import Customizations from './product/customizations';
 
 import setGallery from './product/setGallery';
 import setProductTabs from './product/setProductTabs';
@@ -188,6 +189,7 @@ setCarousel()
 
     _this.setImages();
     _this.setZoom();
+    Customizations.init();
     Shipping.init();
     updatePriceBlock();
     GroupShop.init();

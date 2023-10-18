@@ -1,7 +1,8 @@
-- ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/01-geral.png)
 
-# GERAL
+- ![Computer](../images/prints/computer.png)
+- ![Print](../images/prints/01-geral.png)
+
+# FOOTER
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
@@ -11,38 +12,25 @@
 
 &nbsp;
 
-## POPUP DE NEWSLETTER
-
-**_Observações:_**
-
-Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e-avisos/forms) com o assunto `newsletter`. Serve para o popup e a newsletter do rodapé.
-
-&nbsp;
-
 **_Informações:_**
 
-| Dúvida                | Instrução                                              |
-| --------------------- | ------------------------------------------------------ |
-| **Onde cadastrar**    | Banners                                                |
-| **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=33)    |
+| Dúvida                       | Instrução                                                             |
+| ---------------------------- | --------------------------------------------------------------------- |
+| **Onde cadastrar**           | Páginas                                                               |
+| **Onde será exibido**        | Página de footer da loja                                        |
+| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/admin/paginas/editar?id=footer) |
+| **Página para visualização** | [Página](https://template3.vnda.dev/p/footer)                      |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                                                 |
-| ------------- | ------------------- | ---------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 550x680 pixels                           |
-| **Título**    | :black_circle:      | Controle interno                                           |
-| **Subtítulo** | :no_entry:          |                                                            |
-| **Descrição** | :large_blue_circle: | Texto da popup                                             |
-| **Externo?**  | :no_entry:          |                                                            |
-| **URL**       | :no_entry:          |                                                            |
-| **Posição**   | :black_circle:      | `newsletter-popup`                                         |
-| **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
-
-**Obs**: Caso deseje trocar o texto após o envio do formulário, separar os dois textos com `---` o campo descrição. O segundo texto (abaixo da divisão) será exibido somente se o formulário de newsletter for enviado corretamente.
+| Campo         | Funcional?     | Orientação                                          |
+| ------------- | -------------- | --------------------------------------------------- |
+| **Titulo**    | :black_circle: | Titulo da página                                    |
+| **Url**       | :black_circle: | "footer"                                      |
+| **Descrição** | :black_circle: | Descrição da meta tag. Utilizada para melhorar SEO. |
+| **Descrição** | :black_circle: | "."                                                 |
 
 &nbsp;
 
@@ -56,7 +44,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banner faixa a cima do header                                 |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=56) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/) |
 
 &nbsp;
 
@@ -99,6 +87,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | **Externo?**  | :large_blue_circle: | Selecionar se o link do menu deve abrir em outra aba           |
 | **URL**       | :black_circle:      | Link de direcionamento, se for `#` o menu não vai ser clicável |
 
+
 &nbsp;
 
 ### RODAPÉ
@@ -111,7 +100,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Texto do bloco de newsletter do rodapé                        |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/banner/editar?id=10) |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/) |
 
 &nbsp;
 
@@ -125,7 +114,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | **Descrição** | :large_blue_circle: | Breve descrição      |
 | **Externo?**  | :no_entry:          |                      |
 | **URL**       | :no_entry:          |                      |
-| **Posição**   | :black_circle:      | `newsletter-rodape`  |
+| **Posição**   | :black_circle:      | `rodape-newsletter`  |
 | **Cor**       | :no_entry:          |                      |
 
 &nbsp;
@@ -138,7 +127,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | ------------------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                          |
 | **Onde será exibido**           | Logo da loja                                                     |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=11) |
+| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br) |
 
 &nbsp;
 
@@ -152,7 +141,7 @@ Criar formulário no [Admin](https://template3.vnda.dev/admin/config/mensagens-e
 | **Descrição** | :no_entry:          |                                  |
 | **Externo?**  | :no_entry:          |                                  |
 | **URL**       | :no_entry:          |                                  |
-| **Posição**   | :black_circle:      | `logo-branco`                    |
+| **Posição**   | :black_circle:      | `footer-logo`                    |
 | **Cor**       | :no_entry:          |                                  |
 
 &nbsp;
@@ -223,7 +212,7 @@ Foram previstos os seguintes icones: instagram, twitter, facebook e youtube
 | ------------------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                          |
 | **Onde será exibido**           | Informações de contato                                           |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=12)    |
+| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/)                         |
 
 &nbsp;
 
@@ -251,5 +240,7 @@ Exemplo de markdown na descrição do banner:
 [(00) 00000-000](tel:000000000000)
 CNPJ 00.000.000/0000-00
 ```
+
+***
 
 ***

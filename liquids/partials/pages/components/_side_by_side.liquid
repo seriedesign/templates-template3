@@ -29,8 +29,9 @@
           <span class="upper-title">
             {{banner.subtitle}}
           </span>
+          
+          {{ banner.description | replace: '<h2', '<h2 class="title"' }}
         {% endif %}
-        {{ banner.description | replace: '<h2', '<h2 class="title"' }}
       </div>
     </div>
   {% endfor %}
