@@ -193,6 +193,7 @@ setCarousel()
     Shipping.init();
     updatePriceBlock();
     GroupShop.init();
+    setCarousel()
   },
 };
 

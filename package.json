@@ -7,7 +7,6 @@
   },
   "config": {
     "liquid": "4.0.3",
-    "url": "https://www.template3.vnda.dev",
     "nameprod": "www.template3.com.br",
     "debug": "true"
   },
