@@ -141,7 +141,7 @@
 | **Descrição** | :no_entry:          |                                  |
 | **Externo?**  | :no_entry:          |                                  |
 | **URL**       | :no_entry:          |                                  |
-| **Posição**   | :black_circle:      | `footer-logo`                    |
+| **Posição**   | :black_circle:      | `rodape-logo`                    |
 | **Cor**       | :no_entry:          |                                  |
 
 &nbsp;
@@ -226,7 +226,7 @@ Foram previstos os seguintes icones: instagram, twitter, facebook e youtube
 | **Descrição** | :large_blue_circle: | Texto com informações conforme exemplo abaixo |
 | **Externo?**  | :no_entry:          |                                               |
 | **URL**       | :no_entry:          |                                               |
-| **Posição**   | :black_circle:      | `infos-footer`                                |
+| **Posição**   | :black_circle:      | `rodape-infos`                                |
 | **Cor**       | :no_entry:          |                                               |
 
 &nbsp;
