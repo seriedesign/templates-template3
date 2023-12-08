@@ -1,7 +1,6 @@
 import Shipping from '../components/shipping';
 import GroupShop from '../components/groupShop.js';
 import Customizations from './product/customizations';
-import setCarousel from '../components/carousel';
 
 import setGallery from './product/setGallery';
 import setProductTabs from './product/setProductTabs';
