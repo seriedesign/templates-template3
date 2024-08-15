@@ -4,6 +4,7 @@
   position: relative;
   transition: var(--transition);
   width: 100%;
+  height: 100%;
 
   &:hover .images figure img:nth-child(2) {
     opacity: 1;
@@ -12,11 +13,11 @@
   &.sold-out {
     position: relative;
     z-index: 1;
-    opacity: 0.5;
+    opacity: 0.4;
   }
 
   > .images {
-    margin-bottom: 1rem;
+    margin-bottom: 1.6rem;
     position: relative;
     overflow: hidden;
   }
@@ -28,9 +29,18 @@
       opacity: 0;
     }
 
-    &::after{
+    &::after {
       padding-bottom: 150%;
     }
+  }
+
+  > .description {
+    margin-bottom: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   > .description .quantity {
@@ -39,12 +49,14 @@
   }
 
   > .description .name {
-    transition: var(--transition);
+    margin-bottom: auto;
+    line-height: 1.2;
   }
 
   > .description .name a {
     font-size: var(--font-size-base);
-    font-family: var(--font-family-title);
+    font-weight: var(--font-weight-base);
+    font-family: var(--font-family-base);
   }
 
   .button-default {
@@ -57,10 +69,9 @@
     transition: var(--transition);
   }
 
-  @include media('sm') {
-    &:hover{
-
-      .button-default{
+  @include media("sm") {
+    &:hover {
+      .button-default {
         transform: translate(-50%, 0);
       }
     }
@@ -71,6 +82,6 @@
   }
 
   @import "./flag";
-  @import "./price";
-
+  @import "./product_block_price";
+  @import "../content/product/infos/attributes";
 }

@@ -1,74 +1,75 @@
 {% if menu.children.size > 0 %}
-  <li class="menu-list-item has-submenu" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
+
+  {% comment %} Carregamento de banners para o menu {% endcomment %}
+  {% assign banners_class = '' %}
+  {% assign banner_position = menu.title | downcase | replace: " ", "-" | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ã", "a" | replace: "ẽ", "e" | replace: "ç", "c" | prepend: "banner-menu-" %}
+  {% load_banners position: banner_position %}
+  {% if loaded_banners.size > 0 %}
+    {% assign banners_class = '-has-banners' %}
+  {% endif %}
+
+  <li class="menu-item has-submenu" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
     {% if menu.url == "#" %}
-      <h2 class="menu-title arrow">{{ menu.title }}</h2>
+      <h2 class="menu-title -custom">{{ menu.title }}</h2>
     {% else %}
-      <a aria-label="Menu {{ menu.title }}" class="menu-title arrow" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
+      <a aria-label="Menu {{ menu.title }}" class="menu-title -custom" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
         {{ menu.title }}
       </a>
     {% endif %}
 
-    {% if menu.children %}
-      {% assign has_children = true %}
-      {% assign has_children_class = 'has-children' %}
-    {% else %}
-      {% assign has_children = false %}
-      {% assign has_children_class = '' %}
-    {% endif %}
+    {% comment %} Menus de segundo nível {% endcomment %}
+    <div class="submenu">
+      <div class="content {{ banners_class }}">
 
-    {% if has_children %}
-      {% comment %} Monta o submenu {% endcomment %}
-      {% for child in menu.children %}
+        <ul class="submenu-list">
+          {% for submenu in menu.children %}
 
-        {% comment %} Checa se é externo {% endcomment %}
-        {% if child.external %}
-          {% assign target_child = "target='_blank'" %}
-        {% else %}
-          {% assign target_child = "" %}
-        {% endif %}
+            {% if submenu.children.size > 0 %}
+              <li class="submenu-item has-submenu">
 
-        {% comment %} Checa se possui filhos {% endcomment %}
-        {% if child.children %}
-          {% assign has_grandchildren_class = 'has-children' %}
-          {% assign has_grandchildren = true %}
-        {% else %}
-          {% assign has_grandchildren_class = '' %}
-          {% assign has_grandchildren = false %}
-        {% endif %}
-
-
-        {% if forloop.first %}
-          <div class="submenu-container">
-            <ul class="{{has_grandchildren_class}}">
-        {% endif %}
-              <li class="{{has_grandchildren_class}}">
-                <a href="{{child.url}}" {{target_child}}>{{child.title}}</a>
-
-                {% if has_grandchildren %}
-                  <ul>
-                  {% for grandchildren in child.children %}
-                    {% comment %} Checa se é externo {% endcomment %}
-                    {% if grandchildren.external %}
-                      {% assign target_grandchild = "target='_blank'" %}
-                    {% else %}
-                      {% assign target_grandchild = "" %}
-                    {% endif %}
-
-                    <li><a href="{{grandchildren.url}}" {{target_grandchild}}>{{grandchildren.title}}</a></li>
-                  {% endfor %}
-                  </ul>
+                {% if submenu.url == "#" %}
+                  <h2 class="submenu-title">{{ submenu.title }}</h2>
+                {% else %}
+                  <a aria-label="Submenu {{ submenu.title }}" class="submenu-title" href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %}>
+                    {{ submenu.title }}
+                  </a>
                 {% endif %}
-              </li>
-        {% if forloop.last %}
-            </ul>
-          </div>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
 
+                {% comment %} Menus de terceíro nível {% endcomment %}
+                <ul class="sub-submenu-list">
+                  {% for sub_submenu in submenu.children %}
+                    <li class="sub-submenu-item">
+                      <a aria-label="Submenu {{ sub_submenu.title }}" href="{{ sub_submenu.url }}" {% if sub_submenu.external %} target="_blank" {% endif %}>
+                        {{ sub_submenu.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+              </li>
+
+            {% else %}
+
+              <li class="submenu-item">
+                <a aria-label="Submenu {{ submenu.title }}" class="submenu-title" href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %}>
+                  {{ submenu.title }}
+                </a>
+              </li>
+            {% endif %}
+
+          {% endfor %}
+        </ul>
+
+        {% comment %} BANNERS {% endcomment %}
+        {% if loaded_banners.size > 0 %}
+          {% render 'partials/content/header/banners', menu: menu, loaded_banners: loaded_banners %}
+        {% endif %}
+
+      </div>
+    </div>
   </li>
 {% else %}
-  <li class="menu-list-item" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
+  <li class="menu-item" {% if menu.tooltip %} style="--menu-color: {{ menu.tooltip }};" {% endif %}>
     <a aria-label="Menu {{ menu.title }}" class="menu-title" href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %}>
       {{ menu.title }}
     </a>

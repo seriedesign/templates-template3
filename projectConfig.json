@@ -1,0 +1,71 @@
+{
+  "projectName": "template3",
+  "baseTemplate": "template3",
+  "primaryColor": "#00c4af",
+  "secondaryColor": "#6459b4",
+  "fontBase": "Inter",
+  "fontTitle": "Inter",
+  "header": [
+    "header3"
+  ],
+  "footer": [
+    "footer1"
+  ],
+  "buttons": "btns_1",
+  "icons": "icons_5",
+  "product_block": "product_block_4",
+  "home_sections": [
+    "1_fullbanner",
+    "3_banners_grid",
+    "3_product_slider",
+    "3_category_tabs",
+    "brands_carousel",
+    "3_quotation",
+    "3_categories",
+    "instagram_section"
+  ],
+  "TagDesktopBloksMumber": "4",
+  "TagMobileBloksMumber": "2",
+  "tag_filter_desktop": [
+    "topo"
+  ],
+  "TagPaginationMode": "false",
+  "product_components": [
+    "banner",
+    "compre_junto_finalizar_abaixo",
+    "relacionados"
+  ],
+  "product_main": [
+    "product_main_3"
+  ],
+  "pages": [
+    "atendimento",
+    "sobre",
+    "onde-encontrar",
+    "pagina-padrao",
+    "termos"
+  ],
+  "pages_components": {
+    "atendimento": [
+      "formulario",
+      "faq"
+    ],
+    "sobre": [
+      "fullbanner",
+      "text_content",
+      "side_by_side"
+    ],
+    "onde-encontrar": [
+      "fullbanner",
+      "maps"
+    ],
+    "pagina-padrao": [
+      "fullbanner",
+      "text_content",
+      "side_by_side"
+    ],
+    "termos": [
+      "abas"
+    ]
+  }
+}

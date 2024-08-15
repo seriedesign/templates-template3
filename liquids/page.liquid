@@ -10,11 +10,13 @@
 {% comment %} ========== {% endcomment %}
 
 {% if page.slug == "atendimento" %}
-  {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
+  {% render "partials/pages/atendimento", page: page, current_shop: current_shop, mobile: mobile %}
 {% elsif page.slug == "sobre" %}
-  {% render "partials/pages/sobre", page: page, current_shop: current_shop %}
-{% elsif page.slug == "default" %}
-  {% render "partials/pages/default", page: page, current_shop: current_shop %}
+  {% render "partials/pages/sobre", page: page, current_shop: current_shop, mobile: mobile %}
+{% elsif page.slug == "onde-encontrar" %}
+  {% render "partials/pages/onde_encontrar", page: page, current_shop: current_shop, mobile: mobile %}
+{% elsif page.slug == "termos" %}
+  {% render "partials/pages/termos", page: page, current_shop: current_shop, mobile: mobile %}
 {% else %}
-    {% render "partials/pages/custom", page: page, current_shop: current_shop %}
+  {% render "partials/pages/custom", page: page, current_shop: current_shop, mobile: mobile %}
 {% endif %}

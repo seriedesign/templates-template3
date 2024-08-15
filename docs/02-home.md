@@ -20,23 +20,23 @@
 | --------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                          |
 | **Onde será exibido** | Banner principal abaixo do header, ocupa 100% da largura da tela |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/midias/editar?id=1)     |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/midias/editar?id=1) |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo               | Funcional?          | Orientação                                                    |
-| ------------------- | ------------------- | ------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
-| **Título**          | :black_circle:      | Alt da imagem                                                 |
-| **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
-| **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
-| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba        |
-| **URL**             | :large_blue_circle: | Link de direcionamento                                        |
-| **Posição Desktop** | :black_circle:      | `home-banner-principal`                                       |
-| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile`                                |
-| **Cor**             | :no_entry:          |                                                               |
+| Campo               | Funcional?          | Orientação                                                            |
+| ------------------- | ------------------- | --------------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x1012 pixels, Mobile: 1000x1460 pixels |
+| **Título**          | :black_circle:      | Alt da imagem                                                         |
+| **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo!         |
+| **Descrição**       | :large_blue_circle: | Título e descrição do banner                                          |
+| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba                |
+| **URL**             | :large_blue_circle: | Link de direcionamento                                                |
+| **Posição Desktop** | :black_circle:      | `home-banner-principal`                                        |
+| **Posição Mobile**  | :black_circle:      | `home-banner-principal-mobile`                                 |
+| **Cor**             | :large_blue_circle: |  Cor dos textos                                                       |
 
 &nbsp;
 
@@ -208,7 +208,32 @@ Descrição do banner alinhado à esquerda.
 | **Posição**   | :black_circle:      | `home-titulo-tabs`   |
 | **Cor**       | :no_entry:          |                      |
 
+## MARCAS - CARROSSEL
 
+**_Informações:_**
+
+| Dúvida                | Instrução                                                     |
+| --------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**    | Banners                                                       |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev) |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                             |
+| ------------- | ------------------- | ------------------------------------------------------ |
+| **Imagem**    | :black_circle:      | Dimensões sugeridas 200 pixels de largura x altura livre. Importante não ultrapassar de 200x400 pixels |
+| **Título**    | :black_circle:      | Alt da imagem                                          |
+| **Subtítulo** | :no_entry:          |                                                        |
+| **Descrição** | :no_entry:          |                                                        |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                 |
+| **Posição**   | :black_circle:      | `home-marcas`                                          |
+| **Cor**       | :no_entry:          |                                                        |
+
+
+&nbsp;
 &nbsp;
 
 ## QUOTE
@@ -291,31 +316,35 @@ Descrição do banner alinhado à esquerda.
 | **Posição**   | :black_circle:      | `home-titulo-posts`  |
 | **Cor**       | :no_entry:          |                      |
 
+## INSTAGRAM - TÍTULO E BOTÃO
+
+**_Informações:_**
+
+| Dúvida                          | Instrução                                           |
+| ------------------------------- | --------------------------------------------------- |
+| **Onde cadastrar**              | Banners                                             |
+| **Onde será exibido**           | Título da seção do instagem                         |
+| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev)             |
 
 &nbsp;
-
-## TEXTO INSTAGRAM
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                     |
-| :------------------------------ | :------------------------------------------------------------ |
-| **Onde cadastrar**              | Banners                                                       |
-| **Onde será exibido**           | Texto da seção do Instagram                                   |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=43) |
 
 ***Orientações sobre os campos:***
 
 | Campo         | Funcional?     | Orientação             |
 | ------------- | -------------- | ---------------------- |
-| **Imagem**    | :no_entry:     |                        |
-| **Título**    | :black_circle: | Controle interno       |
-| **Subtítulo** | :no_entry:     |                        |
-| **Descrição** | :no_entry:     | Texto em Markdown      |
-| **Externo?**  | :no_entry:     |                        |
-| **URL**       | :no_entry:     |                        |
-| **Posição**   | :black_circle: | `home-texto-instagram` |
-| **Cor**       | :no_entry:     |                        |
+| **Imagem**    | :large_blue_circle: | Ícone exibido ao lado do título. Dimensões sugeridas de 64x64 pixels |
+| **Título**    | :black_circle:      | Utilizado para controle interno |
+| **Subtítulo** | :black_circle:      | @ da marca \| texto do botão. Ex.: "@marcainstagram \| Seguir +" |
+| **Descrição** | :no_entry:          |                        |
+| **Externo?**  | :no_entry:          |                        |
+| **URL**       | :black_circle:      | Link para redirecionamento |
+| **Posição**   | :black_circle:      | `home-instagram-texto` |
+| **Cor**       | :no_entry:          |                        |
 
+&nbsp;
 
+**_Observações:_**
+
+As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
+Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
 ***

@@ -2,9 +2,9 @@ import { addAsset } from "../../components/utilities";
 
 export const FilterComponent = {
     root: document.querySelector('#component-products-filter-root'),
-    button: document.querySelector('#open-filter-mobile'),
+    mobileButton: document.querySelector('#open-filter-mobile'),
     settings: window.filterSettings || false,
-    showPriceSlider: false,
+    showPriceSlider: true,
     instance: false,
 
     sortArrayValues: function(array, property) {
@@ -73,7 +73,7 @@ export const FilterComponent = {
         if (aggregations.properties.property2.length > 0) properties.push({
           title: 'Tamanho',
           property: 'property2',
-          style: 'grid',
+          style: 'list',
           options: FilterComponent.sortArrayValues(aggregations.properties.property2, 'value'),
           patterns: settings.patterns
         });
@@ -130,9 +130,9 @@ export const FilterComponent = {
       const priceSettings = FilterComponent.setPricesRanges()
   
       const componentFilters = new Vnda.Component.ProductsFilter({
-        mode: 'drawer',
+        mode: 'horizontal',
         hasSort: true,
-        filterOnClick: false,
+        filterOnClick: true,
         resetMode: 'all',
         tags,
         properties,
@@ -167,17 +167,8 @@ export const FilterComponent = {
     },
   
     init: function() {
-  
-      const { root, button } = FilterComponent
-  
+      const { root } = FilterComponent
       if (!root) return
-  
-      if (button) {
-        button.addEventListener('click', () => {
-          FilterComponent.show()
-        })
-      } else {
-        FilterComponent.loadFilters()
-      }
+      FilterComponent.loadFilters()
     }
   }
