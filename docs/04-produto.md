@@ -13,12 +13,12 @@
 
 **_Informações:_**
 
-| Dúvida                       | Instrução                                                          |
-| ---------------------------- | ------------------------------------------------------------------ |
-| **Onde cadastrar**           | Produtos                                                           |
-| **Onde será exibido**        | Página do produto                                                  |
-| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/)                           |
-| **Página para visualização** | [Página](https://template3.vnda.dev/)                          |
+| Dúvida                       | Instrução                                 |
+| ---------------------------- | ----------------------------------------- |
+| **Onde cadastrar**           | Produtos                                  |
+| **Onde será exibido**        | Página do produto                         |
+| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/)  |
+| **Página para visualização** | [Página](https://template3.vnda.dev/) |
 
 &nbsp;
 
@@ -63,7 +63,7 @@ Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia co
 
 ### ATRIBUTO 1 - COR
 
-Para mostrar a cor em quadradinho/bolinha no campo onde vai o nome da cor colocar o hexadecimal depois do título da cor divido por `|`
+Para mostrar a cor em quadradinho/bolinha colocar no campo, onde vai o nome da cor, o hexadecimal depois do título da cor, divido por `|`
 
 Exemplo: `Amarelo | #ECE681`
 
@@ -88,35 +88,47 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 
 **_Informações:_**
 
-| Dúvida                | Instrução                                                                      |
-| --------------------- | ------------------------------------------------------------------------------ |
-| **Onde cadastrar**    | Tags                                                                           |
-| **Onde será exibido** | Popup de guia de medidas na página de produto                                  |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/)                                       |
+| Dúvida                | Instrução                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                         |
+| **Onde será exibido** | Popup de guia de medidas na página de produto                                |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=guia-de-medidas) |
 
 &nbsp;
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Não será exibido no front                                   |
-| **Subtítulo** | :no_entry:          |                                                             |
-| **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup                      |
-| **Tipo**      | :black_circle:      | `guia-de-medidas`                                           |
-| **Imagem**    | :large_blue_circle: | Imagem da coluna da esquerda da popup                       |
+| Campo         | Funcional?          | Orientação                                                              |
+| ------------- | ------------------- | ----------------------------------------------------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag                                                     |
+| **Título**    | :no_entry:          |                                                                         |
+| **Subtítulo** | :no_entry:          |                                                                         |
+| **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup, exemplo abaixo                  |
+| **Tipo**      | :black_circle:      | `guia-de-medidas`                                                       |
+| **Imagem**    | :large_blue_circle: | Imagem da coluna da esquerda da popup. Dimensão sugerida 900x939 pixels |
 
 &nbsp;
 
+**Exemplo de descrição**
+
+```md
+| Tamanho     | P   | M   | G   |
+| ----------- | --- | --- | --- |
+| Comprimento | 80  | 87  | 95  |
+| Largura     | 66  | 73  | 79  |
+| Ombro       | 88  | 94  | 102 |
+| Manga       | 88  | 94  | 102 |
+```
 
 &nbsp;
 
-## BANNER EXTRA
+&nbsp;
+
+## TAG BANNER
 
 **_Observações:_**
 
-Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produto.
+Inserir a tag nos produtos nos quais deseja-se banners. A tag é utilizada para indicar a posição do banner.
 
 &nbsp;
 
@@ -125,22 +137,58 @@ Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produ
 | Dúvida                | Instrução                                                                       |
 | --------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                            |
-| **Onde será exibido** | Banner extra com imagem e texto ao lado a baixo das infos do produto            |
+| **Onde será exibido** | Utilizada para indicar a posiçãos dos banners de produto               |
 | **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=banner-produto-exemplo) |
 
 &nbsp;
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Título                                                      |
-| **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
-| **Descrição** | :large_blue_circle: | Breve descrição                                             |
-| **Tipo**      | :black_circle:      | `banner`                                                    |
-| **Imagem**    | :black_circle:      | Dimensão sugerida 1000x680 pixels                           |
+| Campo         | Funcional?          | Orientação                               |
+| ------------- | ------------------- | ---------------------------------------- |
+| **Nome**      | :black_circle:      | Posição dos banners da página de produto |
+| **Título**    | :no_entry:          |                                          |
+| **Subtítulo** | :no_entry:          |                                          |
+| **Descrição** | :no_entry:          |                                          |
+| **Tipo**      | :large_blue_circle: | `banner`                                 |
+| **Imagem**    | :no_entry:          |                                          |
 
+&nbsp;
+
+## BANNERS DE PRODUTO
+
+**_Informações:_**
+
+| Dúvida                          | Instrução                                                     |
+| ------------------------------- | ------------------------------------------------------------- |
+| **Onde cadastrar**              | Banners                                                       |
+| **Onde será exibido**           | Banners espelhados na página de produto                       |
+| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/)                      |
+
+&nbsp;
+
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                                |
+| ------------- | ------------------- | --------------------------------------------------------- |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x625 pixels                         |
+| **Título**    | :black_circle:      | Alt da imagem                                             |
+| **Subtítulo** | :large_blue_circle: | Texto do botão. Só será exibido se uma url for cadastrada |
+| **Descrição** | :large_blue_circle: | Texto do banner. Exemplo abaixo                           |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba    |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                    |
+| **Posição**   | :black_circle:      | Definido no nome da tag do tipo `banner`                  |
+| **Cor**       | :no_entry:          |                                                           |
+
+**_Exemplo de descrição:_**
+
+```md
+\#\# TÍTULO DA SEÇÃO
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
 
 &nbsp;
 
@@ -196,14 +244,20 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                      |
-| ------------- | ------------------- | ----------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag                             |
-| **Título**    | :large_blue_circle: | Inserir o título da sessão                      |
-| **Subtítulo** | :large_blue_circle: | Texto do botão para a listagem dos relacionados |
-| **Descrição** | :no_entry:          |                                                 |
-| **Tipo**      | :black_circle:      | `relacionado`                                   |
-| **Imagem**    | :no_entry:          |                                                 |
+| Campo         | Funcional?          | Orientação                 |
+| ------------- | ------------------- | -------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag        |
+| **Título**    | :large_blue_circle: | Inserir o título da sessão |
+| **Subtítulo** | :no_entry:          |                            |
+| **Descrição** | :no_entry:          |                            |
+| **Tipo**      | :black_circle:      | `relacionado`       |
+| **Imagem**    | :no_entry:          |                            |
+
+&nbsp;
+
+**_Observação:_**
+
+Os relacionados são carregados através da primeira tag do tipo `categoria` encontrada no produto. Caso o produto possua uma tag do tipo `relacionado`, essa tag tem prioridade no carregamento e é utilizada no lugar.
 
 
 ***
