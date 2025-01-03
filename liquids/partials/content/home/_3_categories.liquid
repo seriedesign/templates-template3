@@ -1,31 +1,65 @@
-{% load_banners position: position_title %}
-{% capture html_title %}
-  {% for banner in loaded_banners %}
-    <div class="header">
-      <h2 class="title">{{ banner.subtitle }}</h2>
-    </div>
-  {% endfor %}
-{% endcapture %}
+{% load_banners position: position_title limit: 1 %}
+{% for banner in loaded_banners %}
+  {% capture section_title %}
 
-{% load_banners position: position limit: limit %}
+    {% assign show_cta = false %}
+    {% if banner.subtitle != blank and banner.url != blank %}
+      {% assign show_cta = true %}
+    {% endif %}
 
-{% capture html_categories %}
-  {% for banner in loaded_banners %}
-    {% assign external = '' %}
-    <div class="category-item">
+    {% if banner.description != blank or show_cta %}
+      <div class="section-title">
+        {% if banner.description != blank %}
+          <h2 class="title">{{ banner.description | strip_html }}</h2>
+        {% endif %}
+        {% if show_cta %}
+          <a aria-label="{{ banner.subtitle }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %} class="button-default -outlined">{{ banner.subtitle }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endcapture %}
+{% endfor %}
+
+{% load_banners position: position %}
+
+{% for banner in loaded_banners %}
+  {% capture blog_highlight %}
+    {{ blog_highlight }}
+
+    {% assign imageless = '-imageless' %}
+    {% if banner.file_url != blank %}
+      {% assign imageless = '' %}
+    {% endif %}
+
+    {% assign post_date = banner.subtitle %}
+    {% assign post_tag = '' %}
+    {% if banner.subtitle contains '|' %}
+      {% assign post_date = banner.subtitle | split: '|' | first %}
+      {% assign post_tag = banner.subtitle | split: '|' | last %}
+    {% endif %}
+
+    <div class="swiper-slide {{ imageless }}">
       {% if banner.file_url != blank %}
         {% capture data_srcset %}
-          {{ banner.file_url | resize: '360x' }} 360w,
-          {{ banner.file_url | resize: '480x' }} 480w,
-          {{ banner.file_url | resize: '780x' }} 780w,
-          {{ banner.file_url }} 1920w,
+          {{ banner.file_url | resize: '315x' }}
+          315w,
+          {{ banner.file_url | resize: '355x' }}
+          355w,
+          {{ banner.file_url | resize: '450x' }}
+          450w,
+          {{ banner.file_url | resize: '500x' }}
+          500w,
+          {{ banner.file_url | resize: '640x' }}
+          640w
         {% endcapture %}
 
         {% capture data_sizes %}
-          (max-width: 360px) 360px,
-          (max-width: 767px) 480px,
-          (min-width: 768px) 780px,
-          (min-width: 1920px) 1920px,
+          (max-width: 375px) 315px,
+          (max-width: 425px) 355px,
+          (max-width: 767px) 640px,
+          (max-width: 991px) 450px,
+          (max-width: 1280px) 640px,
+          (min-width: 1440px) 500px,
         {% endcapture %}
 
         <figure class="image -square">
@@ -33,34 +67,42 @@
         </figure>
       {% endif %}
 
-      <div class="text" style="--category-color: {{ banner.color }}">
-        {% if banner.description != blank %}
-          {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
-        {% endif %}
-
-        {% if banner.url != blank %}
-          {% if banner.external %}
-            {% assign external = "target='_blank'" %}
-          {% endif %}
-
+      {% if banner.subtitle != blank or banner.description != blank %}
+        <div class="overlay" {% if banner.color != blank %} style="--post-color: {{ banner.color }}" {% endif %}>
           {% if banner.subtitle != blank %}
-            <a aria-label="Ir para {{ banner.title }}" class="arrow" href="{{ banner.url }}" {{ external }}>
-              {{ banner.subtitle }}
-            </a>
+            <div class="infos">
+              <span class="post-date">{{ post_date }}</span>
+              {% if post_tag != '' %}
+                <span class="post-tag">{{ post_tag }}</span>
+              {% endif %}
+            </div>
           {% endif %}
-        {% endif %}
+
+          {% if banner.description != blank %}
+            <div class="text">
+              {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if banner.url != blank and banner.url != '#' %}
+        <a class="link-overlay" aria-label="Ir para {{ banner.url }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}></a>
+      {% endif %}
+    </div>
+  {% endcapture %}
+{% endfor %}
+
+{% if blog_highlight and blog_highlight != blank %}
+  <section class="section blog-highlights container" data-blog-highlights>
+
+    {{ section_title }}
+
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {{ blog_highlight }}
       </div>
     </div>
-  {% endfor %}
-{% endcapture %}
-
-{% if loaded_banners.size > 0 %}
-  <section class="section categories container">
-
-    {{ html_title }}
-
-    <div class='categories-wrapper'>
-      {{ html_categories }}
-    </div>
+    <div class="swiper-pagination"></div>
   </section>
 {% endif %}

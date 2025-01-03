@@ -1,37 +1,65 @@
-{% assign loaded_tag = nil %}
+{% if tag_name and tag_name != '' %}
+  {% assign current_tag = '' %}
 
-{% load_tag name: tag_name %}
+  {% load_products tag: tag_name %}
+  {% for product in products %}
 
-{% if loaded_tag.subtitle and loaded_tag.subtitle != '' %}
-  {% assign slider_bg_color = loaded_tag.subtitle %}
-{% endif %}
+    {% if forloop.first %}
+      {% assign current_tag = product.tags | where: 'name', tag_name | first %}
+    {% endif %}
 
-{% if loaded_tag and loaded_tag != nil %}
-  <section class="product-slider section">
-    <div class="img-wrapper lazyload-container">
-      <figure class="image -square">
-        <img class="lazy" loading="lazy" data-src="{{ loaded_tag.image_url | resize:'1000x' }}" alt="{{ slider_title }}" />
-      </figure>
-    </div>
-    <div class="slider-wrapper" style="background: {{ slider_bg_color }}">
-      <div class="inner">
-        <div class="header">
-          <h2 class="title">{{ loaded_tag.title }}</h2>
-        </div>
-        <div class="slides swiper" id="swiper-section">
+    {% capture product_slides %}
+      {{ product_slides }}
+      <div class="swiper-slide">
+        {% render 'partials/components/product_block', product: product, lazy: 'swiper-lazy', mobile: mobile, index: forloop.index %}
+      </div>
+    {% endcapture %}
+  {% endfor %}
+
+  {% if product_slides and product_slides != blank %}
+    <section class="product-slider section" data-products-slider>
+      {% unless mobile %}
+        {% if current_tag.image_url != blank %}
+          <div class="img-wrapper">
+            {% capture data_srcset %}
+              {{ current_tag.image_url | resize: '330x' }}
+              330w,
+              {{ current_tag.image_url | resize: '380x' }}
+              380w,
+              {{ current_tag.image_url | resize: '500x' }}
+              500w,
+              {{ current_tag.image_url | resize: '750x' }}
+              750w
+            {% endcapture %}
+
+            {% capture data_sizes %}
+              (max-width: 1280px) 330px,
+              (max-width: 1440px) 380px,
+              (max-width: 1920px) 500px,
+              2000px
+            {% endcapture %}
+
+
+            <figure class="image -custom">
+              <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ current_tag.name }}"/>
+            </figure>
+          </div>
+        {% endif %}
+      {% endunless %}
+      <div class="slider-wrapper {% if current_tag.image_url == blank %} -imageless {% endif %}" {% if current_tag.subtitle contains '#' %} style="--bg-color: {{ current_tag.subtitle }}" {% endif %}>
+        {% if current_tag.title != blank %}
+          <h2 class="title">
+            {{ current_tag.title }}
+          </h2>
+        {% endif %}
+        <div class="swiper">
           <div class="swiper-wrapper">
-            {% load_products tag: tag_name %}
-
-            {% for product in products %}
-              <div class="swiper-slide">
-                {% render 'partials/components/product_block', product: product, mobile: mobile %}
-              </div>
-            {% endfor %}
-
+            {{ product_slides }}
           </div>
         </div>
-        <div class="swiper-pagination-section"></div>
+        <div class="swiper-pagination"></div>
       </div>
-    </div>
-  </section>
+    </section>
+  {% endif %}
+
 {% endif %}

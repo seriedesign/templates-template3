@@ -1,34 +1,36 @@
 import Swiper from 'swiper';
-import { Navigation, Pagination } from 'swiper/modules'
+import { Pagination } from 'swiper/modules';
 
 export default function setProductSlider() {
-    var sliderSectionHome = new Swiper('#swiper-section', {
-        modules: [Navigation, Pagination],
-        loop: false,
-        slidesPerView: 1.7,
-        spaceBetween: 15,
+  const sections = document.querySelectorAll('[data-products-slider]');
+
+  sections.forEach((section) => {
+    const swiperEl = section.querySelector('.swiper');
+    const pagination = section.querySelector('.swiper-pagination');
+
+    if (swiperEl) {
+      const carousel = new Swiper(swiperEl, {
+        modules: [Pagination],
+        slidesPerView: 2,
+        spaceBetween: 8,
         watchOverflow: true,
+        speed: 1000,
         pagination: {
-            el: '.swiper-pagination-section',
-            type: 'bullets',
-            clickable: true,
-            renderBullet: function (index, className) {
-                return '<span class="' + className + '"></span>';
-            },
+          el: pagination,
+          type: 'bullets',
+          clickable: true,
         },
         breakpoints: {
-            640: {
-                slidesPerView: 1.7,
-                spaceBetween: 15,
-            },
-            768: {
-                slidesPerView: 1.7,
-                spaceBetween: 30,
-            },
-            1024: {
-                slidesPerView: 3.3,
-                spaceBetween: 40,
-            },
+          768: {
+            slidesPerView: 3,
+            spaceBetween: 24,
+          },
+          1440: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+          },
         },
-    });
+      });
+    }
+  });
 }

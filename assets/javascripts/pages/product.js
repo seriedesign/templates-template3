@@ -3,8 +3,8 @@ import Customizations from './product/customizations';
 import setPopupSizes from './product/setSizeGuide';
 import setCarousel from '../components/carousel';
 
-import setProductTabs from './product/setProductTabs';
 import setGallery from './product/setGallery';
+import setProductTabs from './product/setProductTabs';
 import LoadGroupShop from './product/compre_junto_finalizar_abaixo';
 //addImports
 
@@ -221,8 +221,8 @@ const Product = {
   init: function () {
     const _this = this;
 
-    setProductTabs()
-		setGallery(Product)
+    setGallery(Product)
+		setProductTabs()
 		LoadGroupShop.init();
 		//calls
 

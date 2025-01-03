@@ -1,6 +1,5 @@
 <footer class="footer" id="footer">
   <div class="container">
-
     <div class="footer-logo-social">
       {% render "partials/content/footer/logo", current_shop: current_shop %}
       {% render "partials/content/footer/social" %}
@@ -22,11 +21,16 @@
         {% endfor %}
       {% endif %}
 
-      <a href="https://www.vnda.com.br" target="_blank" class="vnda-link">Vnda - Tecnologia em Ecommerce</a>
+      <a class="olist-link" aria-label="Ir para o site da Olist" href="//www.vnda.com.br" rel="noopener" target="_blank">
+        Technology:
+        
+        {% comment %} Trocar para logo branco se necessário {% endcomment %}
+        <svg class="olist-icon">
+          <use href="#icon-olist-azul" />
+        </svg>
+      </a>
 
-        {% render "partials/content/footer/payment" %}
+      {% render "partials/content/footer/payment" %}
     </div>
-
-
   </div>
 </footer>

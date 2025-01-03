@@ -1,6 +1,12 @@
+{% getparam 'mobile' as mobile_param %}
+
+{% if mobile_param %}
+  {% assign mobile = true %}
+{% endif %}
+
 {% head %}
   {% if tag != blank %}
-    <meta property="og:description" content="{{ tag.description }}">
+    <meta property="og:description" content="{{ tag.description | strip_html }}">
     <meta property="og:image" content="{{ tag.image_url }}"/>
     <meta property="og:url" content="{{ home_url }}"/>
     <meta name="description" content="{{ tag.description | strip_html }}">
@@ -25,10 +31,10 @@
 {% else %}
   {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
 {% endif %}
-{% render 'partials/content/home/3_banners_grid', position_title: 'home-titulo-apoio', position_banners: 'home-banner-apoio' %}
+{% render 'partials/content/home/3_banners_grid', position_title: 'home-mosaico-titulo', position_banners: 'home-banner-mosaico' %}
 {% render 'partials/content/home/3_product_slider', tag_name: 'home-slider', mobile: mobile %}
 {% render 'partials/content/home/3_category_tabs', menu_position: 'home-produtos', position_title: 'home-titulo-tabs', mobile: mobile %}
 {% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile %}
-{% render 'partials/content/home/3_quotation', position: 'home-frase' %}
-{% render 'partials/content/home/3_categories', position: 'home-post', position_title: 'home-titulo-posts', limit: 3 %}
-{% render 'partials/content/home/instagram_section', environment: environment %}
+{% render 'partials/content/home/3_quotation', position: 'home-depoimento-vertical', mobile: mobile %}
+{% render 'partials/content/home/3_categories', position: 'home-blog-destaques', position_title: 'home-titulo-blog-destaques' %}
+{% render 'partials/content/home/instagram_section', environment: environment, mobile: mobile %}
