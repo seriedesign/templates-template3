@@ -50,7 +50,7 @@
 | ------------------- | ------------------- | ------------------------------------------------------------------- |
 | **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x364 pixels, Mobile: 1000x483 pixels |
 | **Título**          | :black_circle:      | Alt da imagem                                                       |
-| **Subtítulo**       | :large_blue_circle: | Texto do botão \| Posição do texto. Opções abaixo                   |
+| **Subtítulo**       | :large_blue_circle: | `Texto do botão \| Posição do texto`. Opções abaixo                   |
 | **Descrição**       | :large_blue_circle: | Texto do banner em markdown. Exemplo abaixo                         |
 | **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba              |
 | **URL**             | :large_blue_circle: | Link de direcionamento                                              |
@@ -72,7 +72,7 @@ right: alinhado à direita
 
 **_Importante_**
 
-Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir "\| posição desejada". Ex.: "\| left"
+Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir `\| posição desejada`. Ex.: `\| left`
 
 **_Exemplo Descrição do Banner:_**
 
@@ -154,5 +154,54 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 - É possível utilizar somente texto ou somente imagem. Basta não cadastrar o conteúdo que não deseja exibir.
 - Obrigatório remover as barras antes dos jogos da velha (hashtag).
+## BANNER HORIZONTAL
 
+**_Informações:_**
+
+| Dúvida                | Instrução                                        |
+| --------------------- | ------------------------------------------------ |
+| **Onde cadastrar**    | Banners                                          |
+| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/)         |
+
+**_Orientações sobre os campos:_**
+
+| Campo               | Funcional?          | Orientação                                                          |
+| ------------------- | ------------------- | ------------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x573 pixels, Mobile: 1000x796 pixels |
+| **Título**          | :black_circle:      | Alt da imagem                                                       |
+| **Subtítulo**       | :large_blue_circle: | Texto do botão \| Posição do texto. Opções abaixo                   |
+| **Descrição**       | :large_blue_circle: | Texto do banner em markdown. Exemplo abaixo                         |
+| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba              |
+| **URL**             | :large_blue_circle: | Link de direcionamento                                              |
+| **Posição Desktop** | :black_circle:      | `sobre-banner-horizontal`                             |
+| **Posição Mobile**  | :black_circle:      | `sobre-banner-horizontal-mobile`                      |
+| **Cor**             | :large_blue_circle: | Cor do texto                                                        |
+
+&nbsp;
+
+**_Posições disponíveis:_**
+
+- left
+- center
+- right
+
+left: alinhado à esquerda
+center: centralizado
+right: alinhado à direita
+
+**_Importante_**
+
+Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir "\| posição desejada". Ex.: "\| left"
+
+**_Exemplo Descrição do Banner:_**
+
+```md
+\#\#\# Upper title
+
+\# Título do Banner
+
+Breve descrição do banner.
+```
+
+**OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
 ***

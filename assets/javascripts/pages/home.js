@@ -2,6 +2,8 @@ import setFullbanner from './home/1_fullbanner';
 import setProductSlider from './home/3_product_slider';
 import CategoryTabs from './home/3_category_tabs';
 import setBrandsCarousel from './home/brands_carousel';
+import setQuotationVerticalSwiper from './home/3_quotation';
+import setBlogHighlightsSwiper from './home/3_categories';
 
 //addImports
 
@@ -17,6 +19,8 @@ const Home = {
 		setProductSlider()
 		CategoryTabs.init();
 		setBrandsCarousel();
+		setQuotationVerticalSwiper();
+		setBlogHighlightsSwiper();
 		
 		//calls
   },
