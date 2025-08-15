@@ -3,6 +3,11 @@
   padding-left: 0;
   padding-right: 0;
 
+  &:not(.-pre-sale) {
+    .pre-sale,
+    .flag-pre-sale { display: none !important }
+  }
+
   @include media("md") {
     padding: 2.4rem 5% 0;
   }

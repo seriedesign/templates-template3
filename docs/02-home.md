@@ -84,7 +84,6 @@ Descrição do banner alinhado à esquerda.
 | ------------------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                          |
 | **Onde será exibido**           | Banner da seção de mosaico |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/admin/midias/editar?id=24)    |
 
 &nbsp;
 
@@ -125,7 +124,6 @@ Texto curto da seção em até duas linhas e centralizado
 | ------------------------------- | ------------------------------------------------------------------ |
 | **Onde cadastrar**              | Banners                                                            |
 | **Onde será exibido**           | Título da seção de mosaico                                          |
-| **Cadastro exemplo em staging** | [Admin]([#](https://template3.vnda.dev/admin/midias/editar?id=32)) |
 
 &nbsp;
 
@@ -153,7 +151,6 @@ Texto curto da seção em até duas linhas e centralizado
 | ------------------------------- | ----------------------------------------------------------------------- |
 | **Onde cadastrar**              | Tags                                                                    |
 | **Onde será exibido**           | Seção com imagem e slider de produtos                          |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/tags/editar?id=home-slider) |
 
 &nbsp;
 
@@ -180,7 +177,6 @@ Texto curto da seção em até duas linhas e centralizado
 | **Onde cadastrar**              | Menu                                                   |
 | **Onde será exibido**           | Tabs de categoria da home                              |
 | **Níveis**                      | 1 nível                                                |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/navegacao) |
 
 &nbsp;
 
@@ -205,7 +201,6 @@ Texto curto da seção em até duas linhas e centralizado
 | ------------------------------- | --------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                         |
 | **Onde será exibido**           | Título da seção de tabs                                         |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.com.br/admin/midias/editar?id=4) |
 
 &nbsp;
 
@@ -229,7 +224,6 @@ Texto curto da seção em até duas linhas e centralizado
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev) |
 
 &nbsp;
 
@@ -255,7 +249,6 @@ Texto curto da seção em até duas linhas e centralizado
 | ------------------------------- | --------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                             |
 | **Onde será exibido**           | Título da seção do instagem                         |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev)             |
 
 &nbsp;
 
