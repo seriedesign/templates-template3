@@ -5,7 +5,10 @@
   > .button-default {
     margin-bottom: 2rem;
     width: 100%;
-    display: none;
+
+    @include media("md") {
+      display: none;
+    }
 
     .icon {
       margin-right: 1rem;

@@ -18,7 +18,6 @@
 | ---------------------------- | --------------------------------------------------------------------- |
 | **Onde cadastrar**           | Páginas                                                               |
 | **Onde será exibido**        | Página de sobre da loja                                        |
-| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/admin/paginas/editar?id=sobre) |
 | **Página para visualização** | [Página](https://template3.vnda.dev/p/sobre)                      |
 
 &nbsp;
@@ -42,7 +41,6 @@
 | --------------------- | ------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                          |
 | **Onde será exibido** | Topo do layout padrão das páginas institucionais |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/)         |
 
 **_Orientações sobre os campos:_**
 
@@ -96,8 +94,7 @@ Breve descrição do banner.
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Banner texto a baixo do banner topo                           |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/midias/editar?id=75) |
+| **Onde será exibido** | Banner texto abaixo do banner topo                           |
 
 &nbsp;
 
@@ -125,7 +122,6 @@ Breve descrição do banner.
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Banner texto e imagem                                         |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/) |
 
 &nbsp;
 
@@ -161,7 +157,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | Dúvida                | Instrução                                        |
 | --------------------- | ------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                          |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/)         |
 
 **_Orientações sobre os campos:_**
 

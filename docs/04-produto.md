@@ -17,7 +17,6 @@
 | ---------------------------- | ----------------------------------------- |
 | **Onde cadastrar**           | Produtos                                  |
 | **Onde será exibido**        | Página do produto                         |
-| **Cadastro exemplo**         | [Admin](https://template3.vnda.dev/)  |
 | **Página para visualização** | [Página](https://template3.vnda.dev/) |
 
 &nbsp;
@@ -79,7 +78,7 @@ Exemplo: `Amarelo | #ECE681`
 
 &nbsp;
 
-- Utilizada para relacionar um grupo de produtos através de seus cores.
+- Utilizada para relacionar um grupo de produtos através de suas cores.
 
 &nbsp;
 
@@ -111,6 +110,42 @@ Exemplo: `Amarelo | #ECE681`
 
 &nbsp;
 
+## ATIVAR PRÉ-VENDA
+
+- Utilizado para ativar a pré-venda e definir a data da pré-venda do produto
+
+&nbsp;
+
+## TAG PRE VENDA
+
+&nbsp;
+
+- Utilizada para ativar as informações de pré-venda do produto. 
+
+&nbsp;
+
+**_Informações:_**
+
+| Dúvida                | Instrução                  |
+| --------------------- | -------------------------- |
+| **Onde cadastrar**    | Tags                       |
+| **Onde será exibido** | Nas informações do produto |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?          | Orientação                                  |
+| ------------- | ------------------- | ------------------------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag                         |
+| **Título**    | :large_blue_circle: | Título da pré-venda                         |
+| **Subtítulo** | :large_blue_circle: | Texto flag de pré-venda no bloco do produto |
+| **Descrição** | :large_blue_circle: | Texto da flag de pré-venda                  |
+| **Tipo**      | :black_circle:      | `pre-venda`                                 |
+| **Imagem**    | :no_entry:          |                                             |
+
+&nbsp;
+
 ### ATRIBUTO 2 - TAMANHO
 
 Tamanho do produto
@@ -134,7 +169,6 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 | --------------------- | ---------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                         |
 | **Onde será exibido** | Popup de guia de medidas na página de produto                                |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=guia-de-medidas) |
 
 &nbsp;
 
@@ -179,8 +213,7 @@ Inserir a tag nos produtos nos quais deseja-se banners. A tag é utilizada para 
 | Dúvida                | Instrução                                                                       |
 | --------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                            |
-| **Onde será exibido** | Utilizada para indicar a posiçãos dos banners de produto               |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=banner-produto-exemplo) |
+| **Onde será exibido** | Utilizada para indicar a posiçãos dos banners de produto                        |
 
 &nbsp;
 
@@ -205,7 +238,6 @@ Inserir a tag nos produtos nos quais deseja-se banners. A tag é utilizada para 
 | ------------------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                       |
 | **Onde será exibido**           | Banners espelhados na página de produto                       |
-| **Cadastro exemplo em staging** | [Admin](https://template3.vnda.dev/)                      |
 
 &nbsp;
 
@@ -250,7 +282,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | --------------------- | ---------------------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                               |
 | **Onde será exibido** | Seção de compre junto                                                              |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=comprejunto-produto-teste) |
 
 &nbsp;
 
@@ -280,7 +311,6 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | --------------------- | -------------------------------------------------------------------- |
 | **Onde cadastrar**    | Tags                                                                 |
 | **Onde será exibido** | No final da interna de produto                                       |
-| **Cadastro exemplo**  | [Admin](https://template3.vnda.dev/admin/tags/editar?id=relacionado) |
 
 &nbsp;
 
@@ -301,5 +331,3 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 
 Os relacionados são carregados através da primeira tag do tipo `categoria` encontrada no produto. Caso o produto possua uma tag do tipo `relacionado`, essa tag tem prioridade no carregamento e é utilizada no lugar.
 
-
-***

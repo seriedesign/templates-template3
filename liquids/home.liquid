@@ -26,11 +26,7 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% if mobile %}
-  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}
-{% else %}
-  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
-{% endif %}
+{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}{% endif %}
 {% render 'partials/content/home/3_banners_grid', position_title: 'home-mosaico-titulo', position_banners: 'home-banner-mosaico' %}
 {% render 'partials/content/home/3_product_slider', tag_name: 'home-slider', mobile: mobile %}
 {% render 'partials/content/home/3_category_tabs', menu_position: 'home-produtos', position_title: 'home-titulo-tabs', mobile: mobile %}
